@@ -4,11 +4,12 @@
 # which keeps us well inside the Hobby plan's 100 deployments a day.
 
 previous="${VERCEL_GIT_PREVIOUS_SHA:-}"
-if [ -z "$previous" ] || ! git cat-file -e "${previous}^{commit}" 2>/dev/null; then
-  previous="HEAD^"
+if [ -z "$previous" ]; then
+  echo "No earlier deployment on this branch. Building."
+  exit 1
 fi
 if ! git cat-file -e "${previous}^{commit}" 2>/dev/null; then
-  echo "No earlier commit to compare with. Building."
+  echo "Earlier deployed commit is not in this clone. Building."
   exit 1
 fi
 
@@ -19,7 +20,7 @@ if git diff --quiet "$previous" HEAD -- . \
   ':(exclude)AGENTS.md' \
   ':(exclude).github' \
   ':(exclude)evals/reports'; then
-  echo "Only docs, CI or reports changed. Skipping this build."
+  echo "Only docs, CI or reports changed since the last deployment. Skipping this build."
   exit 0
 fi
 
