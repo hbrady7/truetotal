@@ -535,7 +535,8 @@ export async function renderBill(scenario: Scenario, style: Style, options: { ba
       y -= needed;
       truthLines.push({
         date: line.date,
-        revenueCode: columns.some((c) => c.field === "rev") ? line.revenueCode : undefined,
+        // Grouped bills print the revenue code as a section heading, which applies to every line under it.
+        revenueCode: columns.some((c) => c.field === "rev") || (groupLines && line.kind === "charge") ? line.revenueCode : undefined,
         code: line.code,
         modifiers: line.modifiers,
         description: descLines.join(" "),

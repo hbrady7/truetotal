@@ -1,0 +1,43 @@
+{
+  "eval": "rules-seeded-errors",
+  "set": "holdout",
+  "bills": 120,
+  "cleanBills": 60,
+  "seededBills": 60,
+  "likelyPrecision": 1,
+  "likelyFindings": 35,
+  "cleanFalseFindingRate": 0,
+  "detectionRate": 1,
+  "perRule": {
+    "DUP-01": {
+      "planted": 20,
+      "detected": 20
+    },
+    "UNITS-01": {
+      "planted": 14,
+      "detected": 14
+    },
+    "MATH-01": {
+      "planted": 13,
+      "detected": 13
+    },
+    "CODE-01": {
+      "planted": 9,
+      "detected": 9
+    },
+    "DATE-01": {
+      "planted": 3,
+      "detected": 3
+    },
+    "NCCI-01": {
+      "planted": 1,
+      "detected": 1
+    }
+  },
+  "target": {
+    "likelyPrecision": 0.9,
+    "cleanFalseFindingRate": 0.05
+  },
+  "pass": true,
+  "examples": []
+}

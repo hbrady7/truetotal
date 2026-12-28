@@ -10,7 +10,7 @@ Build branch: `build`. Production branch: `main` ("Coming soon" only until launc
 | M0 Setup | Done 2026-12-27 | `main` serves Coming soon at truetotal.vercel.app (noindex, security headers); `build` preview is behind Vercel login; CI green; launch PR #1 open |
 | M1 Foundations | Done 2026-12-28 | Design tokens, layout, nav, home, how-it-works, trust page drafts, sample bill figure, PWA shell (manifest, icons, service worker, offline page), security headers, cookieless page-view analytics. axe clean on 16 pages × 2 viewports; Lighthouse ≥ targets on 5 pages |
 | M2 On-device PDF reading, manual entry | Done 2026-12-28 | Reader in a Web Worker (pdf.js, self-hosted); layout rebuild from data gaps; parsing of dates, codes, modifiers, units, money, header facts and document kind; review step with editing, "Check this" marks, not-recognized flag, undo; manual entry; paste text; totals check. Synthetic generator v1. Text-PDF eval: 100% exact lines on `tune` (100 docs, 892 lines) and `holdout` (50 docs, 382 lines) |
-| M3 Data v1 and core rules | Not started | |
+| M3 Data v1 and core rules | Done 2026-12-28 | Data jobs: MUE (3 tables), NCCI PTP (1.44M hospital + 1.77M practitioner edits, 1,521 shards), HCPCS Level II (8,929 codes), PFS 2026+2027 with 109 localities and 42,957 ZIPs, OPPS/CLFS/ASP rates. Rules DUP-01, UNITS-01, NCCI-01, CODE-01, DATE-01, ROOM-01, MATH-01, PAY-01, ITEM-01, PRICE-01. Results screen with savings totals (each line once), evidence, sources, fair price check, plain-English summary. Seeded-error eval: likely-mistake precision 100%, clean-bill false findings 0%, detection 100% (tune 160 bills, holdout 120) |
 | M4 Questions and rights rules | Not started | |
 | M5 Letters, scripts, plans | Not started | |
 | M6 Photo reading | Not started | |
@@ -23,18 +23,27 @@ Build branch: `build`. Production branch: `main` ("Coming soon" only until launc
 
 ## Current plan
 
-M3: data jobs (NCCI PTP, MUE, PFS with ZIP→locality, OPPS Addendum B, CLFS, ASP, HCPCS) and the core rules DUP-01, UNITS-01, NCCI-01, CODE-01, DATE-01, ROOM-01, MATH-01, PAY-01, ITEM-01, PRICE-01, plus the results screen. Current CMS files found 2026-12-28: NCCI PTP and MUE for Q1 2027 (v330r0), HCPCS January 2027. The CPT license question is Q1 in LAWYER_REVIEW.md.
+M4: the questions step (coverage, emergency, network, Good Faith Estimate, ZIP, first bill date, collections, household size and income), EOB reading, and the rights rules (EOB-01/02, NSA-01..03, AMB-01, GFE-01/02, MCD-01, MCR-01/02, DENIAL-01, FAP-01..04, AGB-01, ECA-01/02, PRICE-02, FAC-01, CR-01, INT-01, SOL-01), with hospital ownership data, HHS poverty guidelines and state data v1 for all 51 jurisdictions (researched with official citations).
 
 ## Latest verify result
+
+2026-12-28 (M3): see the commit for M3; full verify run before push.
 
 2026-12-28 (M1): `npm run verify` passed locally: types, lint, 3 unit tests, build (22 static routes), secret check, 46 Playwright tests (axe on every page, phone + desktop), Lighthouse CI on 5 pages (performance ≥ 0.99 warm, accessibility 1.0, best practices ≥ 0.96, SEO 1.0 with `is-crawlable` skipped).
 
 ## Data versions
 
-None yet.
+| Dataset | Version | Source release | Retrieved |
+|---|---|---|---|
+| mue | 2027q1 | MUE tables effective 2027-01-01 | 2026-12-28 |
+| ncci-ptp | 2027q1 | PTP edits v330r0 (cutoff: edits in effect on/after 2023-01-01) | 2026-12-28 |
+| hcpcs | 2027q1 | January 2027 alpha-numeric HCPCS | 2026-12-28 |
+| pfs | 2027a | RVU26D (2026), RVU27A (2027), ZIP5 January 2027 | 2026-12-28 |
+| prices | 2026q4-2027q1 | OPPS Addendum B Oct 2026, CLFS 2026 Q4, ASP Jan 2027 | 2026-12-28 |
 
 ## Log
 
+- 2026-12-28: M3 done. Ran all data jobs locally (the same scripts run in GitHub Actions when data/sources changes). 154 unit tests; rules coverage ≥ 90%. Fixed two real bugs found by the evals: grouped bills lost revenue codes (now carried from section headings), and bills without revenue codes were treated as doctor bills even from hospitals (now also judged by the provider's name).
 - 2026-12-28: M2 done. Reader eval: 100% exact lines on tune and holdout. 130 unit tests; reader parsing coverage ≥ 90% lines / ≥ 85% branches. Found the AMA CPT license terms on the NCCI downloads and logged them as Q1 for the lawyer.
 - 2026-12-28: M1 done. Enabled Vercel Web Analytics on the project (cookieless page views; query strings stripped in `beforeSend`).
 - 2026-12-27: M0 done. Created the private repo `hbrady7/truetotal` and the Vercel project `truetotal` (prj_TKzSVrebW5Yk5irWgyxNUvkZmrHS, team hollisbrady2004-gmailcoms-projects) through the Vercel integration, so the owner didn't need to import it. Set the project's framework to Next.js, Node 24.x, and turned off the Vercel toolbar on previews.

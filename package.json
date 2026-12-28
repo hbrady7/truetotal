@@ -21,9 +21,12 @@
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
     "test:lighthouse": "lhci autorun",
-    "verify:light": "npm run typecheck && npm run lint && npm run test && npm run eval:reader && npm run build && npm run check:secrets",
+    "verify:light": "npm run typecheck && npm run lint && npm run test && npm run data:validate && npm run evals && npm run build && npm run check:secrets",
     "eval:reader": "tsx evals/reader-text.ts --set tune && tsx evals/reader-text.ts --set holdout",
-    "sample": "tsx tests/synth/sample.ts"
+    "sample": "tsx tests/synth/sample.ts",
+    "eval:rules": "tsx evals/rules.ts --set tune && tsx evals/rules.ts --set holdout",
+    "evals": "npm run eval:reader && npm run eval:rules",
+    "data:validate": "node scripts/data/validate.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "2.0.1",

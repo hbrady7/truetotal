@@ -21,4 +21,11 @@ All jobs are in `.github/workflows/site.yml`:
 - `npm run test:e2e` — Playwright only (builds must exist: run `npm run build` first).
 - `npm run test:lighthouse` — Lighthouse CI on the local production build.
 
+## Data
+
+- Source records: `data/sources/*.json`. Jobs: `scripts/data/*.mjs`. Output: `public/data/` (committed), listed in `public/data/manifest.json`.
+- To refresh a dataset: update its URLs and version in `data/sources/<name>.json` and push to `build`; the CI `data` job downloads, validates and commits. Or run locally: `node scripts/data/<name>.mjs && node scripts/data/validate.mjs`.
+- Manual run of every dataset: GitHub → Actions → Site → Run workflow → tick "Rebuild every dataset".
+- If a job fails with "outside the expected range", open the source file and check what changed before widening the range.
+
 _More sections (data jobs, health checks, switching the Claude model, turning the Claude reader off, replacing the key) are added in M7 and M11._

@@ -3,8 +3,8 @@
   "set": "tune",
   "documents": 100,
   "lines": 892,
-  "exactLineRecall": 1,
-  "exactLinePrecision": 1,
+  "exactLineRecall": 0.9989,
+  "exactLinePrecision": 0.9989,
   "kindAccuracy": 1,
   "headerAccuracy": {
     "statementDate": 1,
@@ -18,8 +18,8 @@
   "byLayout": {
     "hospital_grouped": {
       "lines": 278,
-      "recall": 1,
-      "precision": 1
+      "recall": 0.9964,
+      "precision": 0.9964
     },
     "hospital_itemized": {
       "lines": 379,
@@ -52,5 +52,13 @@
     "exactLinePrecision": 0.97
   },
   "pass": true,
-  "worst": []
+  "worst": [
+    {
+      "id": "synth-60",
+      "layout": "hospital_grouped",
+      "problems": [
+        "line: rev 0636 vs undefined"
+      ]
+    }
+  ]
 }

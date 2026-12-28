@@ -1,0 +1,65 @@
+{
+  "dataset": "mue",
+  "title": "Medicare NCCI Medically Unlikely Edits (MUEs)",
+  "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+  "page": "https://www.cms.gov/medicare/coding-billing/national-correct-coding-initiative-ncci-edits/medicare-ncci-medically-unlikely-edits",
+  "version": "2027q1",
+  "effectiveFrom": "2027-01-01",
+  "files": {
+    "practitioner": "https://www.cms.gov/files/zip/medicare-ncci-q1-2027-practitioner-services-mue-table.zip",
+    "outpatient_hospital": "https://www.cms.gov/files/zip/medicare-ncci-q1-2027-facility-outpatient-hospital-services-mue-table.zip",
+    "dme": "https://www.cms.gov/files/zip/medicare-ncci-q1-2027-dme-supplier-services-mue-table.zip"
+  },
+  "expectedRows": {
+    "practitioner": [
+      10000,
+      25000
+    ],
+    "outpatient_hospital": [
+      10000,
+      25000
+    ],
+    "dme": [
+      1000,
+      6000
+    ]
+  },
+  "license": "CMS public data. CPT codes are copyright the American Medical Association; this file contains code numbers only, under the CMS end-user license (see docs/LAWYER_REVIEW.md Q1). No CPT descriptions are published.",
+  "notes": "MUE tables are published quarterly without history. We use the current table for every date of service and say so on the sources page.",
+  "lastRun": {
+    "title": "Medicare NCCI Medically Unlikely Edits (MUEs)",
+    "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+    "page": "https://www.cms.gov/medicare/coding-billing/national-correct-coding-initiative-ncci-edits/medicare-ncci-medically-unlikely-edits",
+    "version": "2027q1",
+    "effectiveFrom": "2027-01-01",
+    "retrieved": "2026-12-28",
+    "rows": {
+      "practitioner": 15275,
+      "outpatient_hospital": 15225,
+      "dme": 3154
+    },
+    "files": [
+      {
+        "table": "practitioner",
+        "url": "https://www.cms.gov/files/zip/medicare-ncci-q1-2027-practitioner-services-mue-table.zip",
+        "bytes": 409866,
+        "sha256": "dae4b7a1c31c9932bfb49f60fffdd8f823f65735b8b92f4561aad5e68476fcc9"
+      },
+      {
+        "table": "outpatient_hospital",
+        "url": "https://www.cms.gov/files/zip/medicare-ncci-q1-2027-facility-outpatient-hospital-services-mue-table.zip",
+        "bytes": 415367,
+        "sha256": "bd0b790581eace654995a0db9bd3f534236ec3b1736cf8d0079dd1f3aadd00d3"
+      },
+      {
+        "table": "dme",
+        "url": "https://www.cms.gov/files/zip/medicare-ncci-q1-2027-dme-supplier-services-mue-table.zip",
+        "bytes": 98941,
+        "sha256": "bdac9f4b77896c495bd7294d4b919f9436cf8d2767abf399973980f9e8a913c1"
+      }
+    ],
+    "path": "/data/mue/2027q1/",
+    "license": "CMS public data. CPT codes are copyright the American Medical Association; this file contains code numbers only, under the CMS end-user license (see docs/LAWYER_REVIEW.md Q1). No CPT descriptions are published.",
+    "notes": "MUE tables are published quarterly without history. We use the current table for every date of service and say so on the sources page."
+  }
+}

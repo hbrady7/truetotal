@@ -1,0 +1,75 @@
+{
+  "dataset": "prices",
+  "title": "Medicare hospital outpatient (OPPS Addendum B), clinical lab (CLFS) and Part B drug (ASP) payment rates",
+  "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+  "page": "https://www.cms.gov/medicare/payment/prospective-payment-systems/hospital-outpatient/addendum-a-b-updates",
+  "version": "2026q4-2027q1",
+  "opps": {
+    "url": "https://www.cms.gov/files/zip/October-2026-OPPS-Addendum-B.zip",
+    "release": "October 2026 Addendum B (CY 2026)",
+    "page": "https://www.cms.gov/medicare/payment/prospective-payment-systems/hospital-outpatient/addendum-a-b-updates"
+  },
+  "clfs": {
+    "url": "https://www.cms.gov/files/zip/26clabq4.zip",
+    "release": "CLFS CY 2026 Q4",
+    "page": "https://www.cms.gov/medicare/payment/fee-schedules/clinical-laboratory-fee-schedule-clfs/files"
+  },
+  "asp": {
+    "url": "https://www.cms.gov/files/zip/january-2027-medicare-part-b-payment-limit-files-12-22-2026-final-file.zip",
+    "release": "January 2027 ASP payment limits",
+    "page": "https://www.cms.gov/medicare/payment/part-b-drugs/asp-pricing-files"
+  },
+  "expectedRows": {
+    "opps": [
+      14000,
+      24000
+    ],
+    "clfs": [
+      1500,
+      3500
+    ],
+    "asp": [
+      600,
+      1400
+    ]
+  },
+  "license": "CMS public data. CPT codes are copyright the American Medical Association; these files contain code numbers and payment rates only, under the CMS end-user license (see docs/LAWYER_REVIEW.md Q1). CMS's CPT descriptions in the source files are dropped and never published.",
+  "notes": "National, unadjusted rates. Hospital outpatient rates vary by local wage index (roughly 60% of the rate); we show the national rate as context, never as savings. Packaged services (status indicators N, Q1-Q4 and similar) have no separate rate.",
+  "lastRun": {
+    "title": "Medicare hospital outpatient (OPPS Addendum B), clinical lab (CLFS) and Part B drug (ASP) payment rates",
+    "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+    "page": "https://www.cms.gov/medicare/payment/prospective-payment-systems/hospital-outpatient/addendum-a-b-updates",
+    "version": "2026q4-2027q1",
+    "retrieved": "2026-12-28",
+    "releases": {
+      "opps": "October 2026 Addendum B (CY 2026)",
+      "clfs": "CLFS CY 2026 Q4",
+      "asp": "January 2027 ASP payment limits"
+    },
+    "rows": {
+      "opps": 18431,
+      "clfs": 1999,
+      "asp": 928
+    },
+    "files": [
+      {
+        "url": "https://www.cms.gov/files/zip/October-2026-OPPS-Addendum-B.zip",
+        "bytes": 1389933,
+        "sha256": "2fc507a1fa6715eb2c702049a18912a33017003606550f61345ae1b48b00bf5b"
+      },
+      {
+        "url": "https://www.cms.gov/files/zip/26clabq4.zip",
+        "bytes": 513605,
+        "sha256": "d6d0de8539519cc52dd51faaff53e6fbc008d38a03c528b0e351658e31b688f3"
+      },
+      {
+        "url": "https://www.cms.gov/files/zip/january-2027-medicare-part-b-payment-limit-files-12-22-2026-final-file.zip",
+        "bytes": 112881,
+        "sha256": "ddd06162c2743e070c597d93133355d3664163390b560867dc33457a29eadc7f"
+      }
+    ],
+    "path": "/data/prices/2026q4-2027q1/",
+    "license": "CMS public data. CPT codes are copyright the American Medical Association; these files contain code numbers and payment rates only, under the CMS end-user license (see docs/LAWYER_REVIEW.md Q1). CMS's CPT descriptions in the source files are dropped and never published.",
+    "notes": "National, unadjusted rates. Hospital outpatient rates vary by local wage index (roughly 60% of the rate); we show the national rate as context, never as savings. Packaged services (status indicators N, Q1-Q4 and similar) have no separate rate."
+  }
+}

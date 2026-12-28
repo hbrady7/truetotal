@@ -115,3 +115,21 @@ test("the add step has no serious accessibility issues", async ({ page }) => {
   await page.getByRole("button", { name: "Paste text" }).click();
   await expectNoSeriousA11yIssues(page);
 });
+
+test("the sample bill's results explain what to look at, with no errors", async ({ page }, testInfo) => {
+  const consoleErrors: string[] = [];
+  page.on("console", (message) => {
+    if (message.type() === "error") consoleErrors.push(message.text());
+  });
+  await uploadSample(page);
+  await page.getByRole("button", { name: "This looks right, continue" }).click();
+  const summary = page.getByRole("region", { name: /worth a closer look/ });
+  await expect(page.getByRole("heading", { level: 2, name: "We found 2 things worth a closer look" })).toBeVisible({ timeout: 30_000 });
+  await expect(summary).toContainText("$542.00");
+  await expect(page.getByRole("heading", { level: 3, name: "Listed twice: CBC W AUTO DIFF" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 3, name: "More than one day allows: IV PUSH INITIAL" })).toBeVisible();
+  await expect(page.getByRole(testInfo.project.name === "phone" ? "list" : "table", { name: "Your charges compared with what Medicare pays" })).toBeVisible();
+  await expect(page.getByText("These are possible issues, not legal or medical advice.")).toBeVisible();
+  expect(consoleErrors).toEqual([]);
+  await expectNoSeriousA11yIssues(page);
+});

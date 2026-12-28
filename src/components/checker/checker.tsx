@@ -5,12 +5,16 @@ import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { checkerReducer, initialState, manualDocument, type Step } from "@/lib/checker/state";
 import { ReadError, readPdfOnDevice, readTextOnDevice } from "@/lib/reader/client";
 import { AddStep } from "./add-step";
+import { ResultsStep } from "./results-step";
 import { ReviewStep } from "./review-step";
 import { StepHeader } from "./step-header";
+
+const NO_ANSWERS = {};
 
 const INTROS: Partial<Record<Step, string>> = {
   add: "Start with your bill. Everything is read on this device.",
   review: "Here's what we read. Look it over and fix anything we got wrong. Lines marked \"Check this\" are ones we weren't sure about.",
+  results: "Each finding shows what we saw, how sure we are, and what you can do about it.",
 };
 
 export function Checker() {
@@ -99,11 +103,14 @@ export function Checker() {
 
   // Read ?sample=1 in the browser, so the page itself can be fully prerendered.
   useEffect(() => {
-    if (sampleStarted.current) return;
-    if (new URLSearchParams(window.location.search).get("sample") === "1") {
+    if (new URLSearchParams(window.location.search).get("sample") !== "1") return;
+    // Start after the first paint, once, even when React runs effects twice in development.
+    const timer = window.setTimeout(() => {
+      if (sampleStarted.current) return;
       sampleStarted.current = true;
       void onSample();
-    }
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [onSample]);
 
   return (
@@ -134,11 +141,15 @@ export function Checker() {
           dispatch={dispatch}
           undo={state.undo}
           onBack={() => dispatch({ type: "goTo", step: "add" })}
-          onContinue={() => dispatch({ type: "goTo", step: "questions" })}
+          onContinue={() => dispatch({ type: "goTo", step: "results" })}
         />
       ) : null}
 
-      {state.step === "questions" || state.step === "results" || state.step === "act" ? (
+      {state.step === "results" ? (
+        <ResultsStep documents={state.documents} answers={NO_ANSWERS} onBack={() => dispatch({ type: "goTo", step: "review" })} />
+      ) : null}
+
+      {state.step === "questions" || state.step === "act" ? (
         <div className="card mt-8 max-w-2xl p-6">
           <h2 className="text-xl font-bold">The next part is being built</h2>
           <p className="mt-2 text-ink-soft">

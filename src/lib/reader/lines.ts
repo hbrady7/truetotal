@@ -18,6 +18,8 @@ export type ParsedLine = Omit<BillLine, "id" | "docId"> & {
 const PAYMENT_RE = /\b(payments?|pmts?\.?|paid|remittance|refund|copay\s*(received|collected))\b/i;
 const ADJUSTMENT_RE = /\b(adj(ustments?|\.)?|discounts?|write[\s-]?offs?|contractual|allowance|courtesy|charity\s*care|financial\s*assistance)\b/i;
 const NOISE_RE = /^(page\s*\d+(\s*(of|\/)\s*\d+)?|continued( on next page)?|\(?continued\)?|.*\bpage\s*\d+\s*of\s*\d+.*)$/i;
+// A department heading: a revenue code and an all-caps name, nothing else (no amounts, no other numbers).
+const SECTION_RE = /^(0?\d{3})\s+([A-Z][A-Z&/\-,' ]{2,60})$/;
 const TOTAL_RE = /\b(sub-?total|totals?|balance\s*(due|forward)?|amount\s*due|please\s*pay|grand\s*total|page\s*total|you\s*owe|statement\s*total)\b/i;
 
 export type LineParseOptions = { referenceYear?: number };
@@ -283,15 +285,25 @@ export function parseLines(rows: Row[], options: LineParseOptions = {}): { lines
   let table: Table | null = null;
   let lastDate: string | undefined;
   let lastLineRow: Row | null = null;
+  // Bills grouped by department print the revenue code once, as a section heading ("0300  LABORATORY").
+  let sectionRevenue: string | undefined;
 
   rows.forEach((row, rowIndex) => {
     const startsTable = tables.get(rowIndex);
     if (startsTable) {
       table = startsTable;
       lastLineRow = null;
+      sectionRevenue = undefined;
       return;
     }
     if (NOISE_RE.test(row.text.trim())) return;
+    const section = SECTION_RE.exec(row.text.trim());
+    if (table && section && row.cells.length <= 3 && !MONEY_IN_TEXT.test(row.text) && normalizeRevenueCode(section[1]!)) {
+      sectionRevenue = normalizeRevenueCode(section[1]!)!;
+      tableRows.add(rowIndex);
+      lastLineRow = null;
+      return;
+    }
 
     const draft = table ? parseWithColumns(row, table, options) : parseByPattern(row, options);
     const firstCell = row.cells[0]?.text ?? "";
@@ -304,6 +316,10 @@ export function parseLines(rows: Row[], options: LineParseOptions = {}): { lines
         draft.fieldConfidence.date = 0.95;
       }
       if (draft.date) lastDate = draft.date;
+      if (!draft.revenueCode && sectionRevenue) {
+        draft.revenueCode = sectionRevenue;
+        draft.fieldConfidence.revenueCode = 0.9;
+      }
       const amount = draft.amountCents!;
       const kind = kindFor(draft.description, amount);
       const normalizedAmount = kind === "charge" ? amount : -Math.abs(amount);
@@ -347,6 +363,7 @@ export function parseLines(rows: Row[], options: LineParseOptions = {}): { lines
         return;
       }
     }
+    if (looksLikeTotal) sectionRevenue = undefined;
     if (looksLikeTotal || !onlyText) lastLineRow = null;
   });
 
