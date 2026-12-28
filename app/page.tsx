@@ -94,10 +94,11 @@ export default function HomePage() {
             and help you write letters to fix it. No account. Your bill stays on your device.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href="/check" className="btn btn-primary text-lg">
+            {/* No prefetch: keeps the home page light; the checker loads on click. */}
+            <Link href="/check" prefetch={false} className="btn btn-primary text-lg">
               Check my bill
             </Link>
-            <Link href="/check?sample=1" className="btn btn-secondary text-lg">
+            <Link href="/check?sample=1" prefetch={false} className="btn btn-secondary text-lg">
               Try a sample bill
             </Link>
           </div>
@@ -195,7 +196,7 @@ export default function HomePage() {
               Try a made-up hospital bill and see what TrueTotal finds. Nothing to upload.
             </p>
           </div>
-          <Link href="/check?sample=1" className="btn btn-secondary shrink-0">
+          <Link href="/check?sample=1" prefetch={false} className="btn btn-secondary shrink-0">
             Try a sample bill
           </Link>
         </div>

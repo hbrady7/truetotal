@@ -1,0 +1,178 @@
+{
+  "id": "sample-bill",
+  "seed": 20261014,
+  "layout": "hospital_itemized",
+  "kind": "itemized_bill",
+  "style": {
+    "layout": "hospital_itemized",
+    "font": "Helvetica",
+    "fontSize": 9,
+    "dateFormat": "MM/DD/YYYY",
+    "moneyFormat": "plain",
+    "negativeStyle": "parens",
+    "dateOncePerDay": false,
+    "showUnitPrice": true,
+    "modifierStyle": "none",
+    "labelVariant": 0,
+    "columnOrder": 0,
+    "descriptionWidth": 170,
+    "summaryAt": "top",
+    "paymentLinesInDetail": false,
+    "rules": true,
+    "zebra": false,
+    "rowGap": 1.6,
+    "upperCase": false,
+    "stub": false,
+    "labelValueSameCell": false
+  },
+  "header": {
+    "provider": "Example Hospital",
+    "statementDate": "2026-11-02",
+    "dueDate": "2026-12-02",
+    "accountNumber": "SAMPLE123456",
+    "serviceFromDate": "2026-10-14",
+    "serviceToDate": "2026-10-14",
+    "mentionsInsurance": false,
+    "totals": {
+      "chargesCents": 418250,
+      "amountDueCents": 418250
+    }
+  },
+  "lines": [
+    {
+      "date": "2026-10-14",
+      "revenueCode": "0250",
+      "modifiers": [],
+      "description": "ONDANSETRON 4MG ODT",
+      "units": 1,
+      "amountCents": 3850,
+      "kind": "charge"
+    },
+    {
+      "date": "2026-10-14",
+      "revenueCode": "0270",
+      "modifiers": [],
+      "description": "IV START KIT",
+      "units": 1,
+      "amountCents": 6500,
+      "kind": "charge"
+    },
+    {
+      "date": "2026-10-14",
+      "revenueCode": "0300",
+      "code": "36415",
+      "modifiers": [],
+      "description": "VENIPUNCTURE",
+      "units": 1,
+      "amountCents": 4500,
+      "kind": "charge"
+    },
+    {
+      "date": "2026-10-14",
+      "revenueCode": "0301",
+      "code": "80053",
+      "modifiers": [],
+      "description": "COMPREHENSIVE METABOLIC PNL",
+      "units": 1,
+      "amountCents": 41200,
+      "kind": "charge"
+    },
+    {
+      "date": "2026-10-14",
+      "revenueCode": "0305",
+      "code": "85025",
+      "modifiers": [],
+      "description": "CBC W AUTO DIFF",
+      "units": 1,
+      "amountCents": 18600,
+      "kind": "charge"
+    },
+    {
+      "date": "2026-10-14",
+      "revenueCode": "0305",
+      "code": "85025",
+      "modifiers": [],
+      "description": "CBC W AUTO DIFF",
+      "units": 1,
+      "amountCents": 18600,
+      "kind": "charge"
+    },
+    {
+      "date": "2026-10-14",
+      "revenueCode": "0324",
+      "code": "71046",
+      "modifiers": [],
+      "description": "XR CHEST 2 VIEWS",
+      "units": 1,
+      "amountCents": 42500,
+      "kind": "charge"
+    },
+    {
+      "date": "2026-10-14",
+      "revenueCode": "0450",
+      "code": "99284",
+      "modifiers": [],
+      "description": "ER VISIT LEVEL 4",
+      "units": 1,
+      "amountCents": 184000,
+      "kind": "charge"
+    },
+    {
+      "date": "2026-10-14",
+      "revenueCode": "0450",
+      "code": "96374",
+      "modifiers": [],
+      "description": "IV PUSH INITIAL",
+      "units": 2,
+      "amountCents": 71200,
+      "kind": "charge"
+    },
+    {
+      "date": "2026-10-14",
+      "revenueCode": "0636",
+      "code": "J2405",
+      "modifiers": [],
+      "description": "ONDANSETRON INJ 1MG",
+      "units": 4,
+      "amountCents": 4500,
+      "kind": "charge"
+    },
+    {
+      "date": "2026-10-14",
+      "revenueCode": "0636",
+      "code": "J1885",
+      "modifiers": [],
+      "description": "KETOROLAC INJ 15MG",
+      "units": 2,
+      "amountCents": 3800,
+      "kind": "charge"
+    },
+    {
+      "date": "2026-10-14",
+      "revenueCode": "0730",
+      "code": "93005",
+      "modifiers": [],
+      "description": "EKG TRACING ONLY",
+      "units": 1,
+      "amountCents": 19000,
+      "kind": "charge"
+    }
+  ],
+  "seededErrors": [
+    {
+      "rule": "DUP-01",
+      "lineIndexes": [
+        5
+      ],
+      "note": "The blood count (85025) is listed twice on the same day."
+    },
+    {
+      "rule": "UNITS-01",
+      "lineIndexes": [
+        8
+      ],
+      "note": "The first IV push (96374) is billed twice; only one first push fits a visit."
+    }
+  ],
+  "pageCount": 1
+}

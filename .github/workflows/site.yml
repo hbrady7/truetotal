@@ -17,6 +17,11 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      refresh_data:
+        description: "Rebuild every dataset from its official source"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -63,6 +68,55 @@ jobs:
             .lighthouseci/
           retention-days: 7
           if-no-files-found: ignore
+
+  data:
+    name: Refresh data
+    # Before launch, data jobs run when data/sources/ changes on the build branch (or on request).
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/build') || (github.event_name == 'workflow_dispatch' && inputs.refresh_data)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Which datasets changed?
+        id: changed
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            list=$(ls data/sources/*.json | xargs -n1 basename | sed 's/\.json$//' | tr '\n' ' ')
+          else
+            list=$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" -- data/sources/ 2>/dev/null | grep '\.json$' | xargs -r -n1 basename | sed 's/\.json$//' | tr '\n' ' ')
+          fi
+          echo "datasets=${list}" >> "$GITHUB_OUTPUT"
+          echo "Datasets to refresh: ${list:-none}"
+      - uses: actions/setup-node@v7
+        if: steps.changed.outputs.datasets != ''
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - if: steps.changed.outputs.datasets != ''
+        run: npm ci
+      - name: Download, transform and validate
+        if: steps.changed.outputs.datasets != ''
+        run: |
+          for d in ${{ steps.changed.outputs.datasets }}; do
+            echo "::group::$d"
+            node "scripts/data/$d.mjs"
+            echo "::endgroup::"
+          done
+          node scripts/data/validate.mjs
+      - name: Commit the refreshed data
+        if: steps.changed.outputs.datasets != ''
+        run: |
+          # Commit as the owner so Vercel's Hobby plan will deploy it.
+          git config user.name "Hollis Brady"
+          git config user.email "hollisbrady2004@gmail.com"
+          git add public/data data/sources
+          if git diff --cached --quiet; then echo "No data changes."; exit 0; fi
+          git commit -m "Data: refresh ${{ steps.changed.outputs.datasets }}"
+          git push origin HEAD:${{ github.ref_name }}
 
   secrets:
     name: Secret scan

@@ -34,7 +34,7 @@ export function securityHeaders(options: { isDev: boolean; indexingAllowed: bool
     {
       key: "Permissions-Policy",
       value:
-        "camera=(self), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), browsing-topics=()",
+        "camera=(self), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=()",
     },
     { key: "X-Content-Type-Options", value: "nosniff" },
     { key: "X-Frame-Options", value: "DENY" },

@@ -68,7 +68,7 @@ export function MobileNav({ links }: { links: NavLink[] }) {
             </li>
           ))}
         </ul>
-        <Link href="/check" className="btn btn-primary mt-4 w-full sm:hidden">
+        <Link href="/check" prefetch={false} className="btn btn-primary mt-4 w-full sm:hidden">
           Check my bill
         </Link>
       </nav>

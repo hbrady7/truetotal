@@ -1,0 +1,159 @@
+"use client";
+
+import Link from "next/link";
+import { useCallback, useEffect, useReducer, useRef, useState } from "react";
+import { checkerReducer, initialState, manualDocument, type Step } from "@/lib/checker/state";
+import { ReadError, readPdfOnDevice, readTextOnDevice } from "@/lib/reader/client";
+import { AddStep } from "./add-step";
+import { ReviewStep } from "./review-step";
+import { StepHeader } from "./step-header";
+
+const INTROS: Partial<Record<Step, string>> = {
+  add: "Start with your bill. Everything is read on this device.",
+  review: "Here's what we read. Look it over and fix anything we got wrong. Lines marked \"Check this\" are ones we weren't sure about.",
+};
+
+export function Checker() {
+  const [state, dispatch] = useReducer(checkerReducer, initialState);
+  const [reading, setReading] = useState<{ name: string; message: string } | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const cancelRef = useRef<(() => void) | null>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const firstRender = useRef(true);
+  const sampleStarted = useRef(false);
+
+  // Move focus to the new step's heading so keyboard and screen reader users land in the right place.
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    headingRef.current?.focus();
+    window.scrollTo({ top: 0 });
+  }, [state.step]);
+
+  const readFile = useCallback(async (file: File) => {
+    const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
+    if (!isPdf) {
+      setError(
+        file.type.startsWith("image/")
+          ? `Reading photos is coming soon. For now, add a PDF, paste the text of your bill, or type the lines in. (${file.name})`
+          : `${file.name} isn't a PDF. Add a PDF of your bill, paste its text, or type the lines in.`,
+      );
+      return false;
+    }
+    setReading({ name: file.name, message: "Getting ready" });
+    const job = readPdfOnDevice(file, (message) => setReading({ name: file.name, message }));
+    cancelRef.current = job.cancel;
+    try {
+      const { document } = await job.promise;
+      dispatch({ type: "addDocument", document });
+      return true;
+    } catch (e) {
+      if (e instanceof ReadError && e.code === "cancelled") return false;
+      setError(e instanceof ReadError ? e.message : "Something went wrong while reading this file. Try again, or type the lines in.");
+      return false;
+    } finally {
+      cancelRef.current = null;
+      setReading(null);
+    }
+  }, []);
+
+  const onFiles = useCallback(
+    async (files: File[]) => {
+      setError(null);
+      let added = 0;
+      for (const file of files) if (await readFile(file)) added += 1;
+      if (added > 0 && files.length === added) dispatch({ type: "goTo", step: "review" });
+    },
+    [readFile],
+  );
+
+  const onPaste = useCallback(async (text: string) => {
+    setError(null);
+    setReading({ name: "Pasted text", message: "Reading" });
+    const job = readTextOnDevice(text, "Pasted text", (message) => setReading({ name: "Pasted text", message }));
+    cancelRef.current = job.cancel;
+    try {
+      const { document } = await job.promise;
+      dispatch({ type: "addDocument", document });
+      dispatch({ type: "goTo", step: "review" });
+    } catch (e) {
+      if (!(e instanceof ReadError && e.code === "cancelled")) setError("We couldn't read that text. Try typing the lines in instead.");
+    } finally {
+      cancelRef.current = null;
+      setReading(null);
+    }
+  }, []);
+
+  const onSample = useCallback(async () => {
+    setError(null);
+    try {
+      const response = await fetch("/samples/sample-bill.pdf");
+      const blob = await response.blob();
+      await onFiles([new File([blob], "Sample bill (made up).pdf", { type: "application/pdf" })]);
+    } catch {
+      setError("We couldn't load the sample bill. Check your connection and try again.");
+    }
+  }, [onFiles]);
+
+  // Read ?sample=1 in the browser, so the page itself can be fully prerendered.
+  useEffect(() => {
+    if (sampleStarted.current) return;
+    if (new URLSearchParams(window.location.search).get("sample") === "1") {
+      sampleStarted.current = true;
+      void onSample();
+    }
+  }, [onSample]);
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 md:py-12">
+      <StepHeader step={state.step} headingRef={headingRef} intro={INTROS[state.step]} />
+
+      {state.step === "add" ? (
+        <AddStep
+          documents={state.documents}
+          reading={reading}
+          error={error}
+          onFiles={onFiles}
+          onPaste={onPaste}
+          onManual={() => {
+            dispatch({ type: "addDocument", document: manualDocument() });
+            dispatch({ type: "goTo", step: "review" });
+          }}
+          onSample={onSample}
+          onRemove={(docId) => dispatch({ type: "removeDocument", docId })}
+          onCancel={() => cancelRef.current?.()}
+          onContinue={() => dispatch({ type: "goTo", step: "review" })}
+        />
+      ) : null}
+
+      {state.step === "review" ? (
+        <ReviewStep
+          documents={state.documents}
+          dispatch={dispatch}
+          undo={state.undo}
+          onBack={() => dispatch({ type: "goTo", step: "add" })}
+          onContinue={() => dispatch({ type: "goTo", step: "questions" })}
+        />
+      ) : null}
+
+      {state.step === "questions" || state.step === "results" || state.step === "act" ? (
+        <div className="card mt-8 max-w-2xl p-6">
+          <h2 className="text-xl font-bold">The next part is being built</h2>
+          <p className="mt-2 text-ink-soft">
+            Soon you&apos;ll answer a few questions here and see what we found, with letters to fix it.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <button type="button" className="btn btn-secondary" onClick={() => dispatch({ type: "goTo", step: "review" })}>
+              Back to your bill
+            </button>
+            <Link href="/" className="btn btn-secondary">
+              Home
+            </Link>
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
+}

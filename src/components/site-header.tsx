@@ -25,7 +25,7 @@ export function SiteHeader() {
           </ul>
         </nav>
         <div className="flex items-center gap-2">
-          <Link href="/check" className="btn btn-primary hidden sm:inline-flex">
+          <Link href="/check" prefetch={false} className="btn btn-primary hidden sm:inline-flex">
             Check my bill
           </Link>
           <MobileNav links={PRIMARY_NAV} />

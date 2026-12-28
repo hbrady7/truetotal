@@ -8,24 +8,31 @@
     "node": "24.x"
   },
   "scripts": {
+    "predev": "node scripts/copy-assets.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/copy-assets.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint --max-warnings=0",
     "typecheck": "next typegen && tsc --noEmit",
     "check:secrets": "node scripts/check-secrets.mjs",
     "verify": "npm run verify:light && npm run test:e2e && npm run test:lighthouse",
-    "test": "vitest run",
+    "test": "vitest run --coverage",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
     "test:lighthouse": "lhci autorun",
-    "verify:light": "npm run typecheck && npm run lint && npm run test && npm run build && npm run check:secrets"
+    "verify:light": "npm run typecheck && npm run lint && npm run test && npm run eval:reader && npm run build && npm run check:secrets",
+    "eval:reader": "tsx evals/reader-text.ts --set tune && tsx evals/reader-text.ts --set holdout",
+    "sample": "tsx tests/synth/sample.ts"
   },
   "dependencies": {
     "@vercel/analytics": "2.0.1",
     "next": "16.5.3",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "6.5.438",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
@@ -33,12 +40,16 @@
     "@playwright/test": "1.66.1",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "24.19.5",
+    "@types/papaparse": "5.5.3",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@vitest/coverage-v8": "5.1.2",
     "eslint": "10.17.0",
     "eslint-config-next": "16.5.3",
+    "fflate": "0.8.4",
+    "papaparse": "5.7.2",
     "tailwindcss": "4.3.3",
+    "tsx": "4.23.16",
     "typescript": "5.9.3",
     "vitest": "5.1.2"
   }
