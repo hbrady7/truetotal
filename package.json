@@ -2,6 +2,7 @@
   "name": "truetotal",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "description": "A free, private website that checks US medical bills for possible mistakes and helps people fix them.",
   "engines": {
     "node": "24.x"
@@ -13,21 +14,32 @@
     "lint": "eslint --max-warnings=0",
     "typecheck": "next typegen && tsc --noEmit",
     "check:secrets": "node scripts/check-secrets.mjs",
-    "verify": "npm run typecheck && npm run lint && npm run build && npm run check:secrets"
+    "verify": "npm run verify:light && npm run test:e2e && npm run test:lighthouse",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "test:lighthouse": "lhci autorun",
+    "verify:light": "npm run typecheck && npm run lint && npm run test && npm run build && npm run check:secrets"
   },
   "dependencies": {
+    "@vercel/analytics": "2.0.1",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@lhci/cli": "0.18.0",
+    "@playwright/test": "1.66.1",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "24.19.5",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
+    "@vitest/coverage-v8": "5.1.2",
     "eslint": "10.17.0",
     "eslint-config-next": "16.5.3",
     "tailwindcss": "4.3.3",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
   }
 }
