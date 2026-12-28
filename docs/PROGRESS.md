@@ -7,7 +7,7 @@ Build branch: `build`. Production branch: `main` ("Coming soon" only until launc
 
 | Milestone | Status | Notes |
 |---|---|---|
-| M0 Setup | In progress | Repo, docs, CI, Coming soon page |
+| M0 Setup | In progress | Repo created, Vercel project `truetotal` linked by Claude, `build` branch and launch PR opened |
 | M1 Foundations | Not started | |
 | M2 On-device PDF reading, manual entry | Not started | |
 | M3 Data v1 and core rules | Not started | |
@@ -23,7 +23,7 @@ Build branch: `build`. Production branch: `main` ("Coming soon" only until launc
 
 ## Current plan
 
-M0: create the private repo, push `main` with the Coming soon page, connect Vercel, create `build`, open the "Launch: full site" pull request, confirm CI and Vercel are green.
+M0: confirm `main` deploys "Coming soon", the `build` branch deploys a preview, and CI is green. Then M1 (foundations).
 
 ## Latest verify result
 
@@ -35,4 +35,5 @@ None yet.
 
 ## Log
 
+- 2026-12-27: Created the private repo `hbrady7/truetotal` and the Vercel project `truetotal` (prj_TKzSVrebW5Yk5irWgyxNUvkZmrHS, team hollisbrady2004-gmailcoms-projects) through the Vercel integration, so the owner didn't need to import it. Set the project's framework to Next.js, Node 24.x, and turned off the Vercel toolbar on previews.
 - 2026-12-27: Session 1 started (local Claude Code). Re-checked free limits and package versions (see DECISIONS.md). Picked the working name TrueTotal.
