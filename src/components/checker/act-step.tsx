@@ -103,7 +103,7 @@ export function ActStep({
   if (!result) {
     return (
       <p role="status" aria-live="polite" className="mt-8 flex items-center gap-3 text-lg">
-        <span aria-hidden="true" className="size-5 animate-spin rounded-full border-[3px] border-primary-soft border-t-primary" />
+        <span aria-hidden="true" className="size-5 shrink-0 animate-spin rounded-full border-[3px] border-primary-soft border-t-primary" />
         Putting your plan together…
       </p>
     );

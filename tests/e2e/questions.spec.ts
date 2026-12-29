@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { buildEob, renderEob, type EobStyle } from "../synth/eob";
 import { Rng } from "../synth/random";
 import { sampleScenario } from "../synth/sample";
-import { expectNoSeriousA11yIssues, uploadSample } from "./helpers";
+import { expectNoSeriousA11yIssues, fileInput, uploadSample } from "./helpers";
 
 const EOB_STYLE: EobStyle = {
   font: "Helvetica",
@@ -65,7 +65,7 @@ test("an EOB is read on the device and compared with the bill", async ({ page })
   const bytes = await renderEob(truth, scenario);
   await uploadSample(page);
   await page.getByRole("button", { name: "Back" }).click();
-  await page.locator("input[type=file]").setInputFiles({ name: "eob.pdf", mimeType: "application/pdf", buffer: Buffer.from(bytes) });
+  await fileInput(page).setInputFiles({ name: "eob.pdf", mimeType: "application/pdf", buffer: Buffer.from(bytes) });
   await expect(page.getByRole("heading", { level: 1, name: "Check what we read" })).toBeVisible({ timeout: 30_000 });
   await expect(page.getByText(/Explanation of Benefits · 12 services/)).toBeVisible();
   await expect(page.getByRole("list", { name: "Services on eob.pdf" }).locator(":scope > li")).toHaveCount(12);

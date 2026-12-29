@@ -25,19 +25,24 @@
     "eval:reader": "tsx evals/reader-text.ts --set tune && tsx evals/reader-text.ts --set holdout",
     "sample": "tsx tests/synth/sample.ts",
     "eval:rules": "tsx evals/rules.ts --set tune && tsx evals/rules.ts --set holdout",
-    "evals": "npm run eval:reader && npm run eval:eob && npm run eval:rules",
+    "evals": "npm run eval:reader && npm run eval:eob && npm run eval:rules && npm run eval:photo:quick",
+    "eval:photo": "tsx evals/reader-photo.ts --set tune && tsx evals/reader-photo.ts --set holdout",
+    "eval:photo:quick": "tsx evals/reader-photo.ts --set holdout --quick",
     "data:validate": "node scripts/data/validate.mjs",
     "eval:eob": "tsx evals/reader-eob.ts --set tune && tsx evals/reader-eob.ts --set holdout",
     "letters": "node scripts/build-letters.mjs",
     "letters:check": "node scripts/build-letters.mjs --check"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0",
+    "@tesseract.js-data/eng": "1.0.0",
     "@vercel/analytics": "2.0.1",
     "next": "16.5.3",
     "pdf-lib": "1.17.1",
     "pdfjs-dist": "6.5.438",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "tesseract.js": "7.0.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
@@ -53,6 +58,7 @@
     "eslint": "10.17.0",
     "eslint-config-next": "16.5.3",
     "fflate": "0.8.4",
+    "jpeg-js": "0.4.4",
     "papaparse": "5.7.2",
     "tailwindcss": "4.3.3",
     "tsx": "4.23.16",

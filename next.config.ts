@@ -23,6 +23,11 @@ const nextConfig: NextConfig = {
         headers: securityHeaders({ isDev, indexingAllowed: SITE.indexingAllowed }),
       },
       {
+        // Reader files live in folders named by version, so they never change once published.
+        source: "/:dir(pdfjs|ocr)/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+      {
         // The service worker must always be re-checked so updates reach people quickly.
         source: "/sw.js",
         headers: [

@@ -62,7 +62,7 @@ export function buildRows(page: PageText): Row[] {
   }
   if (current.length > 0) groups.push(current);
 
-  return groups.map((group) => toRow(page.page, group));
+  return groups.map((group) => (page.ocr ? { ...toRow(page.page, group), ocr: true } : toRow(page.page, group)));
 }
 
 function toRow(page: number, group: TextItem[]): Row {
@@ -96,6 +96,7 @@ function toRow(page: number, group: TextItem[]): Row {
       } else {
         const needsSpace = gap > 0.12 * height && !(cell as Cell).text.endsWith(" ") && !text.startsWith(" ");
         (cell as Cell).text += (needsSpace ? " " : "") + text;
+        (cell as Cell).words = (cell as Cell).words && item.words ? [...(cell as Cell).words!, ...item.words] : undefined;
         (cell as Cell).x1 = Math.max((cell as Cell).x1, x1);
         (cell as Cell).top = Math.min((cell as Cell).top, item.y);
         (cell as Cell).bottom = Math.max((cell as Cell).bottom, item.y + item.height);
@@ -110,6 +111,7 @@ function toRow(page: number, group: TextItem[]): Row {
         bottom: item.y + item.height,
         height: item.height,
         confidence: 1,
+        words: item.words,
       };
     }
     const w = Math.max(1, text.trim().length);

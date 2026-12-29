@@ -14,13 +14,14 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       include: ["src/lib/**"],
-      exclude: ["src/lib/reader/worker.ts", "src/lib/reader/client.ts"],
+      // Browser-only code (Web Workers, canvas, the OCR engine) is covered by the end-to-end tests.
+      exclude: ["src/lib/reader/worker.ts", "src/lib/reader/client.ts", "src/lib/reader/image.ts", "src/lib/reader/ocr-engine.ts"],
       reporter: ["text-summary", "json-summary"],
       // Part G: at least 90% coverage for the rules, money math and the reader's parsing.
       thresholds: {
         "src/lib/money/**": strict,
         "src/lib/rules/**": strict,
-        "src/lib/reader/{tokens,columns,lines,header,kind,layout,text,index,eob}.ts": strict,
+        "src/lib/reader/{tokens,columns,lines,header,kind,layout,text,index,eob,ocr,ocr-repair,preprocess}.ts": strict,
       },
     },
   },

@@ -32,3 +32,23 @@ if (!existsSync(path.join(pdfjsOut, "pdf.worker.min.mjs"))) {
   ]);
   console.log(`Copied pdf.js ${pdfjsVersion} assets to ${pdfjsOut}`);
 }
+
+// tesseract.js: its worker, the LSTM-only WebAssembly cores (with and without SIMD) and the
+// fast English model. The folder name must match OCR_ASSET_DIR in src/lib/reader/ocr-assets.ts.
+const ocrDir = `${version("tesseract.js")}-${version("tesseract.js-core")}-${version("@tesseract.js-data/eng")}`;
+const ocrOut = path.join("public", "ocr", ocrDir);
+if (!existsSync(path.join(ocrOut, "lang", "eng.traineddata.gz"))) {
+  rmSync(path.join("public", "ocr"), { recursive: true, force: true });
+  const tess = path.join("node_modules", "tesseract.js");
+  const core = path.join("node_modules", "tesseract.js-core");
+  const cores = readdirSync(core).filter((f) => /-lstm\.wasm\.js$/.test(f));
+  copyInto(ocrOut, [
+    [path.join(tess, "dist", "worker.min.js"), "worker.min.js"],
+    [path.join(tess, "LICENSE.md"), "LICENSE.md"],
+    ...cores.map((f) => [path.join(core, f), path.join("core", f)]),
+    [path.join(core, "LICENSE"), path.join("core", "LICENSE")],
+    // "4.0.0_best_int" is the LSTM-only model (about 3 MB), matching OCR_MODEL_FOLDER.
+    [path.join("node_modules", "@tesseract.js-data", "eng", "4.0.0_best_int", "eng.traineddata.gz"), path.join("lang", "eng.traineddata.gz")],
+  ]);
+  console.log(`Copied tesseract.js ${ocrDir} assets to ${ocrOut}`);
+}

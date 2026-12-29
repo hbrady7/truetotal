@@ -3,7 +3,11 @@
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { checkerReducer, initialState, manualDocument, type Step } from "@/lib/checker/state";
-import { ReadError, readPdfOnDevice, readTextOnDevice } from "@/lib/reader/client";
+import { type ClaudeStatus, claudeStatus } from "@/lib/claude/status";
+import type { CaseDocument } from "@/lib/model";
+import { checkPhotosOnDevice, ReadError, readPdfOnDevice, readPhotosOnDevice, readTextOnDevice } from "@/lib/reader/client";
+import type { PhotoQuality } from "@/lib/reader/ocr";
+import type { PageText } from "@/lib/reader/types";
 import type { NextStep } from "@/lib/rules/types";
 import { AddStep } from "./add-step";
 import { StepHeader } from "./step-header";
@@ -11,7 +15,7 @@ import { StepHeader } from "./step-header";
 function StepLoading() {
   return (
     <p role="status" aria-live="polite" className="mt-8 flex items-center gap-3 text-lg">
-      <span aria-hidden="true" className="size-5 animate-spin rounded-full border-[3px] border-primary-soft border-t-primary" />
+      <span aria-hidden="true" className="size-5 shrink-0 animate-spin rounded-full border-[3px] border-primary-soft border-t-primary" />
       Loading the next step…
     </p>
   );
@@ -22,6 +26,31 @@ const ReviewStep = dynamic(() => import("./review-step").then((m) => m.ReviewSte
 const ActStep = dynamic(() => import("./act-step").then((m) => m.ActStep), { loading: () => <StepLoading /> });
 const QuestionsStep = dynamic(() => import("./questions-step").then((m) => m.QuestionsStep), { loading: () => <StepLoading /> });
 const ResultsStep = dynamic(() => import("./results-step").then((m) => m.ResultsStep), { loading: () => <StepLoading /> });
+
+const isPdf = (file: File) => file.type === "application/pdf" || /\.pdf$/i.test(file.name);
+const isPhoto = (file: File) => file.type.startsWith("image/") || /\.(jpe?g|png|webp|heic|heif|gif|bmp|tiff?)$/i.test(file.name);
+
+function photoProblem(q: PhotoQuality): string | null {
+  if (q.tooDark && q.blurry) return "looks dark and blurry";
+  if (q.tooDark) return "looks dark";
+  if (q.blurry) return "looks blurry";
+  return null;
+}
+
+function photosName(files: File[]): string {
+  return files.length === 1 ? files[0]!.name : `${files[0]!.name} and ${files.length - 1} more ${files.length === 2 ? "page" : "pages"}`;
+}
+
+type PhotoCheck = { files: File[]; target?: string; problems: string[]; note?: string };
+
+/** Files waiting for the person to choose how to read them (only when the Claude reader is on). */
+type ReadChoice = { files: File[] };
+
+const CLAUDE_FELL_BACK = "Claude couldn't read this just now, so we read it on this device instead.";
+
+function withNote(document: CaseDocument, note?: string): CaseDocument {
+  return note ? { ...document, notes: [note, ...document.notes] } : document;
+}
 
 const INTROS: Partial<Record<Step, string>> = {
   add: "Start with your bill. Everything is read on this device.",
@@ -36,6 +65,12 @@ export function Checker() {
   const [reading, setReading] = useState<{ name: string; message: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [actFocus, setActFocus] = useState<NextStep | undefined>(undefined);
+  const [photoCheck, setPhotoCheck] = useState<PhotoCheck | null>(null);
+  const [claude, setClaude] = useState<ClaudeStatus>("off");
+  const [choice, setChoice] = useState<ReadChoice | null>(null);
+  // Pages already read for each photo document, so another page can be added without reading them again.
+  const photoPages = useRef(new Map<string, PageText[]>());
+  const [pageableDocs, setPageableDocs] = useState<string[]>([]);
   const cancelRef = useRef<(() => void) | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const firstRender = useRef(true);
@@ -51,22 +86,78 @@ export function Checker() {
     window.scrollTo({ top: 0 });
   }, [state.step]);
 
-  const readFile = useCallback(async (file: File) => {
-    const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
-    if (!isPdf) {
-      setError(
-        file.type.startsWith("image/")
-          ? `Reading photos is coming soon. For now, add a PDF, paste the text of your bill, or type the lines in. (${file.name})`
-          : `${file.name} isn't a PDF. Add a PDF of your bill, paste its text, or type the lines in.`,
-      );
+  // Offer the Claude reader only if the site has it turned on.
+  useEffect(() => {
+    let live = true;
+    void claudeStatus().then((s) => live && setClaude(s));
+    return () => {
+      live = false;
+    };
+  }, []);
+
+  /** Reads photos as one document (one page each), or as more pages of an existing photo document. */
+  const readPhotos = useCallback(async (files: File[], target?: string, note?: string) => {
+    const existing = target ? state.documents.find((d) => d.id === target) : undefined;
+    const name = existing?.name ?? photosName(files);
+    setReading({ name, message: "Getting ready" });
+    const job = readPhotosOnDevice(files, name, (message) => setReading({ name, message }), target ? photoPages.current.get(target) : undefined);
+    cancelRef.current = job.cancel;
+    try {
+      const { document: read, photoPages: pages } = await job.promise;
+      const document = withNote(read, note);
+      const docId = existing ? existing.id : document.id;
+      if (pages) photoPages.current.set(docId, pages);
+      if (existing) dispatch({ type: "replaceDocument", docId, document });
+      else dispatch({ type: "addDocument", document });
+      setPageableDocs((ids) => (ids.includes(docId) ? ids : [...ids, docId]));
+      return true;
+    } catch (e) {
+      if (e instanceof ReadError && e.code === "cancelled") return false;
+      setError(e instanceof ReadError ? e.message : "Something went wrong while reading this photo. Try again, or type the lines in.");
       return false;
+    } finally {
+      cancelRef.current = null;
+      setReading(null);
     }
+  }, [state.documents]);
+
+  /** Checks photos for blur and darkness first; a bad one waits for the person to retake it or go ahead. */
+  const startPhotos = useCallback(
+    async (files: File[], target?: string, note?: string): Promise<"added" | "waiting" | "failed"> => {
+      setReading({ name: photosName(files), message: "Checking the photo" });
+      const job = checkPhotosOnDevice(files);
+      cancelRef.current = job.cancel;
+      let quality: PhotoQuality[];
+      try {
+        quality = await job.promise;
+      } catch (e) {
+        if (!(e instanceof ReadError && e.code === "cancelled")) setError(e instanceof ReadError ? e.message : "We couldn't open this photo.");
+        return "failed";
+      } finally {
+        cancelRef.current = null;
+        setReading(null);
+      }
+      const problems = quality.flatMap((q, i) => {
+        const problem = photoProblem(q);
+        if (!problem) return [];
+        return [files.length === 1 ? `This photo ${problem}` : `Photo ${i + 1} (${files[i]!.name}) ${problem}`];
+      });
+      if (problems.length > 0) {
+        setPhotoCheck({ files, target, problems, note });
+        return "waiting";
+      }
+      return (await readPhotos(files, target, note)) ? "added" : "failed";
+    },
+    [readPhotos],
+  );
+
+  const readFile = useCallback(async (file: File, note?: string) => {
     setReading({ name: file.name, message: "Getting ready" });
     const job = readPdfOnDevice(file, (message) => setReading({ name: file.name, message }));
     cancelRef.current = job.cancel;
     try {
       const { document } = await job.promise;
-      dispatch({ type: "addDocument", document });
+      dispatch({ type: "addDocument", document: withNote(document, note) });
       return true;
     } catch (e) {
       if (e instanceof ReadError && e.code === "cancelled") return false;
@@ -78,15 +169,105 @@ export function Checker() {
     }
   }, []);
 
+  /** Reads PDFs one by one and photos chosen together as one document, all on this device. */
+  const readOnDevice = useCallback(
+    async (files: File[], note?: string) => {
+      let ok = true;
+      for (const file of files.filter(isPdf)) if (!(await readFile(file, note))) ok = false;
+      // Photos chosen together are pages of one document.
+      const photos = files.filter((f) => !isPdf(f) && isPhoto(f));
+      if (photos.length > 0) {
+        const outcome = await startPhotos(photos, undefined, note);
+        if (outcome !== "added") ok = false;
+      }
+      return ok;
+    },
+    [readFile, startPhotos],
+  );
+
   const onFiles = useCallback(
     async (files: File[]) => {
       setError(null);
-      let added = 0;
-      for (const file of files) if (await readFile(file)) added += 1;
-      if (added > 0 && files.length === added) dispatch({ type: "goTo", step: "review" });
+      const other = files.filter((f) => !isPdf(f) && !isPhoto(f));
+      if (other.length > 0) setError(`${other[0]!.name} isn't a PDF or a photo. Add a PDF or a photo of your bill, paste its text, or type the lines in.`);
+      const readable = files.filter((f) => isPdf(f) || isPhoto(f));
+      if (readable.length === 0) return;
+      // With the Claude reader on, the person chooses how to read it. Nothing is sent until they do.
+      if (claude === "on") {
+        setChoice({ files: readable });
+        return;
+      }
+      if ((await readOnDevice(readable)) && other.length === 0) dispatch({ type: "goTo", step: "review" });
     },
-    [readFile],
+    [claude, readOnDevice],
   );
+
+  /** Reads with Claude; if Claude can't, reads on this device and says so. */
+  const readWithClaudeOrDevice = useCallback(
+    async (files: File[]) => {
+      const { readWithClaude, ClaudeUnavailable } = await import("@/lib/claude/client");
+      const groups: { files: File[]; source: "pdf" | "photos"; name: string }[] = [
+        ...files.filter(isPdf).map((f) => ({ files: [f], source: "pdf" as const, name: f.name })),
+        ...(files.some((f) => !isPdf(f)) ? [{ files: files.filter((f) => !isPdf(f)), source: "photos" as const, name: photosName(files.filter((f) => !isPdf(f))) }] : []),
+      ];
+      let ok = true;
+      for (const group of groups) {
+        setReading({ name: group.name, message: "Getting the pages ready" });
+        const job = readWithClaude(group.files, group.source, group.name, (message) => setReading({ name: group.name, message }));
+        cancelRef.current = job.cancel;
+        try {
+          const { document } = await job.promise;
+          dispatch({ type: "addDocument", document });
+        } catch (e) {
+          if (e instanceof ReadError && e.code === "cancelled") {
+            ok = false;
+            continue;
+          }
+          if (!(e instanceof ClaudeUnavailable)) setError("Something went wrong while reading this file. Try again, or type the lines in.");
+          cancelRef.current = null;
+          setReading(null);
+          if (!(await readOnDevice(group.files, CLAUDE_FELL_BACK))) ok = false;
+        } finally {
+          cancelRef.current = null;
+          setReading(null);
+        }
+      }
+      return ok;
+    },
+    [readOnDevice],
+  );
+
+  const onChoose = useCallback(
+    async (method: "device" | "claude") => {
+      const pending = choice;
+      if (!pending) return;
+      setChoice(null);
+      const ok = method === "claude" ? await readWithClaudeOrDevice(pending.files) : await readOnDevice(pending.files);
+      if (ok) dispatch({ type: "goTo", step: "review" });
+    },
+    [choice, readOnDevice, readWithClaudeOrDevice],
+  );
+
+  const onAddPage = useCallback(
+    async (docId: string, files: File[]) => {
+      setError(null);
+      const photos = files.filter(isPhoto);
+      if (photos.length === 0) {
+        setError("Add a page as a photo.");
+        return;
+      }
+      await startPhotos(photos, docId);
+    },
+    [startPhotos],
+  );
+
+  const onUseAnyway = useCallback(async () => {
+    const check = photoCheck;
+    if (!check) return;
+    setPhotoCheck(null);
+    const added = await readPhotos(check.files, check.target, check.note);
+    if (added && !check.target) dispatch({ type: "goTo", step: "review" });
+  }, [photoCheck, readPhotos]);
 
   const onPaste = useCallback(async (text: string) => {
     setError(null);
@@ -110,11 +291,12 @@ export function Checker() {
     try {
       const response = await fetch("/samples/sample-bill.pdf");
       const blob = await response.blob();
-      await onFiles([new File([blob], "Sample bill (made up).pdf", { type: "application/pdf" })]);
+      // The sample is a made-up PDF with a text layer: always read it on the device.
+      if (await readOnDevice([new File([blob], "Sample bill (made up).pdf", { type: "application/pdf" })])) dispatch({ type: "goTo", step: "review" });
     } catch {
       setError("We couldn't load the sample bill. Check your connection and try again.");
     }
-  }, [onFiles]);
+  }, [readOnDevice]);
 
   // Fetch the next step's code while the person is busy with this one.
   useEffect(() => {
@@ -152,9 +334,29 @@ export function Checker() {
             dispatch({ type: "goTo", step: "review" });
           }}
           onSample={onSample}
-          onRemove={(docId) => dispatch({ type: "removeDocument", docId })}
+          onRemove={(docId) => {
+            photoPages.current.delete(docId);
+            setPageableDocs((ids) => ids.filter((id) => id !== docId));
+            dispatch({ type: "removeDocument", docId });
+          }}
           onCancel={() => cancelRef.current?.()}
           onContinue={() => dispatch({ type: "goTo", step: "review" })}
+          photoCheck={photoCheck ? { problems: photoCheck.problems, target: photoCheck.target } : null}
+          onUseAnyway={onUseAnyway}
+          onDismissCheck={() => setPhotoCheck(null)}
+          pageableDocs={pageableDocs}
+          onAddPage={onAddPage}
+          choice={
+            choice
+              ? {
+                  name: choice.files.map((f) => f.name).join(", "),
+                  count: choice.files.length,
+                  recommended: choice.files.every(isPdf) ? "device" : "claude",
+                }
+              : null
+          }
+          onChoose={onChoose}
+          onCancelChoice={() => setChoice(null)}
         />
       ) : null}
 

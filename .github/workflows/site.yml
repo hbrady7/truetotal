@@ -3,6 +3,8 @@
 #
 #   push to main/build  -> light verify (types, lint, unit tests, build, secret check) + gitleaks
 #   pull request / manual run -> full verify (adds end-to-end, accessibility and Lighthouse) + gitleaks
+#   Monday and Thursday -> Claude reader eval, only if the ANTHROPIC_API_KEY secret exists
+#     (schedules run from the default branch, so this starts at launch; it can also be run by hand)
 name: Site
 
 on:
@@ -16,10 +18,16 @@ on:
       - "evals/reports/**"
   pull_request:
     branches: [main]
+  schedule:
+    - cron: "17 9 * * 1,4"
   workflow_dispatch:
     inputs:
       refresh_data:
         description: "Rebuild every dataset from its official source"
+        type: boolean
+        default: false
+      claude_evals:
+        description: "Run the Claude reader eval (needs the ANTHROPIC_API_KEY secret; costs a few dollars)"
         type: boolean
         default: false
 
@@ -36,6 +44,7 @@ env:
 jobs:
   verify:
     name: Verify
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -119,8 +128,46 @@ jobs:
           git commit -m "Data: refresh ${{ steps.changed.outputs.datasets }}"
           git push origin HEAD:${{ github.ref_name }}
 
+  claude-evals:
+    name: Claude reader eval
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.claude_evals)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - name: Is there a key?
+        id: key
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then echo "No ANTHROPIC_API_KEY secret, so there's nothing to test."; echo "present=false" >> "$GITHUB_OUTPUT"; else echo "present=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v7
+        if: steps.key.outputs.present == 'true'
+      - uses: actions/setup-node@v7
+        if: steps.key.outputs.present == 'true'
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - if: steps.key.outputs.present == 'true'
+        run: npm ci
+      - name: Read 30 synthetic documents with Claude
+        if: steps.key.outputs.present == 'true'
+        run: npx tsx evals/reader-claude.ts
+      - name: Save the report
+        if: steps.key.outputs.present == 'true'
+        run: |
+          # Commit as the owner so Vercel's Hobby plan accepts the push (reports don't trigger a build).
+          git config user.name "Hollis Brady"
+          git config user.email "hollisbrady2004@gmail.com"
+          git add evals/reports/reader-claude.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Evals: Claude reader report"
+          git push origin HEAD:${{ github.ref_name }}
+
   secrets:
     name: Secret scan
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

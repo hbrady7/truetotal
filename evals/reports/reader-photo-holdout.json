@@ -1,0 +1,127 @@
+{
+  "eval": "reader-photo",
+  "set": "holdout",
+  "quick": false,
+  "documents": {
+    "clean": 80,
+    "hard": 40
+  },
+  "clean": {
+    "lines": 715,
+    "exactLineRecall": 0.9748,
+    "exactLinePrecision": 0.9859
+  },
+  "hard": {
+    "lines": 275,
+    "exactLineRecall": 0.6909,
+    "wrongLines": 74,
+    "wrongLinesFlaggedForReview": 0.7027
+  },
+  "target": {
+    "cleanExactLineRecall": 0.9,
+    "hardWrongLinesFlagged": 0.8
+  },
+  "pass": false,
+  "worst": [
+    {
+      "id": "photo-clean-930012",
+      "problems": [
+        "extra (flagged): \"| Belance Due\" 26634"
+      ]
+    },
+    {
+      "id": "photo-clean-930017",
+      "problems": [
+        "flagged: units 100 vs 1"
+      ]
+    },
+    {
+      "id": "photo-clean-930019",
+      "problems": [
+        "missed: DEBRIDE SUBQ TISSUE 28700",
+        "missed: SUBSQ HOSP CARE LEVEL 2 34000",
+        "missed: INIT HOSP CARE LEVEL 3 43247"
+      ]
+    },
+    {
+      "id": "photo-clean-930021",
+      "problems": [
+        "missed: ECG REPORT ONLY 3830"
+      ]
+    },
+    {
+      "id": "photo-clean-930026",
+      "problems": [
+        "UNFLAGGED: code J2250 vs 12250"
+      ]
+    },
+    {
+      "id": "photo-clean-930030",
+      "problems": [
+        "flagged: code J7030 vs 37030"
+      ]
+    },
+    {
+      "id": "photo-clean-930043",
+      "problems": [
+        "missed: OFFICE/OUTPT VISIT EST MOD 31700",
+        "missed: OFFICE VISIT EST LEVEL 3 18800"
+      ]
+    },
+    {
+      "id": "photo-clean-930044",
+      "problems": [
+        "flagged: units 2 vs 1",
+        "flagged: units 3 vs 1",
+        "flagged: units 7 vs 1"
+      ]
+    },
+    {
+      "id": "photo-clean-930056",
+      "problems": [
+        "flagged: code J2250 vs 12250"
+      ]
+    },
+    {
+      "id": "photo-clean-930068",
+      "problems": [
+        "missed: EKG INTERPRETATION ONLY 5900",
+        "missed: INIT HOSP CARE LEVEL 3 39575",
+        "missed: EKG INTERPRETATION ONLY 4200"
+      ]
+    },
+    {
+      "id": "photo-clean-930072",
+      "problems": [
+        "flagged: desc \"KETOROLAC INJ 15MG\" vs \"KETOROLAC INJ 15 MG\"",
+        "UNFLAGGED: desc \"CATHETER IV 20G\" vs \"CATHETER 1V 20G\""
+      ]
+    },
+    {
+      "id": "photo-hard-935008",
+      "problems": [
+        "flagged: date 2025-09-19 vs 2025-08-19"
+      ]
+    },
+    {
+      "id": "photo-hard-935009",
+      "problems": [
+        "flagged: desc \"GLUCOSE QUANT BLOOD\" vs \"1 GLUCOSE QUANT BLOOD\"",
+        "flagged: desc \"BNP NATRIURETIC PEPTIDE\" vs \"1 BNP NATRIURETIC PEPTIDE\""
+      ]
+    },
+    {
+      "id": "photo-hard-935010",
+      "problems": [
+        "flagged: code J0131 vs undefined; desc \"IV TYLENOL PER 10MG\" vs \"JO131 IV TYLENOL PER 10MG\""
+      ]
+    },
+    {
+      "id": "photo-hard-935011",
+      "problems": [
+        "missed: Office visit, established, level 4 37900",
+        "missed: ECG REPORT ONLY 8700"
+      ]
+    }
+  ]
+}

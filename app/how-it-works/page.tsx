@@ -36,7 +36,8 @@ export default function HowItWorksPage() {
       <h2>1. Reading your bill</h2>
       <p>
         Your phone or computer reads the bill. For a PDF, we pull the text straight from the file. For a
-        photo, we straighten and sharpen the image, then read the words on your device. We rebuild each
+        photo or a scanned page, we even out the light, straighten the page, then read the words on your
+        device. The first photo downloads the reading engine from this site (about 7 MB). We rebuild each
         line of the bill: the date, the code, the description, how many, and the charge.
       </p>
       <p>

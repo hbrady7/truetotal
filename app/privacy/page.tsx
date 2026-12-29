@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <PageShell eyebrow="Policies" title="Privacy" updated="December 27, 2026">
+    <PageShell eyebrow="Policies" title="Privacy" updated="December 29, 2026">
       <SummaryBox>
         <ul>
           <li>Your bill is read on your own phone or computer. We don&apos;t receive it.</li>
@@ -74,15 +74,23 @@ export default function PrivacyPage() {
         </li>
         <li>
           <strong>What we keep:</strong> nothing. Our server handles the request in memory and does not
-          save or log your pages, the text, or the result.
+          save or log your pages, the text, or the result. For each request it logs only a random
+          request number, the number of pages, how long it took, whether it worked, and how much of the
+          API it used.
         </li>
         <li>
           <strong>What Anthropic keeps:</strong> under Anthropic&apos;s published policy for its API,
           inputs and outputs are deleted within 30 days. They can be kept longer only if they are
           flagged for breaking Anthropic&apos;s usage policy, or when the law requires it. Anthropic
-          does not use API data to train its models by default.
+          does not use API data to train its models by default. The Claude model we use requires this
+          standard 30-day retention.
         </li>
       </ul>
+      <p>
+        On the results page you can also ask Claude to write a short summary. That sends only the
+        findings and totals, never your pages, your answers, your name or your account number, under
+        the same rules.
+      </p>
       <p>
         If you&apos;d rather not send anything, choose &quot;Read privately on this device.&quot; Every
         feature works that way.

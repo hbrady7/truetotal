@@ -37,6 +37,7 @@ export function readPages(pages: PageText[], info: ReadInfo): CaseDocument {
     info.referenceYear ??
     Number((preliminary.statementDate ?? preliminary.serviceFromDate ?? "").slice(0, 4) || (info.now ?? new Date()).getFullYear());
 
+  // OCR repairs apply row by row, to rows from OCR pages only (a PDF can mix text and scanned pages).
   const { lines: parsed, headerRows, tableRows } = parseLines(rows, { referenceYear });
   const excluded = new Set([...headerRows, ...tableRows]);
   const { factRows: _factRows, ...header } = extractHeader(rows, excluded);
@@ -51,12 +52,23 @@ export function readPages(pages: PageText[], info: ReadInfo): CaseDocument {
     header.mentionsInsurance = true;
   }
 
+  // On OCR pages, a date outside the printed dates of service is more likely a misread digit than a
+  // billing error, so the person is asked to check it before the rules run.
+  const ocrPages = new Set(pages.filter((p) => p.ocr).map((p) => p.page));
+  const from = header.admissionDate ?? header.serviceFromDate;
+  const to = header.dischargeDate ?? header.serviceToDate;
+  const outsideStay = (date: string | undefined) => Boolean(date && from && to && (date < from || date > to));
+
   const lines: BillLine[] =
     kind === "eob"
       ? []
       : parsed.map(({ rowIndex: _row, descriptionX0: _x, ...line }) => {
           void _row;
           void _x;
+          if (line.page !== undefined && ocrPages.has(line.page) && line.kind === "charge" && outsideStay(line.date)) {
+            line.fieldConfidence = { ...line.fieldConfidence, date: Math.min(line.fieldConfidence.date ?? 1, 0.6) };
+            line.confidence = Math.min(line.confidence, 0.6);
+          }
           return { ...line, id: newId("line"), docId };
         });
 

@@ -16,8 +16,11 @@ type PdfDocumentLike = {
 type PdfPageLike = {
   getViewport(params: { scale: number }): { width: number; height: number; convertToViewportPoint(x: number, y: number): number[] };
   getTextContent(params?: Record<string, unknown>): Promise<{ items: unknown[] }>;
+  render?(params: Record<string, unknown>): { promise: Promise<void> };
   cleanup?: () => void;
 };
+
+export type { PdfPageLike };
 
 type RawItem = { str: string; transform: number[]; width: number; height: number; hasEOL?: boolean };
 
@@ -33,7 +36,14 @@ export const MAX_PDF_PAGES = 40;
 export async function extractPdfText(
   pdfjs: PdfJsLike,
   data: Uint8Array,
-  options: { maxPages?: number; extraParams?: Record<string, unknown> } = {},
+  options: {
+    maxPages?: number;
+    extraParams?: Record<string, unknown>;
+    /** Called while a page with no text layer is still open, so it can be rendered and read with OCR. */
+    onPageWithoutText?: (page: PdfPageLike, pageNumber: number) => Promise<void>;
+    /** Called for every page while it's open (to render it for the Claude reader). */
+    onPage?: (page: PdfPageLike, pageNumber: number) => Promise<void>;
+  } = {},
 ): Promise<PdfTextResult> {
   const task = pdfjs.getDocument({
     data,
@@ -68,7 +78,11 @@ export async function extractPdfText(
         });
         characters += raw.str.trim().length;
       }
-      if (characters < 20) pagesWithoutText.push(n);
+      if (characters < 20) {
+        pagesWithoutText.push(n);
+        await options.onPageWithoutText?.(page, n);
+      }
+      await options.onPage?.(page, n);
       pages.push({ page: n, width: viewport.width, height: viewport.height, items });
       page.cleanup?.();
     }

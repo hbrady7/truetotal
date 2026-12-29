@@ -5,6 +5,8 @@ import type { BillLine, CaseDocument } from "@/lib/model";
 import { formatUSD } from "@/lib/money";
 import { FAR_ABOVE_RATIO } from "@/lib/rules/price-01";
 import type { Answers, NextStep } from "@/lib/rules/types";
+import { summaryFacts } from "@/lib/claude/facts";
+import { ClaudeSummary } from "./claude-summary";
 import { FindingCard } from "./finding-card";
 import { useCheckResult } from "./use-check-result";
 
@@ -38,7 +40,7 @@ export function ResultsStep({
   if (!result) {
     return (
       <p role="status" aria-live="polite" className="mt-8 flex items-center gap-3 text-lg">
-        <span aria-hidden="true" className="size-5 animate-spin rounded-full border-[3px] border-primary-soft border-t-primary" />
+        <span aria-hidden="true" className="size-5 shrink-0 animate-spin rounded-full border-[3px] border-primary-soft border-t-primary" />
         Checking your bill against Medicare&apos;s coding rules and prices…
       </p>
     );
@@ -112,6 +114,7 @@ export function ResultsStep({
             <p key={p}>{p}</p>
           ))}
         </div>
+        <ClaudeSummary facts={summaryFacts(documents, result.findings, result.savings)} />
       </section>
 
       {actionable.length > 0 ? (

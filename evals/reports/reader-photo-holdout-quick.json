@@ -1,0 +1,26 @@
+{
+  "eval": "reader-photo",
+  "set": "holdout",
+  "quick": true,
+  "documents": {
+    "clean": 8,
+    "hard": 4
+  },
+  "clean": {
+    "lines": 45,
+    "exactLineRecall": 1,
+    "exactLinePrecision": 1
+  },
+  "hard": {
+    "lines": 42,
+    "exactLineRecall": 1,
+    "wrongLines": 0,
+    "wrongLinesFlaggedForReview": 0
+  },
+  "target": {
+    "cleanExactLineRecall": 0.9,
+    "hardWrongLinesFlagged": 0.8
+  },
+  "pass": true,
+  "worst": []
+}

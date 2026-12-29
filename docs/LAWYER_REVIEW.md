@@ -98,6 +98,8 @@ Question for the lawyer: does any template read as legal advice or as practicing
 
 _Filled in during M1 and M12._
 
+- **Consent for the optional Claude reader** (the checker's "How should we read this file?" card, `src/components/checker/add-step.tsx`, and the privacy page's "If you choose Read with Claude" section). Nothing is sent unless the visitor presses "Read with Claude"; nothing is pre-selected. The text says what is sent (the pages, or a PDF's text), to whom (Anthropic's Claude), that we don't store it or log its content, and Anthropic's API policy as published on December 29, 2026: inputs and outputs deleted within 30 days unless flagged for a usage-policy review or required by law, and not used for training by default (privacy.claude.com). Please confirm a button press with this text next to it is adequate consent under the health privacy laws in section 9 (Washington's My Health My Data Act requires consent for sharing consumer health data).
+
 ## 7. Code sets and copyrighted text
 
 - CPT codes and descriptors belong to the American Medical Association. We use code numbers and CMS prices only, and write our own plain-English descriptions.

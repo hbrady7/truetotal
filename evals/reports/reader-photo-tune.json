@@ -1,0 +1,134 @@
+{
+  "eval": "reader-photo",
+  "set": "tune",
+  "quick": false,
+  "documents": {
+    "clean": 120,
+    "hard": 60
+  },
+  "clean": {
+    "lines": 1026,
+    "exactLineRecall": 0.9503,
+    "exactLinePrecision": 0.9596
+  },
+  "hard": {
+    "lines": 511,
+    "exactLineRecall": 0.5558,
+    "wrongLines": 182,
+    "wrongLinesFlaggedForReview": 0.9945
+  },
+  "target": {
+    "cleanExactLineRecall": 0.9,
+    "hardWrongLinesFlagged": 0.8
+  },
+  "pass": true,
+  "worst": [
+    {
+      "id": "photo-clean-30008",
+      "problems": [
+        "flagged: amount -640529 vs -8640529",
+        "flagged: amount -640529 vs -8640529"
+      ]
+    },
+    {
+      "id": "photo-clean-30009",
+      "problems": [
+        "missed: SURGICAL PACK GENERAL 6925"
+      ]
+    },
+    {
+      "id": "photo-clean-30013",
+      "problems": [
+        "flagged: units 71 vs 7"
+      ]
+    },
+    {
+      "id": "photo-clean-30048",
+      "problems": [
+        "missed: JOINT INJECTION MAJOR 20225",
+        "missed: SUBSEQUENT HOSPITAL CARE MOD 22466"
+      ]
+    },
+    {
+      "id": "photo-clean-30050",
+      "problems": [
+        "flagged: units 3 vs 1"
+      ]
+    },
+    {
+      "id": "photo-clean-30060",
+      "problems": [
+        "flagged: desc \"INTENSIVE CARE DAILY\" vs \"CARE DAILY\"",
+        "flagged: desc \"SODIUM CHLORIDE 0.9% 1000ML\" vs \"CHLORIDE 0.9% 1000ML\"",
+        "flagged: desc \"BNP\" vs \"\"",
+        "flagged: desc \"PTT\" vs \"\"",
+        "flagged: desc \"CEFTRIAXONE INJ 250MG\" vs \"INJ 250MG\"",
+        "flagged: desc \"FENTANYL PER 0.1 MG\" vs \"PER 0.1 MG\"",
+        "flagged: desc \"SPLINT FIBERGLASS\" vs \"FIBERGLASS\"",
+        "flagged: desc \"BMP\" vs \"\""
+      ]
+    },
+    {
+      "id": "photo-clean-30067",
+      "problems": [
+        "UNFLAGGED: desc \"AMBULANCE ALS LEVEL 1 EMERG\" vs \"AMBULANCE ALS LEVEL I EMERG\""
+      ]
+    },
+    {
+      "id": "photo-clean-30068",
+      "problems": [
+        "UNFLAGGED: desc \"INSURANCE PAYMENT - SAMPLE MUTUAL INSURANCE\" vs \"INSURANCE PAYMENT SAMPLE MUTUAL INSURANCE\""
+      ]
+    },
+    {
+      "id": "photo-clean-30073",
+      "problems": [
+        "missed: OFFICE VISIT EST LEVEL 4 31575"
+      ]
+    },
+    {
+      "id": "photo-clean-30077",
+      "problems": [
+        "missed: SUTURE NYLON 4-0 24600",
+        "missed: SURGICAL PACK GENERAL 33650"
+      ]
+    },
+    {
+      "id": "photo-clean-30081",
+      "problems": [
+        "flagged: desc \"UPPER GI ENDOSCOPY W BIOPSY\" vs \"‘UPPER GI ENDOSCOPY W BIOPSY\""
+      ]
+    },
+    {
+      "id": "photo-clean-30084",
+      "problems": [
+        "flagged: desc \"AMBULANCE BLS EMERGENCY\" vs \"BLS EMERGENCY\"",
+        "flagged: desc \"AMBULANCE MILEAGE PER STATUTE MILE\" vs \"MILEAGE PER STATUTE\""
+      ]
+    },
+    {
+      "id": "photo-clean-30086",
+      "problems": [
+        "missed: INITIAL HOSPITAL CARE HIGH 74000",
+        "missed: DEBRIDE SUBQ TISSUE 61408",
+        "missed: ECG REPORT ONLY 3343",
+        "missed: EKG INTERPRETATION ONLY 7181"
+      ]
+    },
+    {
+      "id": "photo-clean-30087",
+      "problems": [
+        "flagged: desc \"ER VISIT LEVEL 5\" vs \"ER VISIT LEVEL §\""
+      ]
+    },
+    {
+      "id": "photo-clean-30093",
+      "problems": [
+        "UNFLAGGED: desc \"BLOOD GASES ANY COMBO\" vs \"BLOOD GASES ANY\"",
+        "flagged: desc \"FENTANYL CITRATE INJ 0.1MG\" vs \"FENTANYL CITRATE INJ\"",
+        "flagged: desc \"ACETAMINOPHEN INJ 10MG\" vs \"ACETAMINOPHEN INJ\"",
+        "UNFLAGGED: desc \"ONDANSETRON 4MG ODT\" vs \"ONDANSETRON 4MG\""
+      ]
+    }
+  ]
+}

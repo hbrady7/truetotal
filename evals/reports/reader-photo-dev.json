@@ -1,0 +1,174 @@
+{
+  "eval": "reader-photo",
+  "set": "dev",
+  "quick": false,
+  "documents": {
+    "clean": 0,
+    "hard": 80
+  },
+  "clean": {
+    "lines": 0,
+    "exactLineRecall": 0,
+    "exactLinePrecision": 0
+  },
+  "hard": {
+    "lines": 777,
+    "exactLineRecall": 0.6255,
+    "wrongLines": 228,
+    "wrongLinesFlaggedForReview": 0.9825
+  },
+  "target": {
+    "cleanExactLineRecall": 0.9,
+    "hardWrongLinesFlagged": 0.8
+  },
+  "pass": true,
+  "worst": [
+    {
+      "id": "photo-hard-65002",
+      "problems": [
+        "flagged: rev 0300 vs undefined; code 36415 vs 38415"
+      ]
+    },
+    {
+      "id": "photo-hard-65004",
+      "problems": [
+        "flagged: rev 0270 vs undefined",
+        "flagged: rev 0272 vs undefined",
+        "flagged: rev 0300 vs undefined",
+        "flagged: rev 0300 vs undefined",
+        "flagged: rev 0301 vs undefined",
+        "flagged: rev 0301 vs undefined",
+        "flagged: rev 0305 vs undefined",
+        "flagged: rev 0350 vs undefined"
+      ]
+    },
+    {
+      "id": "photo-hard-65005",
+      "problems": [
+        "flagged: units 3 vs 1",
+        "flagged: rev 0301 vs undefined",
+        "missed: PT/INR 3175",
+        "flagged: code J0696 vs undefined; units 2 vs 1",
+        "flagged: code J0131 vs undefined; units 54 vs 1",
+        "flagged: code J1100 vs undefined; units 6 vs 1",
+        "flagged: desc \"BNP\" vs \"Np\"",
+        "flagged: rev 0305 vs undefined; code 85730 vs undefined"
+      ]
+    },
+    {
+      "id": "photo-hard-65006",
+      "problems": [
+        "missed: IBUPROFEN 600MG TAB 1422",
+        "missed: Routine blood draw 3258",
+        "missed: UA WITH MICRO 4825",
+        "missed: PT/INR 8375",
+        "flagged: date 2026-05-14 vs undefined; desc \"PTT\" vs \"51472006 PTT\"",
+        "flagged: desc \"CBC NO DIFF\" vs \"CBCNO DIFF\"",
+        "flagged: desc \"MRI L-SPINE NON-CONTRAST\" vs \"51472026 MRIL-SPINE NON-CONTRAST\""
+      ]
+    },
+    {
+      "id": "photo-hard-65007",
+      "problems": [
+        "flagged: desc \"SURGICAL PATHOLOGY LEVEL IV\" vs \"SURGICAL PATHOLOGY v\"",
+        "flagged: desc \"RECOVERY EACH ADDL 30 MIN\" vs \"RECOVERY EACH ADDL 30\""
+      ]
+    },
+    {
+      "id": "photo-hard-65009",
+      "problems": [
+        "flagged: rev 0110 vs undefined",
+        "flagged: rev 0301 vs undefined",
+        "flagged: rev 0301 vs undefined",
+        "flagged: rev 0636 vs undefined; code J0696 vs undefined; desc \"ROCEPHIN PER 250MG\" vs \"JO696 ROCEPHIN PER 250MG\"",
+        "flagged: date 2026-11-21 vs 2026-11-20; rev 0301 vs undefined; desc \"COMPREHENSIVE METABOLIC PNL\" vs \"1172172026 COMPREHENSIVE METABOLIC PNL\"",
+        "flagged: rev 0636 vs undefined",
+        "flagged: rev 0636 vs undefined; code J3010 vs undefined; desc \"FENTANYL CITRATE INJ 0.1MG\" vs \"J3o10 FENTANYL CITRATE INJ 0.1MG\"",
+        "flagged: rev 0636 vs undefined; code J1885 vs undefined; desc \"TORADOL INJ PER 15MG\" vs \"J188s5 TORADOL INJ PER 15MG\""
+      ]
+    },
+    {
+      "id": "photo-hard-65010",
+      "problems": [
+        "flagged: desc \"MORPHINE SULFATE INJ 10MG\" vs \"MORPHINESULFATEINIIOMG\"",
+        "flagged: amount -263413 vs -5263413",
+        "flagged: amount -147511 vs -5147511"
+      ]
+    },
+    {
+      "id": "photo-hard-65011",
+      "problems": [
+        "missed: MIDAZOLAM INJ 1MG 4100",
+        "missed: HYDROMORPHONE INJ 4MG 5075",
+        "missed: ECG 12 LEAD TRACING 23700"
+      ]
+    },
+    {
+      "id": "photo-hard-65013",
+      "problems": [
+        "missed: PANTOPRAZOLE 40MG TAB 10600",
+        "flagged: date 2025-12-18 vs undefined; desc \"GLOVES STERILE PR\" vs \"To Ter GLOVES STERILE PR\"",
+        "flagged: date 2025-12-18 vs undefined; code 85025 vs 85028",
+        "missed: SURGICAL PATHOLOGY LEVEL IV 41300",
+        "missed: KNEE ARTHROSCOPY W MENISCECTOMY 1369500",
+        "missed: OPERATING ROOM SVCS LEVEL 3 364600",
+        "flagged: date 2025-12-18 vs undefined; amount 827784 vs 8277",
+        "flagged: date 2025-12-18 vs 2028-12-10; code J2270 vs undefined; desc \"MORPHINE INJ UP TO 10MG\" vs \"MORPHINE IN) UP TO 10MG\""
+      ]
+    },
+    {
+      "id": "photo-hard-65016",
+      "problems": [
+        "flagged: rev 0200 vs undefined",
+        "flagged: rev 0250 vs undefined",
+        "flagged: rev 0270 vs undefined",
+        "flagged: rev 0301 vs undefined",
+        "flagged: rev 0636 vs undefined; code J0696 vs undefined; units 4 vs 1; desc \"CEFTRIAXONE INJ 250MG\" vs \"JO696 CEFTRIAXONE INJ 250MG El\"",
+        "flagged: rev 0258 vs undefined",
+        "flagged: rev 0301 vs undefined",
+        "flagged: rev 0305 vs undefined"
+      ]
+    },
+    {
+      "id": "photo-hard-65017",
+      "problems": [
+        "flagged: desc \"EMERGENCY DEPT VISIT LVL 5\" vs \"EMERGENCY DEPT VISIT LVL \u00a7\""
+      ]
+    },
+    {
+      "id": "photo-hard-65018",
+      "problems": [
+        "missed: VENIPUNCTURE 2623",
+        "flagged: rev 0302 vs undefined",
+        "flagged: date 2025-06-27 vs 2025-08-27"
+      ]
+    },
+    {
+      "id": "photo-hard-65020",
+      "problems": [
+        "missed: TELEMETRY ELECTRODES 544",
+        "missed: SURGICAL PACK GENERAL 22395",
+        "flagged: date 2025-09-07 vs undefined",
+        "flagged: date 2025-09-07 vs undefined; desc \"BLOOD GASES ANY COMBO\" vs \"3 BLOOD GASES ANY COMBO\"",
+        "flagged: date 2025-09-07 vs undefined",
+        "flagged: date 2025-09-07 vs undefined",
+        "flagged: date 2025-09-07 vs undefined",
+        "flagged: date 2025-09-07 vs undefined"
+      ]
+    },
+    {
+      "id": "photo-hard-65021",
+      "problems": [
+        "missed: INITIAL HOSPITAL CARE HIGH 72400",
+        "missed: OFFICE VISIT, NEW PATIENT, LEVEL 4 35900",
+        "missed: OFFICE VISIT, NEW PATIENT, LEVEL 4 42383"
+      ]
+    },
+    {
+      "id": "photo-hard-65022",
+      "problems": [
+        "flagged: date 2025-10-30 vs 2028-10-30"
+      ]
+    }
+  ]
+}

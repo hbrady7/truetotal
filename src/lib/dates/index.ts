@@ -67,7 +67,8 @@ export function parseDate(input: string, options: ParseDateOptions = {}): IsoDat
   m = /^(\d{2})(\d{2})(\d{4})$/.exec(text);
   if (m) return toIso(Number(m[3]), Number(m[1]), Number(m[2]));
 
-  m = /^([A-Za-z]{3,9})\.? (\d{1,2}),? (\d{4}|\d{2})$/.exec(text);
+  // "Sep 10, 2026", "Sep 10 2026" and "Sep 10,2026" (some bills print no space after the comma).
+  m = /^([A-Za-z]{3,9})\.? (\d{1,2})(?:, ?| )(\d{4}|\d{2})$/.exec(text);
   if (m && MONTHS[m[1]!.toLowerCase()]) {
     const year = m[3]!.length === 2 ? expandYear(Number(m[3]), pivot) : Number(m[3]);
     return toIso(year, MONTHS[m[1]!.toLowerCase()]!, Number(m[2]));

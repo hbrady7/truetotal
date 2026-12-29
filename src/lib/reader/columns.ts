@@ -44,8 +44,10 @@ const HEADER_PATTERNS: [ColumnField, RegExp][] = [
   ["internalCode", /^(charge\s*(code|#|no\.?)|cdm(\s*#)?|item\s*(#|no\.?|code)|chg\s*code|svc\s*code)$/i],
   ["modifiers", /^(mod(ifier)?s?\.?)$/i],
   ["code", /^(cpt(\s*\/\s*hcpcs)?(\s*code)?|hcpcs(\s*\/\s*cpt)?(\s*code)?|cpt\s*\/?\s*hcpcs|proc(edure)?\.?\s*code|code|billing\s*code|cpt\/mod|test\s*code|service\s*code)$/i],
-  ["description", /^(?:(?:(?:item|service|procedure|charge|test)\s*)?desc(?:ription|\.)?|services?(?:\s*provided)?|description\s*of\s*services?|type\s*of\s*service|item|procedure|details?|test(?:\s*name)?)$/i],
-  ["units", /^(qty\.?|quantity|units?|unit\s*count|days|units\s*\/\s*qty|#)$/i],
+  // "desc\w*" also takes OCR slips like "Descripton".
+  ["description", /^(?:(?:(?:item|service|procedure|charge|test)\s*)?desc\w*\.?|services?(?:\s*provided)?|description\s*of\s*services?|type\s*of\s*service|item|procedure|details?|test(?:\s*name)?)$/i],
+  // OCR often reads "Qty" as "oty", "0ty" or "Gty".
+  ["units", /^([qo0g]ty\.?|qtv|quantity|units?|unit\s*count|days|units\s*\/\s*qty|#)$/i],
   ["unitPrice", /^(unit\s*(price|charge|cost)|price|rate|each)$/i],
   ["insurancePaid", /^(ins(urance)?\.?\s*(paid|payments?|pmt)|plan\s*(paid|pays|payments?)|paid\s*by\s*(insurance|(your\s*)?plan)|insurance\s*paid|what\s*(your\s*)?plan\s*paid)$/i],
   ["adjustment", /^(adj(ustments?|\.)?|discounts?|contractual(\s*adj(ustment)?)?|write[\s-]?off|plan\s*discount|network\s*(savings|discount))$/i],
@@ -66,6 +68,66 @@ export function headerField(text: string): ColumnField | null {
     if (re.test(t)) return field;
   }
   return null;
+}
+
+/** Common column labels, for matching labels OCR misspelled by a letter ("Sve Date", "tem Description"). */
+const COMMON_LABELS: [string, ColumnField][] = [
+  ["service date", "date"],
+  ["svc date", "date"],
+  ["date of service", "date"],
+  ["dates of service", "date"],
+  ["rev code", "revenueCode"],
+  ["revenue code", "revenueCode"],
+  ["cpt/hcpcs", "code"],
+  ["hcpcs", "code"],
+  ["cpt code", "code"],
+  ["procedure code", "code"],
+  ["modifier", "modifiers"],
+  ["description", "description"],
+  ["item description", "description"],
+  ["service description", "description"],
+  ["description of service", "description"],
+  ["quantity", "units"],
+  ["units", "units"],
+  ["unit price", "unitPrice"],
+  ["charges", "amount"],
+  ["amount", "amount"],
+  ["total charges", "amount"],
+  ["insurance paid", "insurancePaid"],
+  ["adjustments", "adjustment"],
+  ["patient balance", "patientBalance"],
+  ["you owe", "patientBalance"],
+];
+
+function editDistance(a: string, b: string): number {
+  const row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i += 1) {
+    let prev = row[0]!;
+    row[0] = i;
+    for (let j = 1; j <= b.length; j += 1) {
+      const next = row[j]!;
+      row[j] = Math.min(row[j]! + 1, row[j - 1]! + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = next;
+    }
+  }
+  return row[b.length]!;
+}
+
+/** A label within one typo of a common one (two for long labels), used only for OCR text. */
+export function fuzzyHeaderField(text: string): ColumnField | null {
+  const t = text.trim().toLowerCase().replace(/[:*.]+$/, "").replace(/\s+/g, " ");
+  if (t.length < 5 || t.length > 40) return null;
+  let best: { field: ColumnField; distance: number } | null = null;
+  let tie = false;
+  for (const [label, field] of COMMON_LABELS) {
+    const distance = editDistance(t, label);
+    if (distance > (label.length >= 12 ? 2 : 1)) continue;
+    if (!best || distance < best.distance) {
+      best = { field, distance };
+      tie = false;
+    } else if (distance === best.distance && field !== best.field) tie = true;
+  }
+  return best && !tie ? best.field : null;
 }
 
 const NUMERIC_FIELDS = new Set<ColumnField>([
@@ -92,36 +154,65 @@ export function isNumericField(field: ColumnField): boolean {
  */
 export function segmentHeaderCell(cell: Cell): Cell[] {
   if (headerField(cell.text)) return [cell];
-  const direct = segmentWords(cell);
-  if (direct) return direct;
   // Labels glued with no space ("DateRev CodeHCPCS"): split where a lowercase letter meets a capital.
-  const spaced = cell.text.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/([A-Z]{2,})([A-Z][a-z])/g, "$1 $2");
-  if (spaced !== cell.text) {
-    const retry = segmentWords({ ...cell, text: spaced });
-    if (retry) return retry;
+  const unglue = (t: string) => t.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/([A-Z]{2,})([A-Z][a-z])/g, "$1 $2");
+  const spaced = unglue(cell.text);
+  const unglued: Cell | null =
+    spaced === cell.text
+      ? null
+      : {
+          ...cell,
+          text: spaced,
+          words: cell.words?.flatMap((w) => {
+      const parts = unglue(w.text).split(" ");
+      const charWidth = (w.x1 - w.x0) / Math.max(1, w.text.length);
+      let offset = 0;
+      return parts.map((p) => {
+        const box = { text: p, x0: w.x0 + offset * charWidth, x1: w.x0 + (offset + p.length) * charWidth };
+        offset += p.length;
+        return box;
+      });
+          }),
+        };
+  // Every clean reading first; a garbled word (OCR only) is the last resort.
+  for (const allowUnknown of [false, true]) {
+    for (const candidate of unglued ? [cell, unglued] : [cell]) {
+      const segments = segmentWords(candidate, allowUnknown && Boolean(cell.words));
+      if (segments) return segments;
+    }
   }
   return [cell];
 }
 
-function segmentWords(cell: Cell): Cell[] | null {
+/** Splits a header cell into known labels; `allowUnknown` lets one garbled word through (OCR text only). */
+function segmentWords(cell: Cell, allowUnknown: boolean): Cell[] | null {
   const words = cellsToWords([cell]);
   if (words.length < 2 || words.length > 10) return null;
   // best[i] = fewest groups covering words[i..] (Infinity if impossible), with the cut points.
   const best: { groups: number; next: number }[] = new Array(words.length + 1);
   best[words.length] = { groups: 0, next: words.length };
+  // An unrecognized word costs as much as several groups, so it is only used when nothing else fits.
+  const UNKNOWN = 4;
   for (let i = words.length - 1; i >= 0; i -= 1) {
     best[i] = { groups: Number.POSITIVE_INFINITY, next: -1 };
     for (let j = i + 1; j <= words.length; j += 1) {
       const text = words.slice(i, j).map((w) => w.text).join(" ");
       if (headerField(text) && best[j]!.groups + 1 < best[i]!.groups) best[i] = { groups: best[j]!.groups + 1, next: j };
     }
+    if (allowUnknown && best[i + 1]!.groups + UNKNOWN < best[i]!.groups) best[i] = { groups: best[i + 1]!.groups + UNKNOWN, next: i + 1 };
   }
   if (!Number.isFinite(best[0]!.groups) || best[0]!.groups < 2) return null;
   const out: Cell[] = [];
+  let unknown = 0;
   for (let i = 0; i < words.length; i = best[i]!.next) {
     const group = words.slice(i, best[i]!.next);
-    out.push({ ...cell, text: group.map((w) => w.text).join(" "), x0: group[0]!.x0, x1: group[group.length - 1]!.x1 });
+    const text = group.map((w) => w.text).join(" ");
+    // A garbled label still marks a column (read by the shape of its values, see lines.ts).
+    if (!headerField(text)) unknown += 1;
+    out.push({ ...cell, text, x0: group[0]!.x0, x1: group[group.length - 1]!.x1, words: undefined });
   }
+  // At most one garbled word, next to at least two real labels.
+  if (unknown > 1 || out.length - unknown < 2) return null;
   return out;
 }
 
@@ -137,15 +228,21 @@ export function detectHeader(row: Row): ColumnLayout | null {
   const columns: Column[] = [];
   let known = 0;
   for (const cell of cells) {
-    const field = headerField(cell.text);
+    const field = headerField(cell.text) ?? (row.ocr ? fuzzyHeaderField(cell.text) : null);
     if (field) {
       known += 1;
       columns.push({ field, x0: cell.x0, x1: cell.x1, label: cell.text });
+    } else if (row.ocr && cell.confidence < 0.25) {
+      // On a photo, a smudge in the header row isn't a column (a garbled real label scores higher).
+      continue;
     } else {
       // An unknown header (e.g. "Physician") still occupies a column.
       columns.push({ field: "remarks", x0: cell.x0, x1: cell.x1, label: cell.text });
     }
   }
+  // On a photo, a garbled description label is the likeliest unknown column: without it every description is lost.
+  const unknownColumns = columns.filter((c) => c.field === "remarks" && !headerField(c.label));
+  if (row.ocr && unknownColumns.length === 1 && !columns.some((c) => c.field === "description")) unknownColumns[0]!.field = "description";
   const fields = new Set(columns.map((c) => c.field));
   const hasMoney = ["amount", "insurancePaid", "patientBalance", "allowed"].some((f) => fields.has(f as ColumnField));
   if (known < 3 || !hasMoney || known / cells.length < 0.6) return null;
@@ -166,11 +263,15 @@ function withBounds(columns: Column[], headerRow: Row): ColumnLayout {
 
 export type Word = { text: string; x0: number; x1: number; confidence: number };
 
-/** Splits cells into words, estimating each word's position from its character offset. */
+/** Splits cells into words, using known word positions (OCR) or estimating them from the character offset. */
 export function cellsToWords(cells: Cell[]): Word[] {
   const words: Word[] = [];
   for (const cell of cells) {
     const text = cell.text;
+    if (cell.words && cell.words.map((w) => w.text).join(" ") === text.trim().split(/\s+/).join(" ")) {
+      for (const w of cell.words) words.push({ text: w.text, x0: w.x0, x1: w.x1, confidence: cell.confidence });
+      continue;
+    }
     const charWidth = text.length > 0 ? (cell.x1 - cell.x0) / text.length : 0;
     const re = /\S+/g;
     let m: RegExpExecArray | null;

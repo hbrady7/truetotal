@@ -1,12 +1,15 @@
 import { expect, test, type Page } from "@playwright/test";
-import { expectNoSeriousA11yIssues, uploadSample } from "./helpers";
+import { expectNoSeriousA11yIssues, fileInput, uploadSample } from "./helpers";
 
 const lines = (page: Page) => page.getByRole("list", { name: /^Lines from/ }).locator(":scope > li");
 
 test("reads an uploaded PDF bill on the device and shows every line", async ({ page }) => {
+  // Nothing about the bill goes to the server. (The checker only asks /api/health whether the optional
+  // Claude reader is on, which sends nothing.)
   const apiCalls: string[] = [];
   page.on("request", (request) => {
-    if (request.url().includes("/api/")) apiCalls.push(request.url());
+    const path = new URL(request.url()).pathname;
+    if (path.startsWith("/api/") && path !== "/api/health") apiCalls.push(request.url());
   });
   await uploadSample(page);
   await expect(lines(page)).toHaveCount(12);
@@ -86,7 +89,7 @@ test("pasted text from a billing website is read into lines", async ({ page }) =
 
 test("a file that isn't a PDF gets a clear message", async ({ page }) => {
   await page.goto("/check");
-  await page.locator("input[type=file]").setInputFiles({ name: "notes.txt", mimeType: "text/plain", buffer: Buffer.from("hello") });
+  await fileInput(page).setInputFiles({ name: "notes.txt", mimeType: "text/plain", buffer: Buffer.from("hello") });
   await expect(page.getByRole("alert").filter({ hasText: "notes.txt" })).toContainText("notes.txt isn't a PDF");
   await expect(page.getByRole("heading", { level: 1, name: "Add your bill" })).toBeVisible();
 });

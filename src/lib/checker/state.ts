@@ -32,6 +32,8 @@ export const initialState: CheckerState = { step: "add", documents: [], answers:
 export type CheckerAction =
   | { type: "addDocument"; document: CaseDocument }
   | { type: "removeDocument"; docId: string }
+  /** A document read again (a photo page added): it keeps its place and id. */
+  | { type: "replaceDocument"; docId: string; document: CaseDocument }
   | { type: "setKind"; docId: string; kind: DocumentKind }
   | { type: "updateHeader"; docId: string; patch: Partial<Omit<HeaderFacts, "totals">> }
   | { type: "updateTotals"; docId: string; patch: Partial<Totals> }
@@ -95,6 +97,12 @@ export function checkerReducer(state: CheckerState, action: CheckerAction): Chec
       return { ...state, documents: [...state.documents, action.document], undo: null };
     case "removeDocument":
       return { ...state, documents: state.documents.filter((d) => d.id !== action.docId), undo: null };
+    case "replaceDocument":
+      return mapDoc({ ...state, undo: null }, action.docId, () => ({
+        ...action.document,
+        id: action.docId,
+        lines: action.document.lines.map((l) => ({ ...l, docId: action.docId })),
+      }));
     case "setKind":
       return mapDoc(state, action.docId, (d) => ({ ...d, kind: action.kind }));
     case "updateHeader":

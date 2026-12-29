@@ -6,6 +6,7 @@ import { parseDate } from "@/lib/dates";
 import type { BillLine, CodeType, LineField, LineKind } from "@/lib/model";
 import { assignToColumns, assignToSpans, cellsToWords, detectHeader, inferSpans, type ColumnField, type ColumnLayout, type DataSpan } from "./columns";
 import { isSummaryLabel } from "./header";
+import { codeCandidates, repairDate, repairDrugCode, repairMoney, repairQuantity } from "./ocr-repair";
 import { classify, isModifierList, normalizeRevenueCode, parseCode, parseQuantity, strongMoney } from "./tokens";
 import type { Row } from "./types";
 
@@ -22,7 +23,23 @@ const NOISE_RE = /^(page\s*\d+(\s*(of|\/)\s*\d+)?|continued( on next page)?|\(?c
 const SECTION_RE = /^(0?\d{3})\s+([A-Z][A-Z&/\-,' ]{2,60})$/;
 const TOTAL_RE = /\b(sub-?total|totals?|balance\s*(due|forward)?|amount\s*due|please\s*pay|grand\s*total|page\s*total|you\s*owe|statement\s*total)\b/i;
 
-export type LineParseOptions = { referenceYear?: number };
+export type LineParseOptions = {
+  referenceYear?: number;
+  /** The text came from OCR, so apply the narrow repairs for common OCR mistakes. */
+  ocr?: boolean;
+};
+
+/** A repaired value is never fully trusted: the person is asked to check it. */
+const REPAIRED_CONFIDENCE = 0.7;
+
+/** The first candidate that is a real date within two years of the bill's year. */
+function plausibleDate(candidates: string[], referenceYear: number | undefined): string | null {
+  for (const candidate of candidates) {
+    const date = parseDate(candidate, { referenceYear });
+    if (date && (!referenceYear || Math.abs(Number(date.slice(0, 4)) - referenceYear) <= 2)) return date;
+  }
+  return null;
+}
 
 function kindFor(description: string, amountCents: number): LineKind {
   if (PAYMENT_RE.test(description)) return "payment";
@@ -82,9 +99,16 @@ function parseWithColumns(row: Row, table: Table, options: LineParseOptions): Dr
       case "postDate": {
         if (column.field === "postDate" && hasServiceDate) break;
         const date = parseDate(text, { referenceYear: options.referenceYear }) ?? parseDate(text.split(/\s+/)[0] ?? "", { referenceYear: options.referenceYear });
+        const repaired = !date && options.ocr ? plausibleDate(repairDate(text), options.referenceYear) : null;
         if (date) {
           draft.date = date;
           draft.fieldConfidence.date = conf;
+        } else if (repaired) {
+          draft.date = repaired;
+          draft.fieldConfidence.date = Math.min(conf, 0.6);
+        } else if (options.ocr && ((/\d{3}/.test(text) && !/[a-z]{3}/i.test(text)) || /^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*\d/i.test(text))) {
+          // An unreadable date: keep it out of the description and ask the person.
+          draft.fieldConfidence.date = 0.4;
         } else if (text) {
           draft.description = `${draft.description} ${text}`.trim();
         }
@@ -95,22 +119,37 @@ function parseWithColumns(row: Row, table: Table, options: LineParseOptions): Dr
         if (revenue) {
           draft.revenueCode = revenue;
           draft.fieldConfidence.revenueCode = conf;
+        } else if (options.ocr && text.trim()) {
+          draft.fieldConfidence.revenueCode = Math.min(conf, 0.5);
         }
         break;
       }
       case "code": {
-        const found = codeFrom(text);
+        let found = codeFrom(text);
+        let repaired = false;
+        if (!found && options.ocr) {
+          for (const candidate of codeCandidates(text)) {
+            found = codeFrom(candidate);
+            if (found) {
+              repaired = true;
+              break;
+            }
+          }
+        }
         if (found) {
           if (found.revenueCode && !draft.revenueCode) draft.revenueCode = found.revenueCode;
           draft.code = found.code;
           draft.codeType = found.codeType;
           draft.modifiers.push(...found.modifiers);
-          draft.fieldConfidence.code = conf;
+          draft.fieldConfidence.code = repaired ? Math.min(conf, REPAIRED_CONFIDENCE) : conf;
         } else {
           const revenue = normalizeRevenueCode(text);
           if (revenue && !draft.revenueCode) {
             draft.revenueCode = revenue;
             draft.fieldConfidence.revenueCode = conf * 0.9;
+          } else if (options.ocr && text.trim()) {
+            // OCR saw something in the code column it couldn't read: ask the person.
+            draft.fieldConfidence.code = Math.min(conf, 0.5);
           }
         }
         break;
@@ -125,8 +164,11 @@ function parseWithColumns(row: Row, table: Table, options: LineParseOptions): Dr
       }
       case "description":
       case "remarks": {
-        if (column.field === "remarks" && !/[a-z]/i.test(text)) break;
-        if (column.field === "remarks") break;
+        if (column.field === "remarks") {
+          // In OCR text an unknown column is often a garbled label ("Cod#iCPCS"): use values by their shape.
+          if (options.ocr) takeByShape(draft, text, options);
+          break;
+        }
         draft.description = `${draft.description} ${text}`.trim();
         draft.descriptionX0 = draft.descriptionX0 === undefined ? value.x0 : Math.min(draft.descriptionX0, value.x0);
         draft.fieldConfidence.description = conf;
@@ -137,19 +179,28 @@ function parseWithColumns(row: Row, table: Table, options: LineParseOptions): Dr
         if (qty !== null) {
           draft.units = qty;
           draft.fieldConfidence.units = conf;
+        } else if (options.ocr && text.trim()) {
+          const guess = repairQuantity(text);
+          if (guess !== null) draft.units = guess;
+          // OCR saw something in the quantity column it couldn't read ("]" for "3"): ask the person.
+          draft.fieldConfidence.units = Math.min(conf, guess !== null ? 0.6 : 0.5);
         }
         break;
       }
       case "unitPrice": {
-        const price = strongMoney(text);
+        const price = strongMoney(text) ?? (options.ocr ? strongMoney(repairMoney(text) ?? "") : null);
         if (price !== null) draft.unitPriceCents = price;
         break;
       }
       case "amount": {
         const amount = strongMoney(text) ?? strongMoney(text.split(/\s+/).pop() ?? "");
+        const repaired = amount === null && options.ocr ? strongMoney(repairMoney(text) ?? "") : null;
         if (amount !== null) {
           draft.amountCents = amount;
           draft.fieldConfidence.amount = conf;
+        } else if (repaired !== null) {
+          draft.amountCents = repaired;
+          draft.fieldConfidence.amount = Math.min(conf, 0.6);
         }
         break;
       }
@@ -176,7 +227,92 @@ function parseWithColumns(row: Row, table: Table, options: LineParseOptions): Dr
     draft.amountCents = Math.round(draft.unitPriceCents * (draft.units ?? 1));
     draft.fieldConfidence.amount = 0.8;
   }
+  // OCR found no date in a table that has a date column: the date may be there but unreadable.
+  if (options.ocr && hasServiceDate && !draft.date) draft.fieldConfidence.date = Math.min(draft.fieldConfidence.date ?? 1, 0.5);
+  if (options.ocr) finishOcrDraft(draft, options);
   return draft;
+}
+
+/** Repairs that apply to any OCR row once its cells are read, with or without a header. */
+function finishOcrDraft(draft: Draft, options: LineParseOptions) {
+  // Every bill line has a description; an empty one means OCR lost it.
+  if (!draft.description.trim()) draft.fieldConfidence.description = Math.min(draft.fieldConfidence.description ?? 1, 0.4);
+  // A quantity OCR couldn't read or misread ("71" for "7]"), worked out from the charge and the
+  // unit price: $434.00 at $62.00 each is 7.
+  if (draft.unitPriceCents && draft.amountCents && draft.amountCents % draft.unitPriceCents === 0) {
+    const units = draft.amountCents / draft.unitPriceCents;
+    const unsure = (draft.fieldConfidence.units ?? 1) < 0.8 || (draft.units ?? 1) * draft.unitPriceCents !== draft.amountCents;
+    if (unsure && units >= 1 && units < 1000) {
+      draft.units = units;
+      draft.fieldConfidence.units = 0.85;
+    }
+  }
+  peelLeadingValues(draft, options);
+  if (draft.code) {
+    const drug = repairDrugCode(draft.code, draft.revenueCode, draft.description);
+    if (drug) {
+      draft.code = drug;
+      draft.codeType = "hcpcs";
+      draft.fieldConfidence.code = Math.min(draft.fieldConfidence.code ?? 1, REPAIRED_CONFIDENCE);
+    }
+  }
+}
+
+/** Dates and codes in a column whose label OCR couldn't read, marked for review. */
+function takeByShape(draft: Draft, text: string, options: LineParseOptions) {
+  // A whole date with spaces in it ("Aug 6, 2026") first, then each word.
+  const whole = draft.date ? null : parseDate(text, { referenceYear: options.referenceYear });
+  if (whole) {
+    draft.date = whole;
+    draft.fieldConfidence.date = REPAIRED_CONFIDENCE;
+    return;
+  }
+  for (const word of text.split(/\s+/)) {
+    if (!/\d/.test(word)) continue;
+    const date = parseDate(word, { referenceYear: options.referenceYear });
+    const revenue = /^0\d{3}$/.test(word) ? normalizeRevenueCode(word) : null;
+    const code = parseCode(word);
+    if (date && !draft.date) {
+      draft.date = date;
+      draft.fieldConfidence.date = REPAIRED_CONFIDENCE;
+    } else if (revenue && !draft.revenueCode) {
+      draft.revenueCode = revenue;
+      draft.fieldConfidence.revenueCode = REPAIRED_CONFIDENCE;
+    } else if (code && !draft.code) {
+      draft.code = code.code;
+      draft.codeType = code.codeType;
+      draft.fieldConfidence.code = REPAIRED_CONFIDENCE;
+    }
+  }
+}
+
+/**
+ * When OCR garbles a header, a column can go missing and its values end up at
+ * the start of the description ("0300 36415 VENIPUNCTURE"). Takes them back,
+ * marked for review.
+ */
+function peelLeadingValues(draft: Draft, options: LineParseOptions) {
+  for (let i = 0; i < 3; i += 1) {
+    const m = /^(\S+)\s+(\S.*)$/.exec(draft.description);
+    if (!m) return;
+    const [, first, rest] = m as unknown as [string, string, string];
+    const revenue = /^0\d{3}$/.test(first) ? normalizeRevenueCode(first) : null;
+    const code = /\d/.test(first) ? parseCode(first) : null;
+    const date = /\d/.test(first) ? parseDate(first, { referenceYear: options.referenceYear }) : null;
+    if (!draft.revenueCode && revenue) {
+      draft.revenueCode = revenue;
+      draft.fieldConfidence.revenueCode = REPAIRED_CONFIDENCE;
+    } else if (!draft.code && code) {
+      draft.code = code.code;
+      draft.codeType = code.codeType;
+      draft.modifiers.push(...code.modifiers);
+      draft.fieldConfidence.code = REPAIRED_CONFIDENCE;
+    } else if (!draft.date && date) {
+      draft.date = date;
+      draft.fieldConfidence.date = REPAIRED_CONFIDENCE;
+    } else return;
+    draft.description = rest;
+  }
 }
 
 /** Reads a row by the shape of its values, for bills with no recognizable header. */
@@ -210,6 +346,7 @@ function parseByPattern(row: Row, options: LineParseOptions): Draft {
     used.add(before);
   }
 
+  let codeEnd = -1;
   for (let i = 0; i < tokens.length; i += 1) {
     if (used.has(i)) continue;
     const { token } = tokens[i]!;
@@ -217,7 +354,8 @@ function parseByPattern(row: Row, options: LineParseOptions): Draft {
       draft.date = token.value;
       draft.fieldConfidence.date = conf(i);
       used.add(i);
-    } else if (token.kind === "revenue" && !draft.revenueCode && !draft.code) {
+    } else if (token.kind === "revenue" && !draft.revenueCode && (!draft.code || i === codeEnd + 1)) {
+      // Before the code, or right after it ("36415 0300"), never later in the description.
       draft.revenueCode = token.value;
       draft.fieldConfidence.revenueCode = conf(i) * 0.9;
       used.add(i);
@@ -227,13 +365,19 @@ function parseByPattern(row: Row, options: LineParseOptions): Draft {
       draft.modifiers.push(...token.value.modifiers);
       draft.fieldConfidence.code = conf(i);
       used.add(i);
-      // Modifiers printed as separate words right after the code.
+      // Modifiers printed as separate words right after the code, closer to it than to the next
+      // word ("99213 25   OFFICE VISIT", not "36415   CT HEAD" where CT starts the description).
       let j = i + 1;
-      while (j < tokens.length && tokens[j]!.token.kind === "modifiers" && !used.has(j)) {
+      const hugsCode = (k: number) => {
+        const next = words[k + 1];
+        return !next || words[k]!.x0 - words[k - 1]!.x1 <= next.x0 - words[k]!.x1;
+      };
+      while (j < tokens.length && tokens[j]!.token.kind === "modifiers" && !used.has(j) && hugsCode(j)) {
         draft.modifiers.push(...(tokens[j]!.token as { value: string[] }).value);
         used.add(j);
         j += 1;
       }
+      codeEnd = j - 1;
     }
   }
   const descriptionWords = tokens.filter((_, i) => !used.has(i) && i < moneyIdx[0]!);
@@ -242,7 +386,21 @@ function parseByPattern(row: Row, options: LineParseOptions): Draft {
     draft.descriptionX0 = descriptionWords[0]!.word.x0;
     draft.fieldConfidence.description = Math.min(...descriptionWords.map((t) => t.word.confidence)) * 0.95;
   }
+  if (options.ocr) {
+    finishOcrDraft(draft, options);
+    // A photo with no recognizable header: the columns are a guess, so ask the person to check.
+    if (draft.description) draft.fieldConfidence.description = Math.min(draft.fieldConfidence.description ?? 1, 0.75);
+  }
   return draft;
+}
+
+function withinTable(row: Row, table: Table): Row {
+  const edges = [...table.layout.columns.flatMap((c) => [c.x0, c.x1]), ...(table.spans ?? []).flatMap((s) => [s.x0, s.x1])];
+  const margin = 3 * row.height;
+  const left = Math.min(...edges) - margin;
+  const right = Math.max(...edges) + margin;
+  const cells = row.cells.filter((c) => c.x1 >= left && c.x0 <= right);
+  return cells.length === row.cells.length || cells.length === 0 ? row : { ...row, cells, text: cells.map((c) => c.text).join(" ") };
 }
 
 function isLineDraft(draft: Draft, hasHeader: boolean): boolean {
@@ -288,8 +446,10 @@ export function parseLines(rows: Row[], options: LineParseOptions = {}): { lines
   // Bills grouped by department print the revenue code once, as a section heading ("0300  LABORATORY").
   let sectionRevenue: string | undefined;
 
-  rows.forEach((row, rowIndex) => {
+  rows.forEach((original, rowIndex) => {
     const startsTable = tables.get(rowIndex);
+    // On a photo, specks well outside the table (the paper's edge, the desk) aren't part of the row.
+    const row = table && original.ocr ? withinTable(original, table) : original;
     if (startsTable) {
       table = startsTable;
       lastLineRow = null;
@@ -305,15 +465,18 @@ export function parseLines(rows: Row[], options: LineParseOptions = {}): { lines
       return;
     }
 
-    const draft = table ? parseWithColumns(row, table, options) : parseByPattern(row, options);
+    const rowOptions = row.ocr && !options.ocr ? { ...options, ocr: true } : options;
+    const draft = table ? parseWithColumns(row, table, rowOptions) : parseByPattern(row, rowOptions);
     const firstCell = row.cells[0]?.text ?? "";
     const looksLikeTotal = (TOTAL_RE.test(row.text) || isSummaryLabel(firstCell)) && !draft.code && !draft.date;
 
     if (isLineDraft(draft, table !== null) && !looksLikeTotal) {
       if (!draft.date && lastDate && (draft.code || draft.revenueCode)) {
-        // Many bills print the date once for a group of same-day lines.
+        // Many bills print the date once for a group of same-day lines. A date that was there but
+        // unreadable (OCR) is filled in too, but stays marked for checking.
+        const unreadable = (draft.fieldConfidence.date ?? 1) < 0.5;
         draft.date = lastDate;
-        draft.fieldConfidence.date = 0.95;
+        draft.fieldConfidence.date = unreadable ? draft.fieldConfidence.date! : 0.95;
       }
       if (draft.date) lastDate = draft.date;
       if (!draft.revenueCode && sectionRevenue) {

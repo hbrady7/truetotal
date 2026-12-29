@@ -42,8 +42,10 @@ const TOPICS = [
     q: "How do I take a good photo of a bill?",
     a: (
       <>
-        Lay the page flat in good light. Get all four corners in the picture. Take one photo per page.
-        Hold the phone straight above the page, not at an angle.
+        Lay the page flat in good light, without your shadow on it. Get all four corners in the picture.
+        Hold the phone straight above the page, not at an angle. Take one photo per page, and use
+        &ldquo;Add a page&rdquo; for the next one. If a photo looks blurry or dark, we&apos;ll ask whether
+        you want to retake it.
       </>
     ),
   },
