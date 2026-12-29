@@ -1,0 +1,1099 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`letters for every rule that links to them > balance-billing-dispute renders for "Medicaid" 1`] = `
+"December 28, 2026
+
+Sam Example
+1 Example Lane
+Anytown, OH 45000
+
+Example Hospital
+Billing Office
+100 Sample Street
+Anytown, OH 45000
+
+Re: Account SAMPLE123
+Dates of service: November 2, 2026
+
+To the billing office:
+
+This bill asks me to pay $2,924.00. I believe I do not owe that amount.
+
+I had Medicaid when I got this care. A provider that takes Medicaid must accept what Medicaid pays, plus any copay Medicaid allows, as payment in full (42 CFR 447.15).
+
+Please:
+
+- correct the bill so it asks only for the amount I can be billed
+- refund anything I have paid above that amount
+- hold my account while you review this, so it is not sent to collections
+
+Please reply in writing.
+
+Sam Example"
+`;
+
+exports[`letters for every rule that links to them > balance-billing-dispute renders for "emergency care out of network, with an EOB" 1`] = `
+"December 28, 2026
+
+Sam Example
+1 Example Lane
+Anytown, OH 45000
+
+Example Hospital
+Billing Office
+100 Sample Street
+Anytown, OH 45000
+
+Re: Account SAMPLE123
+Dates of service: November 2, 2026
+
+To the billing office:
+
+This bill asks me to pay $2,424.00. I believe I do not owe that amount.
+
+This bill is for emergency care. Under the No Surprises Act, an out-of-network provider can't bill me more than my in-network share for emergency care (45 CFR 149.410).
+
+My plan's Explanation of Benefits says I owe $250.00 for this care.
+
+Please:
+
+- correct the bill so it asks only for $250.00, the share my plan says I owe
+- refund anything I have paid above that amount
+- hold my account while you review this, so it is not sent to collections
+
+Please reply in writing.
+
+Sam Example"
+`;
+
+exports[`letters for every rule that links to them > bill-my-insurance renders for "Medicaid" 1`] = `
+"December 28, 2026
+
+Sam Example
+1 Example Lane
+Anytown, OH 45000
+
+Example Hospital
+Billing Office
+100 Sample Street
+Anytown, OH 45000
+
+Re: Account SAMPLE123
+Dates of service: November 2, 2026
+
+To the billing office:
+
+I had health coverage when I got this care. My bill does not show that a claim was sent to my plan.
+
+My plan: [Your health plan]
+Member ID: EX123456789
+
+Please send a claim to my plan. If you already sent one, please tell me the date you sent it and what the plan decided.
+
+Please hold this account until my plan processes the claim. After that, please send me a new bill that shows what the plan paid.
+
+Thank you,
+
+Sam Example"
+`;
+
+exports[`letters for every rule that links to them > bill-my-insurance renders for "bill never sent to insurance" 1`] = `
+"December 28, 2026
+
+Sam Example
+1 Example Lane
+Anytown, OH 45000
+
+Example Hospital
+Billing Office
+100 Sample Street
+Anytown, OH 45000
+
+Re: Account SAMPLE123
+Dates of service: November 2, 2026
+
+To the billing office:
+
+I had health coverage when I got this care. My bill does not show that a claim was sent to my plan.
+
+My plan: [Your health plan]
+Member ID: EX123456789
+
+Please send a claim to my plan. If you already sent one, please tell me the date you sent it and what the plan decided.
+
+Please hold this account until my plan processes the claim. After that, please send me a new bill that shows what the plan paid.
+
+Thank you,
+
+Sam Example"
+`;
+
+exports[`letters for every rule that links to them > billing-error-dispute renders for "Good Faith Estimate" 1`] = `
+"December 28, 2026
+
+Sam Example
+1 Example Lane
+Anytown, OH 45000
+
+Example Hospital
+Billing Office
+100 Sample Street
+Anytown, OH 45000
+
+Re: Account SAMPLE123
+Dates of service: November 2, 2026
+
+To the billing office:
+
+I reviewed my bill and found charges that look wrong. Please review them and send me a corrected bill.
+
+1. More than one day allows: IV PUSH INITIAL
+The bill lists 2 units of IV PUSH INITIAL (96374) on November 2, 2026. Medicare's limit is 1 per day.
+Charges: November 2, 2026, IV PUSH INITIAL (96374), $712.00
+Amount in question: $356.00
+
+2. Listed twice: CBC W AUTO DIFF
+CBC W AUTO DIFF (85025) appears 2 times on November 2, 2026, each time with the same quantity and price ($186.00).
+Charges: November 2, 2026, CBC W AUTO DIFF (85025), $186.00; November 2, 2026, CBC W AUTO DIFF (85025), $186.00
+Amount in question: $186.00
+
+Together, these come to about $542.00.
+
+Please:
+
+- check each item above against my medical records
+- remove or correct any charge that is wrong
+- send me a corrected, itemized bill
+- hold my account while you review it, so it is not sent to collections
+
+Please reply in writing. Thank you for your help.
+
+Sam Example"
+`;
+
+exports[`letters for every rule that links to them > billing-error-dispute renders for "Medicaid" 1`] = `
+"December 28, 2026
+
+Sam Example
+1 Example Lane
+Anytown, OH 45000
+
+Example Hospital
+Billing Office
+100 Sample Street
+Anytown, OH 45000
+
+Re: Account SAMPLE123
+Dates of service: November 2, 2026
+
+To the billing office:
+
+I reviewed my bill and found charges that look wrong. Please review them and send me a corrected bill.
+
+1. You had Medicaid, so you may not owe this
+You told us you had Medicaid when you got this care. The bill asks you to pay $2,924.00.
+
+Amount in question: $2,924.00
+
+2. More than one day allows: IV PUSH INITIAL
+The bill lists 2 units of IV PUSH INITIAL (96374) on November 2, 2026. Medicare's limit is 1 per day.
+Charges: November 2, 2026, IV PUSH INITIAL (96374), $712.00
+Amount in question: $356.00
+
+3. Listed twice: CBC W AUTO DIFF
+CBC W AUTO DIFF (85025) appears 2 times on November 2, 2026, each time with the same quantity and price ($186.00).
+Charges: November 2, 2026, CBC W AUTO DIFF (85025), $186.00; November 2, 2026, CBC W AUTO DIFF (85025), $186.00
+Amount in question: $186.00
+
+4. We don't see that this bill went to your insurance
+You told us you have coverage, but this bill doesn't show an insurance payment, a plan name or a claim, and you don't have an EOB for it.
+
+Together, these come to about $2,924.00.
+
+Please:
+
+- check each item above against my medical records
+- remove or correct any charge that is wrong
+- send me a corrected, itemized bill
+- hold my account while you review it, so it is not sent to collections
+
+Please reply in writing. Thank you for your help.
+
+Sam Example"
+`;
+
+exports[`letters for every rule that links to them > billing-error-dispute renders for "bill never sent to insurance" 1`] = `
+"December 28, 2026
+
+Sam Example
+1 Example Lane
+Anytown, OH 45000
+
+Example Hospital
+Billing Office
+100 Sample Street
+Anytown, OH 45000
+
+Re: Account SAMPLE123
+Dates of service: November 2, 2026
+
+To the billing office:
+
+I reviewed my bill and found charges that look wrong. Please review them and send me a corrected bill.
+
+1. More than one day allows: IV PUSH INITIAL
+The bill lists 2 units of IV PUSH INITIAL (96374) on November 2, 2026. Medicare's limit is 1 per day.
+Charges: November 2, 2026, IV PUSH INITIAL (96374), $712.00
+Amount in question: $356.00
+
+2. Listed twice: CBC W AUTO DIFF
+CBC W AUTO DIFF (85025) appears 2 times on November 2, 2026, each time with the same quantity and price ($186.00).
+Charges: November 2, 2026, CBC W AUTO DIFF (85025), $186.00; November 2, 2026, CBC W AUTO DIFF (85025), $186.00
+Amount in question: $186.00
+
+3. We don't see that this bill went to your insurance
+You told us you have coverage, but this bill doesn't show an insurance payment, a plan name or a claim, and you don't have an EOB for it.
+
+Together, these come to about $542.00.
+
+Please:
+
+- check each item above against my medical records
+- remove or correct any charge that is wrong
+- send me a corrected, itemized bill
+- hold my account while you review it, so it is not sent to collections
+
+Please reply in writing. Thank you for your help.
+
+Sam Example"
+`;
+
+exports[`letters for every rule that links to them > billing-error-dispute renders for "billing errors at a nonprofit hospital" 1`] = `
+"December 28, 2026
+
+Sam Example
+1 Example Lane
+Anytown, OH 45000
+
+Example Hospital
+Billing Office
+100 Sample Street
+Anytown, OH 45000
+
+Re: Account SAMPLE123
+Dates of service: November 2, 2026
+
+To the billing office:
+
+I reviewed my bill and found charges that look wrong. Please review them and send me a corrected bill.
+
+1. More than one day allows: IV PUSH INITIAL
+The bill lists 2 units of IV PUSH INITIAL (96374) on November 2, 2026. Medicare's limit is 1 per day.
+Charges: November 2, 2026, IV PUSH INITIAL (96374), $712.00
+Amount in question: $356.00
+
+2. Listed twice: CBC W AUTO DIFF
+CBC W AUTO DIFF (85025) appears 2 times on November 2, 2026, each time with the same quantity and price ($186.00).
+Charges: November 2, 2026, CBC W AUTO DIFF (85025), $186.00; November 2, 2026, CBC W AUTO DIFF (85025), $186.00
+Amount in question: $186.00
+
+Together, these come to about $542.00.
+
+Please:
+
+- check each item above against my medical records
+- remove or correct any charge that is wrong
+- send me a corrected, itemized bill
+- hold my account while you review it, so it is not sent to collections
+
+Please reply in writing. Thank you for your help.
+
+Sam Example"
+`;
+
+exports[`letters for every rule that links to them > billing-error-dispute renders for "collections and credit report while applying for help" 1`] = `
+"December 28, 2026
+
+Sam Example
+1 Example Lane
+Anytown, OH 45000
+
+Example Hospital
+Billing Office
+100 Sample Street
+Anytown, OH 45000
+
+Re: Account SAMPLE123
+Dates of service: November 2, 2026
+
+To the billing office:
+
+I reviewed my bill and found charges that look wrong. Please review them and send me a corrected bill.
+
+1. More than one day allows: IV PUSH INITIAL
+The bill lists 2 units of IV PUSH INITIAL (96374) on November 2, 2026. Medicare's limit is 1 per day.
+Charges: November 2, 2026, IV PUSH INITIAL (96374), $712.00
+Amount in question: $356.00
+
+2. Listed twice: CBC W AUTO DIFF
+CBC W AUTO DIFF (85025) appears 2 times on November 2, 2026, each time with the same quantity and price ($186.00).
+Charges: November 2, 2026, CBC W AUTO DIFF (85025), $186.00; November 2, 2026, CBC W AUTO DIFF (85025), $186.00
+Amount in question: $186.00
+
+Together, these come to about $300.00.
+
+Please:
+
+- check each item above against my medical records
+- remove or correct any charge that is wrong
+- send me a corrected, itemized bill
+- hold my account while you review it, so it is not sent to collections
+
+Please reply in writing. Thank you for your help.
+
+Sam Example"
+`;
+
+exports[`letters for every rule that links to them > billing-error-dispute renders for "denied claim" 1`] = `
+"December 28, 2026
+
+Sam Example
+1 Example Lane
+Anytown, OH 45000
+
+Example Hospital
+Billing Office
+100 Sample Street
+Anytown, OH 45000
+
+Re: Account SAMPLE123
+Dates of service: November 2, 2026
+
+To the billing office:
+
+I reviewed my bill and found charges that look wrong. Please review them and send me a corrected bill.
+
+1. More than one day allows: IV PUSH INITIAL
+The bill lists 2 units of IV PUSH INITIAL (96374) on November 2, 2026. Medicare's limit is 1 per day.
+Charges: November 2, 2026, IV PUSH INITIAL (96374), $712.00
+Amount in question: $356.00
+
+2. Listed twice: CBC W AUTO DIFF
+CBC W AUTO DIFF (85025) appears 2 times on November 2, 2026, each time with the same quantity and price ($186.00).
+Charges: November 2, 2026, CBC W AUTO DIFF (85025), $186.00; November 2, 2026, CBC W AUTO DIFF (85025), $186.00
+Amount in question: $186.00
+
+Together, these come to about $542.00.
+
+Please:
+
+- check each item above against my medical records
+- remove or correct any charge that is wrong
+- send me a corrected, itemized bill
+- hold my account while you review it, so it is not sent to collections
+
+Please reply in writing. Thank you for your help.
+
+Sam Example"
+`;
+
+exports[`letters for every rule that links to them > billing-error-dispute renders for "emergency care out of network, with an EOB" 1`] = `
+"December 28, 2026
+
+Sam Example
+1 Example Lane
+Anytown, OH 45000
+
+Example Hospital
+Billing Office
+100 Sample Street
+Anytown, OH 45000
+
+Re: Account SAMPLE123
+Dates of service: November 2, 2026
+
+To the billing office:
+
+I reviewed my bill and found charges that look wrong. Please review them and send me a corrected bill.
+
+1. More than one day allows: IV PUSH INITIAL
+The bill lists 2 units of IV PUSH INITIAL (96374) on November 2, 2026. Medicare's limit is 1 per day.
+Charges: November 2, 2026, IV PUSH INITIAL (96374), $712.00
+Amount in question: $356.00
+
+2. Listed twice: CBC W AUTO DIFF
+CBC W AUTO DIFF (85025) appears 2 times on November 2, 2026, each time with the same quantity and price ($186.00).
+Charges: November 2, 2026, CBC W AUTO DIFF (85025), $186.00; November 2, 2026, CBC W AUTO DIFF (85025), $186.00
+Amount in question: $186.00
+
+Together, these come to about $542.00.
+
+Please:
+
+- check each item above against my medical records
+- remove or correct any charge that is wrong
+- send me a corrected, itemized bill
+- hold my account while you review it, so it is not sent to collections
+
+Please reply in writing. Thank you for your help.
+
+Sam Example"
+`;
+
+exports[`letters for every rule that links to them > credit-report-dispute renders for "collections and credit report while applying for help" 1`] = `
+"December 28, 2026
+
+Sam Example
+1 Example Lane
+Anytown, OH 45000
+
+Example Credit Bureau
+Billing Office
+100 Sample Street
+Anytown, OH 45000
+
+Re: Dispute of a medical debt on my credit report
+
+To the dispute department:
+
+I am disputing a medical debt on my credit report.
+
+Listed by: Example Collections
+Their reference number: REF-1234
+Original provider: Example Hospital
+
+This item should be removed or corrected because:
+- The bill is for $300.00, and the bureaus say medical collections under $500 don't appear on credit reports.
+- The care was less than a year ago, and the bureaus say they wait a year before medical debt can appear.
+
+Please investigate this item and remove or correct it. Please send me the results in writing.
+
+I have enclosed a copy of my ID and a copy of the bill.
+
+Sam Example"
+`;
+
+exports[`letters for every rule that links to them > debt-validation renders for "collections and credit report while applying for help" 1`] = `
+"December 28, 2026
+
+Sam Example
+1 Example Lane
+Anytown, OH 45000
+
+Example Collections
+Billing Office
+100 Sample Street
+Anytown, OH 45000
+
+Re: Your reference number REF-1234
+Original creditor: Example Hospital
+
+To whom it may concern:
+
+I am writing about the debt you say I owe. I dispute this debt.
+
+Please send me:
+
+- the name and address of the original creditor
+- an itemized statement of the amount you say I owe, with the dates of service
+- proof that you have the right to collect it
+
+Under federal rules, if I dispute a debt in writing during the validation period, you must stop collecting it until you send me verification (12 CFR 1006.38).
+
+Please do not report this debt to a credit bureau while it is in dispute.
+
+Sam Example"
+`;
+
+exports[`letters for every rule that links to them > financial-assistance renders for "Good Faith Estimate" 1`] = `
+"December 28, 2026
+
+Sam Example
+1 Example Lane
+Anytown, OH 45000
+
+Example Hospital
+Billing Office
+100 Sample Street
+Anytown, OH 45000
+
+Re: Financial assistance application, account SAMPLE123
+Dates of service: November 2, 2026
+
+To the financial assistance office:
+
+I am applying for financial assistance for this bill. My application and the papers you ask for are enclosed.
+
+Please:
+
+- review my application under your financial assistance policy
+- apply any help I qualify for to this account
+- tell me in writing what you decide, and why
+- hold my account while you review my application
+
+If you need anything else from me, please let me know in writing.
+
+Thank you,
+
+Sam Example"
+`;
+
+exports[`letters for every rule that links to them > financial-assistance renders for "Medicaid" 1`] = `
+"December 28, 2026
+
+Sam Example
+1 Example Lane
+Anytown, OH 45000
+
+Example Hospital
+Billing Office
+100 Sample Street
+Anytown, OH 45000
+
+Re: Financial assistance application, account SAMPLE123
+Dates of service: November 2, 2026
+
+To the financial assistance office:
+
+I am applying for financial assistance for this bill. My application and the papers you ask for are enclosed.
+
+Please:
+
+- review my application under your financial assistance policy
+- apply any help I qualify for to this account
+- tell me in writing what you decide, and why
+- hold my account while you review my application
+
+If you need anything else from me, please let me know in writing.
+
+Thank you,
+
+Sam Example"
+`;
+
+exports[`letters for every rule that links to them > financial-assistance renders for "bill never sent to insurance" 1`] = `
+"December 28, 2026
+
+Sam Example
+1 Example Lane
+Anytown, OH 45000
+
+Example Hospital
+Billing Office
+100 Sample Street
+Anytown, OH 45000
+
+Re: Financial assistance application, account SAMPLE123
+Dates of service: November 2, 2026
+
+To the financial assistance office:
+
+I am applying for financial assistance for this bill. My application and the papers you ask for are enclosed.
+
+Please:
+
+- review my application under your financial assistance policy
+- apply any help I qualify for to this account
+- tell me in writing what you decide, and why
+- hold my account while you review my application
+
+If you need anything else from me, please let me know in writing.
+
+Thank you,
+
+Sam Example"
+`;
+
+exports[`letters for every rule that links to them > financial-assistance renders for "billing errors at a nonprofit hospital" 1`] = `
+"December 28, 2026
+
+Sam Example
+1 Example Lane
+Anytown, OH 45000
+
+Example Hospital
+Billing Office
+100 Sample Street
+Anytown, OH 45000
+
+Re: Financial assistance application, account SAMPLE123
+Dates of service: November 2, 2026
+
+To the financial assistance office:
+
+I am applying for financial assistance for this bill. My application and the papers you ask for are enclosed.
+
+Please:
+
+- review my application under your financial assistance policy
+- apply any help I qualify for to this account
+- tell me in writing what you decide, and why
+- pause collection actions such as credit reporting or lawsuits while you review my application, as federal rules for nonprofit hospitals require (26 CFR 1.501(r)-6)
+
+If you need anything else from me, please let me know in writing.
+
+Thank you,
+
+Sam Example"
+`;
+
+exports[`letters for every rule that links to them > financial-assistance renders for "collections and credit report while applying for help" 1`] = `
+"December 28, 2026
+
+Sam Example
+1 Example Lane
+Anytown, OH 45000
+
+Example Hospital
+Billing Office
+100 Sample Street
+Anytown, OH 45000
+
+Re: Financial assistance application, account SAMPLE123
+Dates of service: November 2, 2026
+
+To the financial assistance office:
+
+I am applying for financial assistance for this bill. My application and the papers you ask for are enclosed.
+
+Please:
+
+- review my application under your financial assistance policy
+- apply any help I qualify for to this account
+- tell me in writing what you decide, and why
+- pause collection actions such as credit reporting or lawsuits while you review my application, as federal rules for nonprofit hospitals require (26 CFR 1.501(r)-6)
+
+If you need anything else from me, please let me know in writing.
+
+Thank you,
+
+Sam Example"
+`;
+
+exports[`letters for every rule that links to them > financial-assistance renders for "denied claim" 1`] = `
+"December 28, 2026
+
+Sam Example
+1 Example Lane
+Anytown, OH 45000
+
+Example Hospital
+Billing Office
+100 Sample Street
+Anytown, OH 45000
+
+Re: Financial assistance application, account SAMPLE123
+Dates of service: November 2, 2026
+
+To the financial assistance office:
+
+I am applying for financial assistance for this bill. My application and the papers you ask for are enclosed.
+
+Please:
+
+- review my application under your financial assistance policy
+- apply any help I qualify for to this account
+- tell me in writing what you decide, and why
+- hold my account while you review my application
+
+If you need anything else from me, please let me know in writing.
+
+Thank you,
+
+Sam Example"
+`;
+
+exports[`letters for every rule that links to them > financial-assistance renders for "emergency care out of network, with an EOB" 1`] = `
+"December 28, 2026
+
+Sam Example
+1 Example Lane
+Anytown, OH 45000
+
+Example Hospital
+Billing Office
+100 Sample Street
+Anytown, OH 45000
+
+Re: Financial assistance application, account SAMPLE123
+Dates of service: November 2, 2026
+
+To the financial assistance office:
+
+I am applying for financial assistance for this bill. My application and the papers you ask for are enclosed.
+
+Please:
+
+- review my application under your financial assistance policy
+- apply any help I qualify for to this account
+- tell me in writing what you decide, and why
+- hold my account while you review my application
+
+If you need anything else from me, please let me know in writing.
+
+Thank you,
+
+Sam Example"
+`;
+
+exports[`letters for every rule that links to them > good-faith-estimate-dispute renders for "Good Faith Estimate" 1`] = `
+"Good Faith Estimate dispute: my facts
+
+Name: Sam Example
+Provider: Example Hospital
+Account number: SAMPLE123
+Dates of service: November 2, 2026
+Good Faith Estimate from this provider: $1,500.00
+Total charges on the bill: $2,924.00
+Amount over the estimate: $1,424.00
+Date I got the first bill: November 25, 2026
+Last day to start the dispute: March 25, 2027
+
+How to start the dispute:
+
+1. Start online at https://nsa-idr.cms.gov/billdisputes/s/ or call the No Surprises Help Desk at 1-800-985-3059.
+2. Have a copy of the Good Faith Estimate and the bill ready.
+3. Pay the $25 fee. If the decision goes your way, the $25 comes off what you owe.
+
+While the dispute is open, the provider can't send the bill to collections, threaten to, or collect late fees on it. If the bill is already in collections, they must stop collecting until the dispute ends."
+`;
+
+exports[`letters for every rule that links to them > hold-collections renders for "collections and credit report while applying for help" 1`] = `
+"December 28, 2026
+
+Sam Example
+1 Example Lane
+Anytown, OH 45000
+
+Example Hospital
+Billing Office
+100 Sample Street
+Anytown, OH 45000
+
+Re: Account SAMPLE123
+
+To whom it may concern:
+
+I am asking you to pause collection on this account.
+
+I have applied for financial assistance, and my application is still being reviewed. Federal rules for nonprofit hospitals say serious collection actions, like credit reporting or lawsuits, must pause while an application is pending (26 CFR 1.501(r)-6).
+I have disputed charges on this bill, and I am waiting for a corrected bill.
+I dispute this debt. If I dispute a debt in writing during the validation period, a debt collector must stop collecting it until they send me verification (12 CFR 1006.38).
+
+While this is open, please do not report this account to a credit bureau, add interest or fees, or take legal action.
+
+Please confirm in writing that you have paused collection.
+
+Sam Example"
+`;
+
+exports[`letters for every rule that links to them > insurance-appeal renders for "denied claim" 1`] = `
+"December 28, 2026
+
+Sam Example
+1 Example Lane
+Anytown, OH 45000
+
+Example Hospital
+Billing Office
+100 Sample Street
+Anytown, OH 45000
+
+Re: Appeal of a denied claim
+Member ID: EX123456789
+Claim number: [Claim number (from the EOB or denial notice)]
+Provider: Example Hospital
+Dates of service: November 2, 2026
+Date of the denial notice: December 1, 2026
+
+To the appeals department:
+
+I am appealing your decision to deny payment for this claim. Please review it again.
+
+I believe it should be paid because:
+My doctor says the care was medically necessary, and the claim had the wrong code.
+
+Please:
+
+- review the claim again, with the information I have enclosed
+- send me, free of charge, copies of all documents, records and other information relevant to my claim
+- tell me your decision in writing, with the reasons
+
+Thank you,
+
+Sam Example"
+`;
+
+exports[`letters for every rule that links to them > itemized-bill renders for "summary bill only" 1`] = `
+"December 28, 2026
+
+Sam Example
+1 Example Lane
+Anytown, OH 45000
+
+Example Hospital
+Billing Office
+100 Sample Street
+Anytown, OH 45000
+
+Re: Account SAMPLE123
+Dates of service: [Date or dates of service]
+
+To the billing office:
+
+I am asking for an itemized bill for this account. Please list every charge. For each one, please show:
+
+- the date of service
+- the billing code (CPT, HCPCS or revenue code)
+- what the service or item was
+- the number of units
+- the price
+
+Please also send a record of every payment and adjustment on this account, including payments from insurance.
+
+Please do not send this account to collections while I wait for the itemized bill and review it.
+
+You can send it to the address above.
+
+Thank you,
+
+Sam Example"
+`;
+
+exports[`letters for every rule that links to them > price-request renders for "Good Faith Estimate" 1`] = `
+"December 28, 2026
+
+Sam Example
+1 Example Lane
+Anytown, OH 45000
+
+Example Hospital
+Billing Office
+100 Sample Street
+Anytown, OH 45000
+
+Re: Account SAMPLE123
+Dates of service: November 2, 2026
+
+To the billing office:
+
+I want to pay this bill, but $2,924.00 is more than I can afford. I am asking you to work with me.
+
+For the services on my bill that Medicare prices, Medicare pays about $300.00. My bill charges $1,840.00 for them.
+
+Please consider:
+
+- lowering the bill
+- a discount if I pay the rest in full soon
+- an interest-free payment plan
+
+Please hold my account while we work this out, so it is not sent to collections.
+
+Thank you,
+
+Sam Example"
+`;
+
+exports[`letters for every rule that links to them > price-request renders for "Medicaid" 1`] = `
+"December 28, 2026
+
+Sam Example
+1 Example Lane
+Anytown, OH 45000
+
+Example Hospital
+Billing Office
+100 Sample Street
+Anytown, OH 45000
+
+Re: Account SAMPLE123
+Dates of service: November 2, 2026
+
+To the billing office:
+
+I want to pay this bill, but $2,924.00 is more than I can afford. I am asking you to work with me.
+
+For the services on my bill that Medicare prices, Medicare pays about $300.00. My bill charges $1,840.00 for them.
+
+Please consider:
+
+- lowering the bill
+- a discount if I pay the rest in full soon
+- an interest-free payment plan
+
+Please hold my account while we work this out, so it is not sent to collections.
+
+Thank you,
+
+Sam Example"
+`;
+
+exports[`letters for every rule that links to them > price-request renders for "bill never sent to insurance" 1`] = `
+"December 28, 2026
+
+Sam Example
+1 Example Lane
+Anytown, OH 45000
+
+Example Hospital
+Billing Office
+100 Sample Street
+Anytown, OH 45000
+
+Re: Account SAMPLE123
+Dates of service: November 2, 2026
+
+To the billing office:
+
+I want to pay this bill, but $2,924.00 is more than I can afford. I am asking you to work with me.
+
+For the services on my bill that Medicare prices, Medicare pays about $300.00. My bill charges $1,840.00 for them.
+
+Please consider:
+
+- lowering the bill
+- a discount if I pay the rest in full soon
+- an interest-free payment plan
+
+Please hold my account while we work this out, so it is not sent to collections.
+
+Thank you,
+
+Sam Example"
+`;
+
+exports[`letters for every rule that links to them > price-request renders for "billing errors at a nonprofit hospital" 1`] = `
+"December 28, 2026
+
+Sam Example
+1 Example Lane
+Anytown, OH 45000
+
+Example Hospital
+Billing Office
+100 Sample Street
+Anytown, OH 45000
+
+Re: Account SAMPLE123
+Dates of service: November 2, 2026
+
+To the billing office:
+
+I want to pay this bill, but $2,924.00 is more than I can afford. I am asking you to work with me.
+
+For the services on my bill that Medicare prices, Medicare pays about $300.00. My bill charges $1,840.00 for them.
+
+Please consider:
+
+- lowering the bill
+- a discount if I pay the rest in full soon
+- an interest-free payment plan
+
+Please hold my account while we work this out, so it is not sent to collections.
+
+Thank you,
+
+Sam Example"
+`;
+
+exports[`letters for every rule that links to them > price-request renders for "collections and credit report while applying for help" 1`] = `
+"December 28, 2026
+
+Sam Example
+1 Example Lane
+Anytown, OH 45000
+
+Example Hospital
+Billing Office
+100 Sample Street
+Anytown, OH 45000
+
+Re: Account SAMPLE123
+Dates of service: November 2, 2026
+
+To the billing office:
+
+I want to pay this bill, but $300.00 is more than I can afford. I am asking you to work with me.
+
+For the services on my bill that Medicare prices, Medicare pays about $300.00. My bill charges $1,840.00 for them.
+
+Please consider:
+
+- lowering the bill
+- a discount if I pay the rest in full soon
+- an interest-free payment plan
+
+Please hold my account while we work this out, so it is not sent to collections.
+
+Thank you,
+
+Sam Example"
+`;
+
+exports[`letters for every rule that links to them > price-request renders for "denied claim" 1`] = `
+"December 28, 2026
+
+Sam Example
+1 Example Lane
+Anytown, OH 45000
+
+Example Hospital
+Billing Office
+100 Sample Street
+Anytown, OH 45000
+
+Re: Account SAMPLE123
+Dates of service: November 2, 2026
+
+To the billing office:
+
+I want to pay this bill, but $2,924.00 is more than I can afford. I am asking you to work with me.
+
+For the services on my bill that Medicare prices, Medicare pays about $300.00. My bill charges $1,840.00 for them.
+
+Please consider:
+
+- lowering the bill
+- a discount if I pay the rest in full soon
+- an interest-free payment plan
+
+Please hold my account while we work this out, so it is not sent to collections.
+
+Thank you,
+
+Sam Example"
+`;
+
+exports[`letters for every rule that links to them > price-request renders for "emergency care out of network, with an EOB" 1`] = `
+"December 28, 2026
+
+Sam Example
+1 Example Lane
+Anytown, OH 45000
+
+Example Hospital
+Billing Office
+100 Sample Street
+Anytown, OH 45000
+
+Re: Account SAMPLE123
+Dates of service: November 2, 2026
+
+To the billing office:
+
+I want to pay this bill, but $2,424.00 is more than I can afford. I am asking you to work with me.
+
+For the services on my bill that Medicare prices, Medicare pays about $300.00. My bill charges $1,840.00 for them.
+
+Please consider:
+
+- lowering the bill
+- a discount if I pay the rest in full soon
+- an interest-free payment plan
+
+Please hold my account while we work this out, so it is not sent to collections.
+
+Thank you,
+
+Sam Example"
+`;

@@ -302,3 +302,12 @@ export async function loadRuleData(c: CheckCase, fetchJson: Fetcher = browserFet
 
   return { versions, mue, ncci, hcpcsValidOn, knownCode, medicarePrice, state, hospital, poverty };
 }
+
+/** One state's researched rights (complaint contacts and laws), or null if we don't have it. */
+export async function loadStateRights(code: string, fetchJson: Fetcher = browserFetcher): Promise<StateData | null> {
+  if (!/^[A-Z]{2}$/.test(code)) return null;
+  const manifest = await readManifest(fetchJson);
+  const entry = manifest?.datasets.states;
+  if (!entry) return null;
+  return ((await shardFetcher(fetchJson, entry)("", code)) as StateData | null) ?? null;
+}

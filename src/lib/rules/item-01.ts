@@ -28,7 +28,7 @@ export const item01: Rule = {
             evidence: [{ docId: doc.id, lineIds: [] }],
             impactExplanation: "No dollar amount yet. The itemized bill will show what can be checked.",
             sources: [SOURCES.readBill, SOURCES.billErrors],
-            nextSteps: [{ kind: "letter", template: "request-itemized-bill", label: "Create the request letter" }],
+            nextSteps: [{ kind: "letter", template: "itemized-bill", label: "Create the request letter" }],
           },
           `${doc.id}:itemized`,
         ),

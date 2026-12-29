@@ -82,7 +82,17 @@ How the state research was done: four research helpers each took a region, under
 
 ## 5. Letter templates
 
-_Filled in during M5._
+Thirteen letters and four phone scripts, in `content/letters` and `content/scripts`. Each states its legal basis in plain words and lists official sources; the text is what a person would write themselves and makes requests rather than legal demands, except where a rule clearly applies (then it names the rule). Please review each one:
+
+- Ask for an itemized bill and your billing records; Dispute billing errors (lists our findings with the lines and amounts); Ask the provider to bill your insurance.
+- Dispute a bill for more than you owe: No Surprises Act (45 CFR 149.410, 149.420, 149.440), Medicaid payment in full (42 CFR 447.15), the QMB billing ban, and an EOB share.
+- Good Faith Estimate dispute summary (45 CFR 149.620; CMS dispute page: the $25 fee, the portal, and that the provider can't send the bill to collections or collect late fees during the dispute).
+- Apply for financial assistance (cover letter) and Ask them to hold collections (26 CFR 1.501(r)-6 for nonprofit hospitals; 12 CFR 1006.38 for collectors).
+- Appeal a denied claim (29 CFR 2560.503-1, including free copies of relevant documents) and Ask for an external review (45 CFR 147.136).
+- Ask a debt collector to prove the debt (12 CFR 1006.34, 1006.38); Dispute medical debt on your credit report (CFPB guidance; bureau policy); Ask for a lower price or a payment plan (Medicare and posted cash prices as context); Ask for your medical records (45 CFR 164.524: 30 days, reasonable cost-based fee).
+- Phone scripts: the billing office, your health plan, a debt collector, the No Surprises Help Desk (1-800-985-3059).
+
+Question for the lawyer: does any template read as legal advice or as practicing law (section 10)? Each one is the person's own letter, filled in by them.
 
 ## 6. Policies and disclaimers
 

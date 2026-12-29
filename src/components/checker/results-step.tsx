@@ -1,49 +1,26 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { pruneAnswers } from "@/lib/checker/questions";
-import { browserFetcher, loadRuleData } from "@/lib/data/loader";
-import { billSummary } from "@/lib/explain/summary";
+import { useMemo } from "react";
 import type { BillLine, CaseDocument } from "@/lib/model";
 import { formatUSD } from "@/lib/money";
-import { runRules, summarize, type SavingsSummary } from "@/lib/rules/engine";
-import { fairPriceRows, FAR_ABOVE_RATIO, type FairPriceRow } from "@/lib/rules/price-01";
-import type { Answers, Finding } from "@/lib/rules/types";
+import { FAR_ABOVE_RATIO } from "@/lib/rules/price-01";
+import type { Answers, NextStep } from "@/lib/rules/types";
 import { FindingCard } from "./finding-card";
-
-type Result = { findings: Finding[]; savings: SavingsSummary; prices: FairPriceRow[]; summary: string[] };
+import { useCheckResult } from "./use-check-result";
 
 export function ResultsStep({
   documents,
   answers,
   onBack,
+  onAct,
 }: {
   documents: CaseDocument[];
   answers: Answers;
   onBack: () => void;
+  /** Opens the "Take action" step, optionally at a letter or phone script. */
+  onAct: (step?: NextStep) => void;
 }) {
-  const [result, setResult] = useState<Result | null>(null);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      try {
-        // Answers to questions that no longer apply never reach the checks.
-        const c = { documents, answers: pruneAnswers(documents, answers) };
-        const data = await loadRuleData(c, browserFetcher);
-        const findings = runRules(c, data);
-        const savings = summarize(findings, documents);
-        const prices = fairPriceRows({ case: c, data });
-        if (!cancelled) setResult({ findings, savings, prices, summary: billSummary(documents, findings, savings) });
-      } catch {
-        if (!cancelled) setError("We couldn't load the data we check bills against. Check your connection and try again.");
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [documents, answers]);
+  const { result, error } = useCheckResult(documents, answers);
 
   const lines = useMemo(() => {
     const map = new Map<string, BillLine>();
@@ -144,7 +121,7 @@ export function ResultsStep({
           </h2>
           <div className="mt-4 space-y-5">
             {actionable.map((f) => (
-              <FindingCard key={f.id} finding={f} lines={lines} />
+              <FindingCard key={f.id} finding={f} lines={lines} onNextStep={onAct} />
             ))}
           </div>
         </section>
@@ -158,7 +135,7 @@ export function ResultsStep({
           <p className="mt-2 max-w-3xl text-ink-soft">Protections that may apply to you, with deadlines where there are any.</p>
           <div className="mt-4 space-y-5">
             {rights.map((f) => (
-              <FindingCard key={f.id} finding={f} lines={lines} />
+              <FindingCard key={f.id} finding={f} lines={lines} onNextStep={onAct} />
             ))}
           </div>
         </section>
@@ -171,7 +148,7 @@ export function ResultsStep({
           </h2>
           <div className="mt-4 space-y-5">
             {others.map((f) => (
-              <FindingCard key={f.id} finding={f} lines={lines} />
+              <FindingCard key={f.id} finding={f} lines={lines} onNextStep={onAct} />
             ))}
           </div>
         </section>
@@ -236,7 +213,17 @@ export function ResultsStep({
 
       <div className="flex flex-col-reverse gap-3 border-t border-rule pt-6 sm:flex-row sm:justify-between">
         <button type="button" className="btn btn-secondary" onClick={onBack}>
-          Back to your bill
+          Back to the questions
+        </button>
+        <button type="button" className="btn btn-primary text-lg" onClick={() => onAct()}>
+          See your plan and letters
+        </button>
+      </div>
+
+      {/* On phones, the next step stays in reach while reading the findings. */}
+      <div className="sticky bottom-0 z-10 -mx-4 border-t border-rule bg-paper/95 px-4 py-3 backdrop-blur sm:hidden">
+        <button type="button" className="btn btn-primary w-full" onClick={() => onAct()}>
+          See your plan and letters
         </button>
       </div>
     </div>

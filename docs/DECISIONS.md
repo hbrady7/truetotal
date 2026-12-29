@@ -43,6 +43,14 @@ Choices a future session needs to know, newest at the bottom of each section. Da
 - **2026-12-28 — The review step** lists lines in one card with light text actions (Edit, "I don't recognize this", Delete with Undo). Editing opens a labeled form in place and returns focus to the Edit button. Fields the reader wasn't sure about (confidence < 0.8) are marked "Check this"; a field the person edits becomes fully trusted.
 - **2026-12-28 — Local test parallelism is 2 workers.** The owner's Mac has 8 GB of memory and little free disk; 4 parallel Chrome instances caused heavy swapping.
 
+## Letters
+
+- **2026-12-29 — Templates are Markdown with a tiny, safe template language.** `{{value}}`, `{{#if}}…{{else}}…{{/if}}` and `{{#each}}` only; no code runs and the output is plain text. Front matter lists the recipient, a one-line legal basis and official sources. Missing values show as their label in brackets ("[Your full name]") and are highlighted in the preview, so nothing is silently left blank.
+- **2026-12-29 — The person's own details are typed, never read from the bill** (C.7), and stay in memory on the device. Bill facts (provider, account, dates, amounts, EOB share, findings) are filled in and editable.
+- **2026-12-29 — Plain language is tested.** Every letter, script and letter summary must score grade 8 or below (Flesch-Kincaid on the sentences, ignoring citations, addresses and amounts). Letters cite rules by number in parentheses so the sentence still reads simply.
+- **2026-12-29 — PDFs and calendar files are made in the browser** with pdf-lib's standard fonts (no font download) and a hand-written .ics builder (all-day events with a reminder a week before). Characters the standard fonts can't draw are swapped for plain ones.
+- **2026-12-29 — Inside the checker, finding buttons open the "Take action" step** instead of the /letters page, so the bill and answers aren't lost. /letters works on its own, with a state picker for complaint contacts.
+
 ## Data
 
 - **2026-12-29 — Poverty guidelines have two official sources.** ASPE's page turns away GitHub's runners (HTTP 403), so the job falls back to the same tables in the year's Federal Register notice, found through the Federal Register API. Both give identical numbers for 2026. The parser stops each table at its own "for each additional person" line, after a test showed it could otherwise read into the next table.

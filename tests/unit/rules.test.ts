@@ -250,7 +250,7 @@ describe("MATH-01, PAY-01, ITEM-01", () => {
   });
 
   it("suggests asking for the itemized bill when there's only a summary", () => {
-    expect(run(item01, [doc([], { kind: "summary_bill" })])[0]).toMatchObject({ confidence: "next_step", nextSteps: [{ template: "request-itemized-bill" }] });
+    expect(run(item01, [doc([], { kind: "summary_bill" })])[0]).toMatchObject({ confidence: "next_step", nextSteps: [{ template: "itemized-bill" }] });
     expect(run(item01, [doc([line()])])).toEqual([]);
   });
 });

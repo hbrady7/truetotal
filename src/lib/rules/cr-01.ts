@@ -8,10 +8,26 @@
 import { daysBetween } from "@/lib/dates";
 import { amountDue, firstServiceDate, stateName, stateSources } from "./case";
 import { SOURCES } from "./sources";
-import type { Finding, Rule } from "./types";
+import type { CheckCase, Finding, Rule, RuleData } from "./types";
 import { billDocuments, makeFinding, money } from "./util";
 
 export const BUREAU_MIN_CENTS = 50_000;
+
+/** Why a medical debt may not belong on a credit report: the bureaus' policy and state law. */
+export function creditReportReasons(c: CheckCase, data: RuleData, today: string) {
+  const bills = billDocuments(c.documents);
+  const dues = bills.map(amountDue);
+  const due = dues.length > 0 && dues.every((d) => d !== undefined) ? dues.reduce<number>((s, d) => s + (d ?? 0), 0) : undefined;
+  const service = bills.map(firstServiceDate).filter((d): d is string => Boolean(d)).sort()[0];
+  const reasons: string[] = [];
+  if (due !== undefined && due <= 0) reasons.push("The bill shows nothing left to pay, and the bureaus say paid medical debt doesn't appear on credit reports.");
+  else if (due !== undefined && due < BUREAU_MIN_CENTS) reasons.push(`The bill is for ${money(due)}, and the bureaus say medical collections under $500 don't appear on credit reports.`);
+  if (service && daysBetween(service, today) < 365) reasons.push("The care was less than a year ago, and the bureaus say they wait a year before medical debt can appear.");
+  const law = data.state?.data?.medicalDebt.creditReporting;
+  const stateLaw = Boolean(law && (law.status === "banned" || law.status === "limited"));
+  if (law && stateLaw) reasons.push(`${stateName(data)} law ${law.status === "banned" ? "bans" : "limits"} reporting medical debt: ${law.summary}`);
+  return { reasons, stateLaw, law };
+}
 
 export const cr01: Rule = {
   id: "CR-01",
@@ -22,17 +38,7 @@ export const cr01: Rule = {
     if (c.answers.onCreditReport !== "yes") return findings;
     const bills = billDocuments(c.documents);
     if (bills.length === 0) return findings;
-    const dues = bills.map(amountDue);
-    const due = dues.every((d) => d !== undefined) ? dues.reduce<number>((s, d) => s + (d ?? 0), 0) : undefined;
-    const service = bills.map(firstServiceDate).filter((d): d is string => Boolean(d)).sort()[0];
-    const reasons: string[] = [];
-    if (due !== undefined && due <= 0) reasons.push("The bill shows nothing left to pay, and the bureaus say paid medical debt doesn't appear on credit reports.");
-    else if (due !== undefined && due < BUREAU_MIN_CENTS) reasons.push(`The bill is for ${money(due)}, and the bureaus say medical collections under $500 don't appear on credit reports.`);
-    if (service && daysBetween(service, today) < 365) reasons.push("The care was less than a year ago, and the bureaus say they wait a year before medical debt can appear.");
-    const law = data.state?.data?.medicalDebt.creditReporting;
-    const name = stateName(data);
-    const stateLaw = law && (law.status === "banned" || law.status === "limited");
-    if (stateLaw) reasons.push(`${name} law ${law.status === "banned" ? "bans" : "limits"} reporting medical debt: ${law.summary}`);
+    const { reasons, stateLaw, law } = creditReportReasons(c, data, today);
     const strong = reasons.length > 0;
     findings.push(
       makeFinding(
@@ -51,7 +57,7 @@ export const cr01: Rule = {
           confidenceReason: "Check your free credit reports to see exactly what's listed and when it was added.",
           evidence: bills.map((b) => ({ docId: b.id, lineIds: [] })),
           impactExplanation: "Not counted as savings.",
-          sources: [SOURCES.creditBureauPolicy, SOURCES.medicalDebtRuleVacated, ...(stateLaw ? [SOURCES.fcraPreemption2025, ...stateSources(law.citations)] : [])],
+          sources: [SOURCES.creditBureauPolicy, SOURCES.medicalDebtRuleVacated, ...(stateLaw && law ? [SOURCES.fcraPreemption2025, ...stateSources(law.citations)] : [])],
           nextSteps: [{ kind: "letter", template: "credit-report-dispute", label: "Dispute the credit report" }],
         },
         "credit-report",

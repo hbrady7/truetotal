@@ -1,10 +1,10 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Link from "next/link";
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { checkerReducer, initialState, manualDocument, type Step } from "@/lib/checker/state";
 import { ReadError, readPdfOnDevice, readTextOnDevice } from "@/lib/reader/client";
+import type { NextStep } from "@/lib/rules/types";
 import { AddStep } from "./add-step";
 import { StepHeader } from "./step-header";
 
@@ -19,6 +19,7 @@ function StepLoading() {
 
 // Later steps load only when needed, so the checker opens quickly on phones.
 const ReviewStep = dynamic(() => import("./review-step").then((m) => m.ReviewStep), { loading: () => <StepLoading /> });
+const ActStep = dynamic(() => import("./act-step").then((m) => m.ActStep), { loading: () => <StepLoading /> });
 const QuestionsStep = dynamic(() => import("./questions-step").then((m) => m.QuestionsStep), { loading: () => <StepLoading /> });
 const ResultsStep = dynamic(() => import("./results-step").then((m) => m.ResultsStep), { loading: () => <StepLoading /> });
 
@@ -27,12 +28,14 @@ const INTROS: Partial<Record<Step, string>> = {
   review: "Here's what we read. Look it over and fix anything we got wrong. Lines marked \"Check this\" are ones we weren't sure about.",
   questions: "A few quick questions help us check your rights. Each one says why we ask. Skip any you like. Your answers stay on this device.",
   results: "Each finding shows what we saw, how sure we are, and what you can do about it.",
+  act: "Your next steps, in order, with letters you can download and what to say on the phone.",
 };
 
 export function Checker() {
   const [state, dispatch] = useReducer(checkerReducer, initialState);
   const [reading, setReading] = useState<{ name: string; message: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [actFocus, setActFocus] = useState<NextStep | undefined>(undefined);
   const cancelRef = useRef<(() => void) | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const firstRender = useRef(true);
@@ -118,6 +121,7 @@ export function Checker() {
     if (reading || state.documents.length > 0) void import("./review-step");
     if (state.step === "review") void import("./questions-step");
     if (state.step === "review" || state.step === "questions") void import("./results-step");
+    if (state.step === "results") void import("./act-step");
   }, [reading, state.documents.length, state.step]);
 
   // Read ?sample=1 in the browser, so the page itself can be fully prerendered.
@@ -175,24 +179,19 @@ export function Checker() {
       ) : null}
 
       {state.step === "results" ? (
-        <ResultsStep documents={state.documents} answers={state.answers} onBack={() => dispatch({ type: "goTo", step: "questions" })} />
+        <ResultsStep
+          documents={state.documents}
+          answers={state.answers}
+          onBack={() => dispatch({ type: "goTo", step: "questions" })}
+          onAct={(step) => {
+            setActFocus(step);
+            dispatch({ type: "goTo", step: "act" });
+          }}
+        />
       ) : null}
 
       {state.step === "act" ? (
-        <div className="card mt-8 max-w-2xl p-6">
-          <h2 className="text-xl font-bold">The next part is being built</h2>
-          <p className="mt-2 text-ink-soft">
-            Soon you&apos;ll answer a few questions here and see what we found, with letters to fix it.
-          </p>
-          <div className="mt-4 flex flex-wrap gap-3">
-            <button type="button" className="btn btn-secondary" onClick={() => dispatch({ type: "goTo", step: "review" })}>
-              Back to your bill
-            </button>
-            <Link href="/" className="btn btn-secondary">
-              Home
-            </Link>
-          </div>
-        </div>
+        <ActStep documents={state.documents} answers={state.answers} initial={actFocus} onBack={() => dispatch({ type: "goTo", step: "results" })} />
       ) : null}
     </div>
   );

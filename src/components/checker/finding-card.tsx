@@ -3,7 +3,7 @@ import { formatLongDate, todayLocal } from "@/lib/dates";
 import type { BillLine } from "@/lib/model";
 import { formatUSD } from "@/lib/money";
 import { totalImpact } from "@/lib/rules/engine";
-import { CONFIDENCE_LABELS, type Confidence, type Finding } from "@/lib/rules/types";
+import { CONFIDENCE_LABELS, type Confidence, type Finding, type NextStep } from "@/lib/rules/types";
 
 const BADGE: Record<Confidence, string> = {
   likely_mistake: "bg-highlight text-ink",
@@ -13,7 +13,16 @@ const BADGE: Record<Confidence, string> = {
   next_step: "bg-primary-faint text-primary-strong border border-primary/30",
 };
 
-export function FindingCard({ finding, lines }: { finding: Finding; lines: Map<string, BillLine> }) {
+export function FindingCard({
+  finding,
+  lines,
+  onNextStep,
+}: {
+  finding: Finding;
+  lines: Map<string, BillLine>;
+  /** Inside the checker, letters and scripts open in the "Take action" step instead of a new page. */
+  onNextStep?: (step: NextStep) => void;
+}) {
   const impact = totalImpact(finding);
   const counted = finding.confidence === "likely_mistake" || finding.confidence === "worth_asking";
   const evidenceLines = finding.evidence.flatMap((e) => e.lineIds).map((id) => lines.get(id)).filter((l): l is BillLine => Boolean(l));
@@ -115,7 +124,11 @@ export function FindingCard({ finding, lines }: { finding: Finding; lines: Map<s
       {finding.nextSteps.length > 0 ? (
         <div className="mt-4 flex flex-wrap gap-3">
           {finding.nextSteps.map((step) =>
-            step.kind === "letter" ? (
+            onNextStep && step.kind !== "info" ? (
+              <button key={step.label} type="button" className={`btn ${step.kind === "letter" ? "btn-primary" : "btn-secondary"}`} onClick={() => onNextStep(step)}>
+                {step.label}
+              </button>
+            ) : step.kind === "letter" ? (
               <Link key={step.label} href={`/letters?template=${step.template}`} prefetch={false} className="btn btn-primary">
                 {step.label}
               </Link>
