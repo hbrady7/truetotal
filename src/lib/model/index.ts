@@ -109,6 +109,8 @@ export type EobLine = z.infer<typeof EobLineSchema>;
 
 export const EobSchema = z.object({
   claimNumber: z.string().max(60).optional(),
+  /** The date printed on the EOB (processed or statement date), for appeal deadlines. */
+  statementDate: isoDate.optional(),
   insurerName: z.string().max(200).optional(),
   providerName: z.string().max(200).optional(),
   networkStatus: z.enum(["in", "out", "unknown"]).default("unknown"),
@@ -121,6 +123,7 @@ export const EobSchema = z.object({
       patientResponsibilityCents: cents.optional(),
     })
     .default({}),
+  /** The plan refused to pay for the whole claim or for at least one service. */
   denied: z.boolean().optional(),
 });
 export type Eob = z.infer<typeof EobSchema>;

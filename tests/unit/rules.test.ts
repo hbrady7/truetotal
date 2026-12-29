@@ -363,6 +363,6 @@ describe("more rule edge cases", () => {
       vi.unstubAllEnvs();
     }
     const summary = summarize([], [doc([line()])]);
-    expect(summary).toEqual({ likelyCents: 0, worthAskingCents: 0, counts: { likely: 0, worthAsking: 0, rights: 0, other: 0 } });
+    expect(summary).toEqual({ likelyCents: 0, worthAskingCents: 0, capped: false, counts: { likely: 0, worthAsking: 0, rights: 0, other: 0 } });
   });
 });

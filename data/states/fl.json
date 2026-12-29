@@ -1,0 +1,101 @@
+{
+  "state": "FL",
+  "name": "Florida",
+  "lastVerified": "2026-12-28",
+  "surpriseBilling": {
+    "stateLaw": "comprehensive",
+    "summary": "If you have a state-regulated PPO or EPO plan, out-of-network providers can't bill you more than your in-network copay, coinsurance or deductible for emergency care at a hospital or urgent care center. The same goes for non-emergency care at an in-network hospital when you couldn't choose an in-network provider. HMO members can't be billed for services their HMO is responsible for paying.",
+    "citations": [
+      { "title": "Fla. Stat. 627.64194 (nonparticipating providers; payment collection limits)", "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0627/Sections/0627.64194.html", "checked": "2026-12-28" },
+      { "title": "Fla. Stat. 641.3154 (HMO liability; provider billing prohibited)", "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0641/Sections/0641.3154.html", "checked": "2026-12-28" }
+    ],
+    "groundAmbulance": {
+      "protected": "partial",
+      "summary": "Only HMO members are protected. A Florida HMO must cover emergency ambulance transport without prior approval, and if the HMO is responsible for the ride, the ambulance company can't bill you for it beyond your plan's cost sharing. People with other plans, like PPOs, have no state protection from ground ambulance balance bills.",
+      "citations": [
+        { "title": "Fla. Stat. 641.513 (HMO emergency services, including prehospital transport)", "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0641/Sections/0641.513.html", "checked": "2026-12-28" },
+        { "title": "Fla. Stat. 641.3154 (HMO liability; provider billing prohibited)", "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0641/Sections/0641.3154.html", "checked": "2026-12-28" }
+      ]
+    }
+  },
+  "charityCare": {
+    "stateLaw": "no",
+    "summary": "Florida doesn't require hospitals to give free or discounted care or set income limits for it. Hospitals and surgery centers must post their financial assistance and charity care policies on their websites and include that information in cost estimates.",
+    "freeCareUpToFplPercent": null,
+    "discountUpToFplPercent": null,
+    "appliesTo": null,
+    "citations": [
+      { "title": "Fla. Stat. 395.301 (price transparency; itemized bill)", "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0395/Sections/0395.301.html", "checked": "2026-12-28" }
+    ]
+  },
+  "medicalDebt": {
+    "creditReporting": {
+      "status": "limited",
+      "summary": "Florida hospitals and surgery centers can't report you to credit bureaus until they have checked whether you qualify for financial help, sent you an itemized bill, billed your insurance, and given you 30 days' written notice. They also can't report you while you dispute or appeal the bill, negotiate in good faith, or keep up with a payment plan.",
+      "citations": [
+        { "title": "Fla. Stat. 395.3011 (billing and collection activities)", "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0395/Sections/0395.3011.html", "checked": "2026-12-28" }
+      ]
+    },
+    "interestCap": {
+      "status": "none",
+      "maxAnnualPercent": null,
+      "summary": "We found no Florida law that caps interest on medical debt.",
+      "citations": []
+    },
+    "statuteOfLimitations": {
+      "years": 3,
+      "basis": "hospital and surgery center bills, from referral to collections (Fla. Stat. 95.11(4)); other debts 4-5 years",
+      "summary": "A Florida hospital or surgery center has 3 years to sue over a medical bill, counted from the day it sends the bill to a collection agency. For other medical bills, the usual limit is 5 years with a written contract or 4 years without one.",
+      "citations": [
+        { "title": "Fla. Stat. 95.11 (limitations other than real property)", "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0095/Sections/0095.11.html", "checked": "2026-12-28" }
+      ]
+    },
+    "otherProtections": [
+      {
+        "title": "Limits on hospital lawsuits, liens and garnishment",
+        "summary": "Before a Florida hospital or surgery center can sue you, put a lien on your property, garnish your wages, sell your debt or take similar steps, it must check whether you qualify for financial help, give you an itemized bill, bill your insurance, and send 30 days' written notice. It can't take these steps while you dispute or appeal the bill, negotiate in good faith, or keep up with a payment plan.",
+        "citations": [
+          { "title": "Fla. Stat. 395.3011 (billing and collection activities)", "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0395/Sections/0395.3011.html", "checked": "2026-12-28" }
+        ]
+      },
+      {
+        "title": "Some property is protected from hospital debt collection",
+        "summary": "If you are sued over a hospital or surgery center bill, up to $10,000 of your interest in one vehicle can't be taken. If you don't claim Florida's homestead exemption, up to $10,000 of other personal property is also protected.",
+        "citations": [
+          { "title": "Fla. Stat. 222.26 (exemptions concerning medical debt)", "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0200-0299/0222/Sections/0222.26.html", "checked": "2026-12-28" }
+        ]
+      },
+      {
+        "title": "Right to an itemized bill and to dispute it",
+        "summary": "A hospital or surgery center must give you a plain-language itemized bill within 7 days after you leave or ask for it, whichever is later. It must have a way to dispute charges and give a first response within 7 business days after you file.",
+        "citations": [
+          { "title": "Fla. Stat. 395.301 (price transparency; itemized bill; grievances)", "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0395/Sections/0395.301.html", "checked": "2026-12-28" }
+        ]
+      }
+    ]
+  },
+  "facilityFees": {
+    "status": "none",
+    "summary": "Florida doesn't cap or ban hospital facility fees. But a hospital's or surgery center's cost estimate must clearly list any facility fee, explain it, and say you may pay less at another facility or care setting.",
+    "citations": [
+      { "title": "Fla. Stat. 395.301 (estimates must identify facility fees)", "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0395/Sections/0395.301.html", "checked": "2026-12-28" }
+    ]
+  },
+  "complaints": {
+    "insuranceDepartment": {
+      "name": "Florida Department of Financial Services, Division of Consumer Services",
+      "url": "https://www.myfloridacfo.com/division/consumers/needourhelp",
+      "phone": "877-693-5236"
+    },
+    "attorneyGeneral": {
+      "name": "Florida Attorney General, Consumer Protection",
+      "url": "https://www.myfloridalegal.com/how-to-contact-us/file-a-complaint",
+      "phone": "850-414-3300"
+    },
+    "citations": [
+      { "title": "Florida Department of Financial Services, Need Our Help?", "url": "https://www.myfloridacfo.com/division/consumers/needourhelp", "checked": "2026-12-28" },
+      { "title": "Florida Attorney General, File a Complaint", "url": "https://www.myfloridalegal.com/how-to-contact-us/file-a-complaint", "checked": "2026-12-28" },
+      { "title": "Florida Attorney General, Consumer Protection", "url": "https://www.myfloridalegal.com/consumer-protection", "checked": "2026-12-28" }
+    ]
+  }
+}

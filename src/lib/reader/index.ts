@@ -5,6 +5,7 @@
 import type { BillLine, CaseDocument, ReadSource } from "@/lib/model";
 import { newId } from "@/lib/model/constants";
 import { READER_VERSION } from "./version";
+import { parseEob } from "./eob";
 import { extractHeader } from "./header";
 import { detectKind } from "./kind";
 import { buildRows } from "./layout";
@@ -42,6 +43,14 @@ export function readPages(pages: PageText[], info: ReadInfo): CaseDocument {
   void _factRows;
   const kind = detectKind(rows, parsed.length, parsed.filter((l) => l.code || l.revenueCode).length, headerRows.size > 0);
 
+  // On an EOB, the biggest text at the top is the plan's name; the provider is printed as a labeled fact.
+  const eob = kind === "eob" ? parseEob(rows, { referenceYear }).eob : undefined;
+  if (eob) {
+    eob.insurerName = header.provider;
+    header.insurerName = header.provider;
+    header.mentionsInsurance = true;
+  }
+
   const lines: BillLine[] =
     kind === "eob"
       ? []
@@ -55,6 +64,13 @@ export function readPages(pages: PageText[], info: ReadInfo): CaseDocument {
   if (kind === "summary_bill") {
     notes.push("This looks like a summary bill without a list of charges. Ask for an itemized bill to check every charge.");
   }
+  if (eob) {
+    notes.push(
+      eob.lines.length > 0
+        ? "This is an Explanation of Benefits (EOB) from your plan. It isn't a bill: we use it to check what your bill says you owe."
+        : "This looks like an Explanation of Benefits (EOB), but we couldn't read its table. You can type what it says you owe in the next step.",
+    );
+  }
 
   return {
     id: docId,
@@ -64,6 +80,7 @@ export function readPages(pages: PageText[], info: ReadInfo): CaseDocument {
     pageCount: info.pageCount ?? pages.length,
     header,
     lines,
+    ...(eob ? { eob } : {}),
     readerVersion: READER_VERSION,
     readAt: (info.now ?? new Date()).toISOString(),
     notes,

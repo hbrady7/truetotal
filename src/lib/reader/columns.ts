@@ -39,24 +39,24 @@ export type ColumnLayout = {
 /** Ordered from most to least specific; the first match wins. */
 const HEADER_PATTERNS: [ColumnField, RegExp][] = [
   ["postDate", /^(post(ing|ed)?\s*date|date\s*posted|trans(action)?\s*date)$/i],
-  ["date", /^(service\s*date|svc\.?\s*date|serv\.?\s*date|date\s*of\s*service|dos|date\(s\)?|date|from|service\s*dates?|dates?\s*of\s*svc)$/i],
+  ["date", /^(service\s*date|svc\.?\s*date|serv\.?\s*date|dates?\s*of\s*service|dos|date\(s\)?|date|from|service\s*dates?|dates?\s*of\s*svc)$/i],
   ["revenueCode", /^(rev(enue)?\.?\s*(code|cd)?|rc|ub\s*code)$/i],
   ["internalCode", /^(charge\s*(code|#|no\.?)|cdm(\s*#)?|item\s*(#|no\.?|code)|chg\s*code|svc\s*code)$/i],
   ["modifiers", /^(mod(ifier)?s?\.?)$/i],
   ["code", /^(cpt(\s*\/\s*hcpcs)?(\s*code)?|hcpcs(\s*\/\s*cpt)?(\s*code)?|cpt\s*\/?\s*hcpcs|proc(edure)?\.?\s*code|code|billing\s*code|cpt\/mod|test\s*code|service\s*code)$/i],
-  ["description", /^(?:(?:(?:item|service|procedure|charge|test)\s*)?desc(?:ription|\.)?|services?(?:\s*provided)?|description\s*of\s*services?|item|procedure|details?|test(?:\s*name)?)$/i],
+  ["description", /^(?:(?:(?:item|service|procedure|charge|test)\s*)?desc(?:ription|\.)?|services?(?:\s*provided)?|description\s*of\s*services?|type\s*of\s*service|item|procedure|details?|test(?:\s*name)?)$/i],
   ["units", /^(qty\.?|quantity|units?|unit\s*count|days|units\s*\/\s*qty|#)$/i],
   ["unitPrice", /^(unit\s*(price|charge|cost)|price|rate|each)$/i],
-  ["insurancePaid", /^(ins(urance)?\.?\s*(paid|payments?|pmt)|plan\s*paid|paid\s*by\s*(insurance|plan)|insurance\s*paid)$/i],
-  ["adjustment", /^(adj(ustments?|\.)?|discounts?|contractual(\s*adj(ustment)?)?|write[\s-]?off)$/i],
-  ["patientBalance", /^(patient\s*(balance|resp(onsibility)?\.?|owes|portion)|pt\.?\s*(bal|resp)\.?|your\s*(balance|share|responsibility)|balance|you\s*owe|what\s*you\s*owe|amount\s*you\s*owe)$/i],
+  ["insurancePaid", /^(ins(urance)?\.?\s*(paid|payments?|pmt)|plan\s*(paid|pays|payments?)|paid\s*by\s*(insurance|(your\s*)?plan)|insurance\s*paid|what\s*(your\s*)?plan\s*paid)$/i],
+  ["adjustment", /^(adj(ustments?|\.)?|discounts?|contractual(\s*adj(ustment)?)?|write[\s-]?off|plan\s*discount|network\s*(savings|discount))$/i],
+  ["patientBalance", /^(patient\s*(balance|resp(onsibility)?\.?|owes|portion)|pt\.?\s*(bal|resp)\.?|your\s*(balance|share|responsibility|cost)|balance|you\s*owe|what\s*you\s*owe|amount\s*you\s*(may\s*)?owe|you\s*may\s*owe|member\s*(responsibility|owes)|(maximum\s*)?you\s*may\s*be\s*billed)$/i],
   ["allowed", /^(allowed(\s*amount)?|plan\s*allowed|approved(\s*amount)?|negotiated\s*(rate|amount)|amount\s*allowed)$/i],
   ["deductible", /^(deductible|applied\s*to\s*deductible)$/i],
   ["copay", /^(co-?pay(ment)?)$/i],
   ["coinsurance", /^(co-?insurance)$/i],
   ["notCovered", /^(not\s*covered|non-?covered(\s*amount)?|amount\s*not\s*covered)$/i],
   ["remarks", /^(remarks?(\s*codes?)?|notes?|reason\s*codes?)$/i],
-  ["amount", /^(charges?|amount|total(\s*charges?)?|billed(\s*amount)?|amount\s*billed|total\s*amount|line\s*total|ext(ended)?\.?\s*(price|amount)|charge\s*amount|provider\s*charged|amount\s*charged|fees?)$/i],
+  ["amount", /^(charges?|amount|total(\s*charges?)?|billed(\s*(amount|charges?))?|amount\s*billed|total\s*amount|line\s*total|ext(ended)?\.?\s*(price|amount)|charge\s*amount|provider\s*(charged|charges?)|amount\s*charged|fees?)$/i],
 ];
 
 export function headerField(text: string): ColumnField | null {

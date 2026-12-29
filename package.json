@@ -25,8 +25,9 @@
     "eval:reader": "tsx evals/reader-text.ts --set tune && tsx evals/reader-text.ts --set holdout",
     "sample": "tsx tests/synth/sample.ts",
     "eval:rules": "tsx evals/rules.ts --set tune && tsx evals/rules.ts --set holdout",
-    "evals": "npm run eval:reader && npm run eval:rules",
-    "data:validate": "node scripts/data/validate.mjs"
+    "evals": "npm run eval:reader && npm run eval:eob && npm run eval:rules",
+    "data:validate": "node scripts/data/validate.mjs",
+    "eval:eob": "tsx evals/reader-eob.ts --set tune && tsx evals/reader-eob.ts --set holdout"
   },
   "dependencies": {
     "@vercel/analytics": "2.0.1",

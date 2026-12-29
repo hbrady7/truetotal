@@ -10,20 +10,20 @@
   "detectionRate": 1,
   "perRule": {
     "DUP-01": {
-      "planted": 20,
-      "detected": 20
+      "planted": 19,
+      "detected": 19
     },
     "UNITS-01": {
-      "planted": 14,
-      "detected": 14
-    },
-    "MATH-01": {
       "planted": 13,
       "detected": 13
     },
+    "MATH-01": {
+      "planted": 14,
+      "detected": 14
+    },
     "CODE-01": {
-      "planted": 9,
-      "detected": 9
+      "planted": 10,
+      "detected": 10
     },
     "DATE-01": {
       "planted": 3,

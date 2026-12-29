@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { formatLongDate } from "@/lib/dates";
+import { formatLongDate, todayLocal } from "@/lib/dates";
 import type { BillLine } from "@/lib/model";
 import { formatUSD } from "@/lib/money";
 import { totalImpact } from "@/lib/rules/engine";
@@ -26,12 +26,27 @@ export function FindingCard({ finding, lines }: { finding: Finding; lines: Map<s
             <span className="block text-sm text-ink-soft">Possible savings</span>
             <span className="mark-money font-mono text-xl tabular">{formatUSD(impact)}</span>
           </p>
+        ) : !counted && finding.impactOtherCents > 0 ? (
+          <p className="text-right">
+            <span className="block text-sm text-ink-soft">Amount in question</span>
+            <span className="font-mono text-xl font-bold tabular">{formatUSD(finding.impactOtherCents)}</span>
+          </p>
         ) : null}
       </div>
       <h3 id={`${finding.id}-title`} className="mt-3 text-xl font-bold">
         {finding.title}
       </h3>
       <p className="mt-2">{finding.summary}</p>
+
+      {finding.deadline ? (
+        <p className="mt-4 rounded-md border-l-4 border-primary bg-primary-faint px-4 py-3">
+          <span className="block font-bold">
+            {finding.deadline.label} {formatLongDate(finding.deadline.date)}
+            {finding.deadline.date < todayLocal() ? " (this date may have passed)" : ""}
+          </span>
+          <span className="block text-sm text-ink-soft">{finding.deadline.basis}</span>
+        </p>
+      ) : null}
 
       {finding.ruleId === "PRICE-01" ? (
         <p className="mt-3">

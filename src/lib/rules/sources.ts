@@ -122,6 +122,11 @@ export const SOURCES = {
     url: "https://www.ecfr.gov/current/title-42/section-422.582",
     checked: CHECKED,
   },
+  nonParticipatingFee: {
+    title: "42 CFR 414.20(b) — A non-participating doctor's fee schedule amount is 95% of the regular amount",
+    url: "https://www.ecfr.gov/current/title-42/section-414.20",
+    checked: CHECKED,
+  },
   limitingCharge: {
     title: "42 CFR 414.48 — Limits on actual charges of nonparticipating suppliers (115% limiting charge)",
     url: "https://www.ecfr.gov/current/title-42/section-414.48",
@@ -192,6 +197,11 @@ export const SOURCES = {
     url: "https://data.cms.gov/provider-data/dataset/xubh-q36u",
     checked: CHECKED,
   },
+  fapPolicy: {
+    title: "26 CFR 1.501(r)-4 — Nonprofit hospitals must have a written financial assistance policy",
+    url: "https://www.ecfr.gov/current/title-26/section-1.501(r)-4",
+    checked: CHECKED,
+  },
   fapApplicationPeriod: {
     title: "26 CFR 1.501(r)-1(b)(3) — Financial assistance application period (at least 240 days)",
     url: "https://www.ecfr.gov/current/title-26/section-1.501(r)-1",
@@ -215,6 +225,11 @@ export const SOURCES = {
   medicalDebtRuleVacated: {
     title: "CFPB: Regulation V medical debt rule (vacated July 11, 2025)",
     url: "https://www.consumerfinance.gov/rules-policy/final-rules/consumer-reporting-regulation-v/",
+    checked: CHECKED,
+  },
+  fcraPreemption2025: {
+    title: "CFPB interpretive rule, October 28, 2025: Fair Credit Reporting Act; preemption of state laws (Federal Register 2025-19671)",
+    url: "https://www.federalregister.gov/documents/2025/10/28/2025-19671/fair-credit-reporting-act-preemption-of-state-laws",
     checked: CHECKED,
   },
   hipaaAccess: {

@@ -11,6 +11,11 @@ const DIR = path.join("data", "states");
 // Secondary sources may guide research but are never cited.
 const BLOCKED = /(^|\.)(kff\.org|ncsl\.org|commonwealthfund\.org|justia\.com|findlaw\.com|casetext\.com|wikipedia\.org|nolo\.com|lawinsider\.com|law\.cornell\.edu|healthaffairs\.org|georgetown\.edu|ballotpedia\.org|pinnaclehealthcare|medicaldebt|debt\.org|consumerfinance\.org)$/i;
 const OFFICIAL = /(\.gov|\.us)$/i;
+// Official state publishers without a .gov address, each confirmed by hand:
+// oscn.net is the Oklahoma State Courts Network, which publishes the Oklahoma Statutes;
+// mainelegislature.org is the Maine Legislature's own domain (linked from legislature.maine.gov);
+// attorneygenerallynnfitch.com is where Mississippi's ago.state.ms.us redirects.
+const KNOWN_OFFICIAL = /(^|\.)(oscn\.net|mainelegislature\.org|attorneygenerallynnfitch\.com)$/i;
 
 const problems: string[] = [];
 const warnings: string[] = [];
@@ -36,7 +41,7 @@ for (const file of files) {
   for (const url of urls) {
     const host = new URL(url).hostname;
     if (BLOCKED.test(host)) problems.push(`${file}: cites a secondary source (${host})`);
-    else if (!OFFICIAL.test(host)) warnings.push(`${file}: check that ${host} is an official state source`);
+    else if (!OFFICIAL.test(host) && !KNOWN_OFFICIAL.test(host)) warnings.push(`${file}: check that ${host} is an official state source`);
   }
 }
 

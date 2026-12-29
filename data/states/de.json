@@ -1,0 +1,108 @@
+{
+  "state": "DE",
+  "name": "Delaware",
+  "lastVerified": "2026-12-28",
+  "surpriseBilling": {
+    "stateLaw": "partial",
+    "summary": "If your plan is regulated by Delaware and uses a provider network, an out-of-network provider can't balance bill you for emergency care. You pay only your normal cost sharing, and payment fights go to state arbitration. If no network provider is available and your plan refers you out of network, that provider also can't balance bill you. Delaware law doesn't broadly cover other non-emergency care, but the federal No Surprises Act does.",
+    "citations": [
+      { "title": "18 Del. C. §§ 3348-3349 (referrals; emergency care)", "url": "https://delcode.delaware.gov/title18/c033/sc01/index.html", "checked": "2026-12-28" }
+    ],
+    "groundAmbulance": {
+      "protected": "partial",
+      "summary": "If your plan is regulated by Delaware, an out-of-network ambulance can't balance bill you for an emergency ride to a hospital emergency room. This rule does not apply to volunteer fire departments, and it does not cover non-emergency rides.",
+      "citations": [
+        { "title": "18 Del. C. § 3349 (emergency care; no balance billing)", "url": "https://delcode.delaware.gov/title18/c033/sc01/index.html", "checked": "2026-12-28" },
+        { "title": "18 DE Admin. Code 1316 (emergency care services include ambulance transport to the ER)", "url": "https://archive.regulations.delaware.gov/AdminCode/title18/1300/1316.shtml", "checked": "2026-12-28" }
+      ]
+    }
+  },
+  "charityCare": {
+    "stateLaw": "yes",
+    "summary": "Starting January 1, 2027, Delaware hospitals and the doctors who bill for hospital care must give Delaware residents free care if household income is at or below 300% of the federal poverty level, even with insurance. From 300% to 350% they must cut your share by at least 75%, and from 350% to 400% by at least 50%. People with higher incomes (up to at least 500%) whose hospital costs reach 10% of their income must get at least 50% off.",
+    "freeCareUpToFplPercent": 300,
+    "discountUpToFplPercent": 400,
+    "appliesTo": "Delaware hospitals and hospital-based doctors, for Delaware residents (not psychiatric, rehab or long-term acute care hospitals); starts January 1, 2027",
+    "citations": [
+      { "title": "16 Del. C. §§ 9961-9966 (hospital financial assistance)", "url": "https://delcode.delaware.gov/title16/c099/sc07/index.html", "checked": "2026-12-28" },
+      { "title": "85 Del. Laws, c. 349 (SS 1 for SB 13, approved July 20, 2026), effective dates in sec. 6", "url": "https://legis.delaware.gov/SessionLaws?volume=85&chapter=349", "checked": "2026-12-28" },
+      { "title": "Delaware News: Governor signs health care affordability package (July 21, 2026)", "url": "https://news.delaware.gov/2026/07/21/governor-meyer-signs-landmark-health-care-affordability-package-to-lower-costs-and-protect-patients/", "checked": "2026-12-28" }
+    ]
+  },
+  "medicalDebt": {
+    "creditReporting": {
+      "status": "banned",
+      "summary": "Since October 27, 2025, no one may report medical debt to a credit bureau in Delaware, and credit bureaus can't put medical debt on your credit report.",
+      "citations": [
+        { "title": "6 Del. C. § 2507J (Medical Debt Protection Act)", "url": "https://delcode.delaware.gov/title6/c025j/index.html", "checked": "2026-12-28" },
+        { "title": "Delaware News: New law excluding medical debt from credit reporting takes effect (Oct. 27, 2025)", "url": "https://news.delaware.gov/2025/10/27/new-law-excluding-medical-debt-from-credit-reporting-takes-effect/", "checked": "2026-12-28" }
+      ]
+    },
+    "interestCap": {
+      "status": "capped",
+      "maxAnnualPercent": 0,
+      "summary": "Delaware bans interest and late fees on medical debt, no matter what you signed. The ban also covers court judgments for medical debt.",
+      "citations": [
+        { "title": "6 Del. C. §§ 2504J, 2509J", "url": "https://delcode.delaware.gov/title6/c025j/index.html", "checked": "2026-12-28" }
+      ]
+    },
+    "statuteOfLimitations": {
+      "years": 3,
+      "basis": "promises, contracts and accounts (10 Del. C. § 8106)",
+      "summary": "In Delaware, a creditor generally has 3 years to sue on a debt based on a promise, contract or account, which usually includes medical bills.",
+      "citations": [
+        { "title": "10 Del. C. § 8106", "url": "https://delcode.delaware.gov/title10/c081/index.html", "checked": "2026-12-28" }
+      ]
+    },
+    "otherProtections": [
+      {
+        "title": "No wage garnishment, home foreclosure or arrest",
+        "summary": "Hospitals, hospital-owned clinics and medical debt collectors can't have you arrested, foreclose on your home, garnish your wages or benefits, take money from your bank or retirement accounts, or seize your belongings to collect a medical bill.",
+        "citations": [
+          { "title": "6 Del. C. § 2505J", "url": "https://delcode.delaware.gov/title6/c025j/index.html", "checked": "2026-12-28" }
+        ]
+      },
+      {
+        "title": "120-day wait and 30-day notice before collections",
+        "summary": "Hospitals and debt collectors must wait 120 days after the first bill before taking serious collection steps like suing, placing a lien or selling the debt. They must also send you a notice at least 30 days ahead that explains any financial assistance.",
+        "citations": [
+          { "title": "6 Del. C. §§ 2502J, 2505J", "url": "https://delcode.delaware.gov/title6/c025j/index.html", "checked": "2026-12-28" }
+        ]
+      },
+      {
+        "title": "Affordable payment plans",
+        "summary": "If you owe a hospital or hospital-owned clinic $500 or more, it (or its debt collector) must offer a payment plan with monthly payments no higher than 5% of your gross monthly income. They can't deny a plan because you didn't show proof of income.",
+        "citations": [
+          { "title": "6 Del. C. § 2504J", "url": "https://delcode.delaware.gov/title6/c025j/index.html", "checked": "2026-12-28" }
+        ]
+      },
+      {
+        "title": "Collections pause during insurance appeals",
+        "summary": "If you are appealing an insurance decision about the bill, hospitals and debt collectors can't report it, try to collect it, sue you, or send it to collections while the appeal is pending or for 60 days after.",
+        "citations": [
+          { "title": "6 Del. C. § 2508J", "url": "https://delcode.delaware.gov/title6/c025j/index.html", "checked": "2026-12-28" }
+        ]
+      },
+      {
+        "title": "Spouses aren't responsible for each other's medical bills",
+        "summary": "In Delaware, a spouse or other adult isn't responsible for your medical debt unless they agree in a separate signed document, and that agreement can't be required to get care.",
+        "citations": [
+          { "title": "6 Del. C. § 2506J", "url": "https://delcode.delaware.gov/title6/c025j/index.html", "checked": "2026-12-28" }
+        ]
+      }
+    ]
+  },
+  "facilityFees": {
+    "status": "none",
+    "summary": "We found no Delaware law that limits or bans hospital facility fees for clinic or telehealth visits.",
+    "citations": []
+  },
+  "complaints": {
+    "insuranceDepartment": { "name": "Delaware Department of Insurance, Consumer Services Division", "url": "https://insurance.delaware.gov/services/filecomplaint/", "phone": "1-800-282-8611" },
+    "attorneyGeneral": { "name": "Delaware Department of Justice, Consumer Protection Unit", "url": "https://attorneygeneral.delaware.gov/fraud/cmu/complaint/", "phone": "1-800-220-5424" },
+    "citations": [
+      { "title": "Delaware Department of Insurance: File a complaint/appeal", "url": "https://insurance.delaware.gov/services/filecomplaint/", "checked": "2026-12-28" },
+      { "title": "Delaware Department of Justice: Consumer complaints", "url": "https://attorneygeneral.delaware.gov/fraud/cmu/complaint/", "checked": "2026-12-28" }
+    ]
+  }
+}

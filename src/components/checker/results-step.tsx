@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { pruneAnswers } from "@/lib/checker/questions";
 import { browserFetcher, loadRuleData } from "@/lib/data/loader";
 import { billSummary } from "@/lib/explain/summary";
 import type { BillLine, CaseDocument } from "@/lib/model";
@@ -28,7 +29,8 @@ export function ResultsStep({
     let cancelled = false;
     (async () => {
       try {
-        const c = { documents, answers };
+        // Answers to questions that no longer apply never reach the checks.
+        const c = { documents, answers: pruneAnswers(documents, answers) };
         const data = await loadRuleData(c, browserFetcher);
         const findings = runRules(c, data);
         const savings = summarize(findings, documents);
@@ -66,7 +68,8 @@ export function ResultsStep({
   }
 
   const actionable = result.findings.filter((f) => f.confidence === "likely_mistake" || f.confidence === "worth_asking");
-  const others = result.findings.filter((f) => !actionable.includes(f));
+  const rights = result.findings.filter((f) => f.confidence === "your_rights");
+  const others = result.findings.filter((f) => f.confidence === "good_to_know" || f.confidence === "next_step");
   const priced = result.prices.filter((p) => p.ratio >= 1.5).sort((a, b) => b.ratio - a.ratio);
 
   return (
@@ -113,6 +116,7 @@ export function ResultsStep({
               </ul>
               <p className="mt-4 text-sm text-ink-soft">
                 Possible savings if the billing office agrees. Each charge is counted once. Medicare prices aren&apos;t included.
+                {result.savings.capped ? " The total is limited to what your bills ask you to pay, plus what you've paid." : ""}
               </p>
             </>
           ) : (
@@ -140,6 +144,20 @@ export function ResultsStep({
           </h2>
           <div className="mt-4 space-y-5">
             {actionable.map((f) => (
+              <FindingCard key={f.id} finding={f} lines={lines} />
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {rights.length > 0 ? (
+        <section aria-labelledby="rights-heading">
+          <h2 id="rights-heading" className="text-2xl font-extrabold">
+            Your rights
+          </h2>
+          <p className="mt-2 max-w-3xl text-ink-soft">Protections that may apply to you, with deadlines where there are any.</p>
+          <div className="mt-4 space-y-5">
+            {rights.map((f) => (
               <FindingCard key={f.id} finding={f} lines={lines} />
             ))}
           </div>

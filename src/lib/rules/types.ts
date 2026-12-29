@@ -4,6 +4,7 @@
  */
 import type { BillLine, CaseDocument } from "@/lib/model";
 import type { Cents } from "@/lib/money";
+import type { StateData } from "@/lib/states/schema";
 
 /** How sure we are. Only the first two ever count toward possible savings. */
 export type Confidence = "likely_mistake" | "worth_asking" | "your_rights" | "good_to_know" | "next_step";
@@ -46,8 +47,13 @@ export type Finding = {
   evidence: { docId: string; lineIds: string[] }[];
   /** Possible savings, split by line so a line is never counted twice. */
   impactByLine: Record<string, Cents>;
-  /** Savings not tied to one line (e.g. a total that doesn't add up). */
+  /** Savings not tied to one line (e.g. a balance that's too high). */
   impactOtherCents: Cents;
+  /**
+   * Findings that are about the same money share a scope (e.g. "doc_1:balance"):
+   * only the largest one counts, so the same dollars are never added twice.
+   */
+  impactScope?: string;
   impactExplanation: string;
   sources: Source[];
   nextSteps: NextStep[];
@@ -56,27 +62,57 @@ export type Finding = {
 
 export type Setting = "inpatient" | "outpatient_hospital" | "professional" | "unknown";
 
+export type YesNo = "yes" | "no" | "not_sure";
+
+export type Coverage =
+  | "none"
+  | "employer_or_marketplace"
+  | "original_medicare"
+  | "medicare_advantage"
+  | "medicaid"
+  | "dual"
+  | "other"
+  | "not_sure";
+
+export type AssistanceStatus = "not_applied" | "pending" | "approved" | "denied";
+
+/** What the person told us. Everything is optional and stays on their device. */
 export type Answers = {
-  coverage?:
-    | "none"
-    | "employer_or_marketplace"
-    | "original_medicare"
-    | "medicare_advantage"
-    | "medicaid"
-    | "dual"
-    | "other"
-    | "not_sure";
-  emergency?: boolean;
-  inNetwork?: boolean | "not_sure";
-  gotGoodFaithEstimate?: boolean;
+  /** Coverage on the date of service ("none" means uninsured or paying without insurance). */
+  coverage?: Coverage;
+  emergency?: YesNo;
+  /** Was the provider who sent the bill in the plan's network? */
+  providerInNetwork?: YesNo;
+  /** Was the hospital or surgery center where the care happened in the plan's network? */
+  facilityInNetwork?: YesNo;
+  gotGoodFaithEstimate?: YesNo;
+  /** The estimate's total for this provider. */
+  goodFaithEstimateCents?: number;
+  /** Was the care scheduled at least 3 business days ahead? */
+  scheduledAhead?: YesNo;
+  /** What the EOB says the person owes, when they type it instead of adding the EOB. */
+  eobYouOweCents?: number;
+  claimDenied?: YesNo;
+  /** Date on the denial notice. */
+  denialDate?: string;
+  /** In the Qualified Medicare Beneficiary (QMB) program. */
+  qmb?: YesNo;
   zip?: string;
+  /** When the person got the first bill for this care. */
   firstBillDate?: string;
-  inCollections?: boolean;
-  onCreditReport?: boolean;
+  inCollections?: YesNo;
+  onCreditReport?: YesNo;
+  /** The last payment on the bill, or when it was first due, for time limits to sue. */
+  lastPaymentDate?: string;
   householdSize?: number;
   annualIncomeCents?: number;
+  /** The hospital the person picked from CMS's list (CMS certification number and state). */
+  hospital?: { ccn: string; state: string };
+  assistance?: AssistanceStatus;
   /** Payments the person says they made that the bill should show. */
   paymentsMadeCents?: number;
+  /** Posted cash prices the person looked up, by bill line id. */
+  cashPrices?: Record<string, number>;
 };
 
 export type CheckCase = {
@@ -95,6 +131,23 @@ export type NcciEdit = {
 
 export type MueEntry = { max: number; indicator: 1 | 2 | 3; rationale: string };
 
+export type HospitalOwnership = "np" | "gov" | "fed" | "prop" | "phys" | "tribal" | "other";
+
+/** A hospital from CMS's Hospital General Information file. */
+export type Hospital = {
+  ccn: string;
+  name: string;
+  city: string;
+  zip: string;
+  ownership: HospitalOwnership;
+  type: string;
+  emergency: boolean;
+  state: string;
+};
+
+export type PovertyRegion = { base: number[]; perAdditional: number };
+export type PovertyGuidelines = { year: number; regions: { contiguous: PovertyRegion; alaska: PovertyRegion; hawaii: PovertyRegion } };
+
 /** Data the rules can use, already loaded for the codes in this case. */
 export type RuleData = {
   versions: Record<string, string>;
@@ -104,8 +157,13 @@ export type RuleData = {
   hcpcsValidOn?: (code: string, date: string) => boolean | undefined;
   /** CPT/HCPCS codes Medicare lists for a year (from the fee schedules). */
   knownCode?: (code: string, year: number) => boolean | undefined;
-  /** Medicare's price for a line, for context only. */
-  medicarePrice?: (line: BillLine, setting: Setting, zip?: string) => { cents: Cents; basis: string; source: string } | undefined;
+  /** Medicare's price for a line, for context only. `local` is true when it used the person's ZIP code. */
+  medicarePrice?: (line: BillLine, setting: Setting, zip?: string) => { cents: Cents; basis: string; source: string; local?: boolean } | undefined;
+  /** The person's state (from their ZIP code) and our researched state rights, when we have them. */
+  state?: { code: string; data: StateData | null };
+  /** The hospital the person picked. */
+  hospital?: Hospital;
+  poverty?: PovertyGuidelines;
 };
 
 export type RuleContext = {

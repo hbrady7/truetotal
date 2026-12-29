@@ -31,6 +31,8 @@ const contact = z.object({
   name: z.string().min(3).max(160),
   url: z.string().url(),
   phone: z.string().max(40).nullable(),
+  /** false when the page blocked automated access and no one has opened it yet: a person must check it before launch. */
+  confirmed: z.boolean().optional(),
 });
 
 export const StateDataSchema = z

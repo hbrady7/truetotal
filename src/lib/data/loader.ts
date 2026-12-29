@@ -5,7 +5,8 @@
  */
 import type { BillLine } from "@/lib/model";
 import { billSetting } from "@/lib/rules/setting";
-import type { CheckCase, MueEntry, NcciEdit, RuleData, Setting } from "@/lib/rules/types";
+import type { CheckCase, Hospital, HospitalOwnership, MueEntry, NcciEdit, PovertyGuidelines, RuleData, Setting } from "@/lib/rules/types";
+import type { StateData } from "@/lib/states/schema";
 
 /** Returns parsed JSON, or null when the file doesn't exist. */
 export type Fetcher = (path: string) => Promise<unknown | null>;
@@ -20,6 +21,9 @@ type RvuShard = Record<string, [string, number, number, number, number, string, 
 type PfsMeta = { year: number; conversionFactor: number; localities: Record<string, [number, number, number, string, string]> };
 type ZipLocality = { zip3: Record<string, string>; zip5: Record<string, string> };
 type PriceEntry = { o?: [string, number]; l?: number; d?: [string, number] };
+type ZipState = { zip3: Record<string, string>; zip5: Record<string, string> };
+/** [CMS certification number, name, city, ZIP, ownership, type, emergency services (1/0)] */
+export type HospitalRow = [string, string, string, string, string, string, number];
 
 export const browserFetcher: Fetcher = async (path) => {
   const response = await fetch(path);
@@ -69,8 +73,38 @@ function yearOf(line: BillLine): number | undefined {
   return line.date ? Number(line.date.slice(0, 4)) : undefined;
 }
 
+async function readManifest(fetchJson: Fetcher): Promise<DataManifest | null> {
+  return (await fetchJson("/data/manifest.json")) as DataManifest | null;
+}
+
+/** The state (or territory) a ZIP code is in, from CMS's ZIP code file. */
+export async function stateForZip(zip: string, fetchJson: Fetcher = browserFetcher, manifest?: DataManifest | null): Promise<string | undefined> {
+  if (!/^\d{5}$/.test(zip)) return undefined;
+  const m = manifest === undefined ? await readManifest(fetchJson) : manifest;
+  const pfs = m?.datasets.pfs;
+  if (!pfs) return undefined;
+  const map = (await shardFetcher(fetchJson, pfs)("", "zip-state")) as ZipState | null;
+  return map ? (map.zip5[zip] ?? map.zip3[zip.slice(0, 3)]) : undefined;
+}
+
+const OWNERSHIP = new Set<HospitalOwnership>(["np", "gov", "fed", "prop", "phys", "tribal", "other"]);
+
+export function hospitalFromRow(row: HospitalRow, state: string): Hospital {
+  const ownership = OWNERSHIP.has(row[4] as HospitalOwnership) ? (row[4] as HospitalOwnership) : "other";
+  return { ccn: row[0], name: row[1], city: row[2], zip: row[3], ownership, type: row[5], emergency: row[6] === 1, state };
+}
+
+/** Every hospital CMS lists in a state, for picking the one that sent a bill. */
+export async function loadHospitalList(state: string, fetchJson: Fetcher = browserFetcher): Promise<Hospital[]> {
+  const manifest = await readManifest(fetchJson);
+  const entry = manifest?.datasets.hospitals;
+  if (!entry || !/^[A-Z]{2}$/.test(state)) return [];
+  const rows = (await shardFetcher(fetchJson, entry)("", state)) as HospitalRow[] | null;
+  return (rows ?? []).map((row) => hospitalFromRow(row, state));
+}
+
 export async function loadRuleData(c: CheckCase, fetchJson: Fetcher = browserFetcher): Promise<RuleData> {
-  const manifest = (await fetchJson("/data/manifest.json")) as DataManifest | null;
+  const manifest = await readManifest(fetchJson);
   const versions: Record<string, string> = {};
   if (!manifest) return { versions };
   const ds = manifest.datasets;
@@ -205,6 +239,31 @@ export async function loadRuleData(c: CheckCase, fetchJson: Fetcher = browserFet
     return Boolean(price) || false;
   };
 
+  // The person's state from their ZIP code, and our researched state rights for it.
+  let state: RuleData["state"];
+  if (c.answers.zip && /^\d{5}$/.test(c.answers.zip)) {
+    const code = await stateForZip(c.answers.zip, fetchJson, manifest);
+    if (code) {
+      const stateFile = ds.states ? ((await shardFetcher(fetchJson, ds.states)("", code)) as StateData | null) : null;
+      state = { code, data: stateFile };
+    }
+  }
+
+  // The hospital the person picked from CMS's list.
+  let hospital: Hospital | undefined;
+  const picked = c.answers.hospital;
+  if (ds.hospitals && picked && /^[A-Z]{2}$/.test(picked.state)) {
+    const rows = (await shardFetcher(fetchJson, ds.hospitals)("", picked.state)) as HospitalRow[] | null;
+    const row = rows?.find((r) => r[0] === picked.ccn);
+    if (row) hospital = hospitalFromRow(row, picked.state);
+  }
+
+  // Poverty guidelines, only when the person gave their household size or income.
+  let poverty: PovertyGuidelines | undefined;
+  if (ds.poverty && (c.answers.householdSize !== undefined || c.answers.annualIncomeCents !== undefined)) {
+    poverty = ((await shardFetcher(fetchJson, ds.poverty)("", ds.poverty.version)) as PovertyGuidelines | null) ?? undefined;
+  }
+
   const FACILITY_EM = /^992(2[1-9]|3[0-9])$|^9928[1-5]$/;
 
   const medicarePrice = (line: BillLine, setting: Setting, zip?: string) => {
@@ -238,8 +297,8 @@ export async function loadRuleData(c: CheckCase, fetchJson: Fetcher = browserFet
     const pe = facility ? rvu[3] : rvu[2];
     const dollars = (rvu[1] * gpci[0] + pe * gpci[1] + rvu[4] * gpci[2]) * y.meta.conversionFactor;
     if (!(dollars > 0)) return undefined;
-    return { cents: Math.round(dollars * 100 * units), basis: `Medicare physician fee (${place}, ${y.meta.year})`, source: "pfs" };
+    return { cents: Math.round(dollars * 100 * units), basis: `Medicare physician fee (${place}, ${y.meta.year})`, source: "pfs", local: place === "your area" };
   };
 
-  return { versions, mue, ncci, hcpcsValidOn, knownCode, medicarePrice };
+  return { versions, mue, ncci, hcpcsValidOn, knownCode, medicarePrice, state, hospital, poverty };
 }

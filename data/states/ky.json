@@ -1,0 +1,87 @@
+{
+  "state": "KY",
+  "name": "Kentucky",
+  "lastVerified": "2026-12-28",
+  "surpriseBilling": {
+    "stateLaw": "partial",
+    "summary": "Kentucky law makes state-regulated health plans cover emergency care out of network without prior approval, and they can't raise your cost sharing for it. But state law doesn't stop out-of-network providers from balance billing you. The federal No Surprises Act does that for emergency care and for care at in-network hospitals.",
+    "citations": [
+      { "title": "KRS 304.17A-580 (coverage of emergency medical conditions)", "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=49557", "checked": "2026-12-28" },
+      { "title": "Kentucky Department of Insurance, New Protections from Surprise Medical Bills", "url": "https://insurance.ky.gov/ppc/Documents/KYDOI%20NSA%20ConsumerBulletin12.21WITHFEDLINKS-062422mn.pdf", "checked": "2026-12-28" }
+    ],
+    "groundAmbulance": {
+      "protected": "no",
+      "summary": "Kentucky has no law that protects you from ground ambulance balance bills, and the federal law doesn't cover ground ambulances either. Bills to add this protection (HB 245 in 2025 and HB 447 in 2026) did not pass.",
+      "citations": [
+        { "title": "Kentucky General Assembly, 2025 HB 245 (record)", "url": "https://apps.legislature.ky.gov/record/25RS/hb245.html", "checked": "2026-12-28" },
+        { "title": "Kentucky General Assembly, 2026 HB 447 (record)", "url": "https://apps.legislature.ky.gov/record/26RS/hb447.html", "checked": "2026-12-28" },
+        { "title": "Kentucky Department of Insurance, New Protections from Surprise Medical Bills", "url": "https://insurance.ky.gov/ppc/Documents/KYDOI%20NSA%20ConsumerBulletin12.21WITHFEDLINKS-062422mn.pdf", "checked": "2026-12-28" }
+      ]
+    }
+  },
+  "charityCare": {
+    "stateLaw": "no",
+    "summary": "Kentucky has no state law that requires hospitals to give free or discounted care or that sets income limits for it. Ask the hospital about its own financial help policy.",
+    "freeCareUpToFplPercent": null,
+    "discountUpToFplPercent": null,
+    "appliesTo": null,
+    "citations": []
+  },
+  "medicalDebt": {
+    "creditReporting": {
+      "status": "none",
+      "summary": "Kentucky has no law of its own that keeps medical debt off your credit report.",
+      "citations": []
+    },
+    "interestCap": {
+      "status": "none",
+      "maxAnnualPercent": null,
+      "summary": "Kentucky has no interest cap just for medical debt. Under general state law, a court judgment earns 6% interest a year, compounded yearly, unless a written contract sets a different rate. A 2026 bill to cap medical debt interest at 3% (HB 73) did not pass.",
+      "citations": [
+        { "title": "KRS 360.040 (interest on judgments)", "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=45719", "checked": "2026-12-28" },
+        { "title": "Kentucky General Assembly, 2026 HB 73 (record)", "url": "https://apps.legislature.ky.gov/record/26RS/hb73.html", "checked": "2026-12-28" }
+      ]
+    },
+    "statuteOfLimitations": {
+      "years": 10,
+      "basis": "written contracts signed after July 15, 2014 (KRS 413.160); 5 years with no written contract (KRS 413.120)",
+      "summary": "If you signed a written agreement to pay, a creditor generally has 10 years to sue. If there was no written agreement, the limit is 5 years.",
+      "citations": [
+        { "title": "KRS 413.160 (written contracts, ten years)", "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=43544", "checked": "2026-12-28" },
+        { "title": "KRS 413.120 (contracts not in writing, five years)", "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=44670", "checked": "2026-12-28" }
+      ]
+    },
+    "otherProtections": [
+      {
+        "title": "Right to a free itemized bill",
+        "summary": "Kentucky hospitals and other health facilities must give you one free itemized statement of your charges if you ask, within 30 days after you leave or 15 days after you ask, whichever is later. Each bill must say you can get one, and staff must be available to explain the charges.",
+        "citations": [
+          { "title": "KRS 216B.250 (itemized statement of charges)", "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=9240", "checked": "2026-12-28" }
+        ]
+      }
+    ]
+  },
+  "facilityFees": {
+    "status": "none",
+    "summary": "We found no Kentucky law that limits hospital facility fees.",
+    "citations": []
+  },
+  "complaints": {
+    "insuranceDepartment": {
+      "name": "Kentucky Department of Insurance, Consumer Protection Division",
+      "url": "https://insurance.ky.gov/PPC/new_default.aspx?divid=4",
+      "phone": "800-595-6053"
+    },
+    "attorneyGeneral": {
+      "name": "Kentucky Attorney General, Office of Consumer Protection",
+      "url": "https://www.ag.ky.gov/Resources/Consumer-Resources/Consumers/Pages/Consumer-Complaints.aspx",
+      "phone": "888-432-9257"
+    },
+    "citations": [
+      { "title": "Kentucky Department of Insurance, Consumer Protection", "url": "https://insurance.ky.gov/PPC/new_default.aspx?divid=4", "checked": "2026-12-28" },
+      { "title": "Kentucky Department of Insurance, Filing a Consumer Complaint (instructions)", "url": "https://insurance.ky.gov/PPC/Documents/KDOI_InstructionsConsumerComplaintForm071824.pdf", "checked": "2026-12-28" },
+      { "title": "Kentucky Attorney General, Consumer Complaints", "url": "https://www.ag.ky.gov/Resources/Consumer-Resources/Consumers/Pages/Consumer-Complaints.aspx", "checked": "2026-12-28" },
+      { "title": "Kentucky Attorney General, Office of Consumer Protection", "url": "https://www.ag.ky.gov/about/Office-Divisions/OCP/Pages/default.aspx", "checked": "2026-12-28" }
+    ]
+  }
+}

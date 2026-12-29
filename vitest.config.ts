@@ -20,7 +20,7 @@ export default defineConfig({
       thresholds: {
         "src/lib/money/**": strict,
         "src/lib/rules/**": strict,
-        "src/lib/reader/{tokens,columns,lines,header,kind,layout,text,index}.ts": strict,
+        "src/lib/reader/{tokens,columns,lines,header,kind,layout,text,index,eob}.ts": strict,
       },
     },
   },

@@ -6,6 +6,7 @@
  */
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
+import { stateSourceHash } from "./states.mjs";
 
 const problems = [];
 const manifestFile = path.join("public", "data", "manifest.json");
@@ -30,8 +31,12 @@ for (const [dataset, entry] of Object.entries(manifest.datasets ?? {})) {
   for (const field of ["title", "publisher", "page", "version", "retrieved", "path", "license"]) {
     if (!entry[field]) problems.push(`${dataset}: manifest is missing "${field}"`);
   }
-  if (entry.page && !/^https:\/\/([a-z0-9-]+\.)*(cms\.gov|hhs\.gov|data\.cms\.gov|irs\.gov|consumerfinance\.gov|medicaid\.gov|ecfr\.gov|federalregister\.gov)\//.test(entry.page)) {
+  if (entry.page && !/^https:\/\/([a-z0-9-]+\.)*(cms\.gov|hhs\.gov|data\.cms\.gov|irs\.gov|consumerfinance\.gov|medicaid\.gov|ecfr\.gov|federalregister\.gov|usa\.gov)\//.test(entry.page)) {
     problems.push(`${dataset}: source page is not an official government site: ${entry.page}`);
+  }
+  // The published state files must be exactly the researched ones in data/states.
+  if (dataset === "states" && entry.sourceHash !== stateSourceHash()) {
+    problems.push("states: data/states changed since it was published; run node scripts/data/states.mjs");
   }
   for (const [table, count] of Object.entries(entry.rows ?? {})) {
     const range = source.expectedRows?.[table];

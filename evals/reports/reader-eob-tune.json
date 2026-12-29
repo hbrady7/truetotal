@@ -1,0 +1,24 @@
+{
+  "eval": "reader-eob-pdf",
+  "set": "tune",
+  "documents": 60,
+  "lines": 488,
+  "exactLineRecall": 1,
+  "exactLinePrecision": 1,
+  "headerAccuracy": {
+    "kind": 1,
+    "claim": 1,
+    "provider": 1,
+    "date": 1,
+    "network": 1,
+    "owe": 1,
+    "denied": 1
+  },
+  "target": {
+    "exactLineRecall": 0.97,
+    "exactLinePrecision": 0.97,
+    "header": 0.95
+  },
+  "pass": true,
+  "worst": []
+}

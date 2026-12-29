@@ -1,24 +1,5 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import path from "node:path";
-
-const SAMPLE = path.join(process.cwd(), "public", "samples", "sample-bill.pdf");
-const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
-
-async function expectNoSeriousA11yIssues(page: Page) {
-  const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
-  const serious = results.violations
-    .filter((v) => v.impact === "serious" || v.impact === "critical")
-    .map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`);
-  expect(serious).toEqual([]);
-}
-
-async function uploadSample(page: Page) {
-  await page.goto("/check");
-  await expect(page.getByRole("heading", { level: 1, name: "Add your bill" })).toBeVisible();
-  await page.locator("input[type=file]").setInputFiles(SAMPLE);
-  await expect(page.getByRole("heading", { level: 1, name: "Check what we read" })).toBeVisible({ timeout: 30_000 });
-}
+import { expectNoSeriousA11yIssues, uploadSample } from "./helpers";
 
 const lines = (page: Page) => page.getByRole("list", { name: /^Lines from/ }).locator(":scope > li");
 
@@ -123,6 +104,8 @@ test("the sample bill's results explain what to look at, with no errors", async 
   });
   await uploadSample(page);
   await page.getByRole("button", { name: "This looks right, continue" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "A few questions" })).toBeVisible();
+  await page.getByRole("button", { name: "See what we found", exact: true }).click();
   const summary = page.getByRole("region", { name: /worth a closer look/ });
   await expect(page.getByRole("heading", { level: 2, name: "We found 2 things worth a closer look" })).toBeVisible({ timeout: 30_000 });
   await expect(summary).toContainText("$542.00");

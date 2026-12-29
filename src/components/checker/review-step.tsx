@@ -7,6 +7,7 @@ import { parseDate } from "@/lib/dates";
 import type { CaseDocument, DocumentKind, Totals } from "@/lib/model";
 import { DOCUMENT_KIND_LABELS, DOCUMENT_KINDS, newId } from "@/lib/model/constants";
 import { formatUSD, parseMoney } from "@/lib/money";
+import { EobReview } from "./eob-review";
 import { centsToInput, plural } from "./format";
 import { LineItem } from "./line-item";
 
@@ -84,8 +85,9 @@ function DocumentReview({
             {doc.name}
           </h2>
           <p className="text-ink-soft">
-            {doc.header.provider ? `${doc.header.provider} · ` : ""}
-            {plural(doc.lines.length, "line")}
+            {doc.kind === "eob"
+              ? `Explanation of Benefits · ${plural(doc.eob?.lines.length ?? 0, "service")}`
+              : `${doc.header.provider ? `${doc.header.provider} · ` : ""}${plural(doc.lines.length, "line")}`}
           </p>
         </div>
         <div>
@@ -117,9 +119,9 @@ function DocumentReview({
         </ul>
       ) : null}
 
-      <BillDetails doc={doc} dispatch={dispatch} />
+      {doc.kind === "eob" ? <EobReview doc={doc} dispatch={dispatch} /> : <BillDetails doc={doc} dispatch={dispatch} />}
 
-      {isBill || doc.lines.length > 0 ? (
+      {doc.kind !== "eob" && (isBill || doc.lines.length > 0) ? (
         <div>
           <h3 className="text-xl font-bold">Charges and credits</h3>
           {doc.lines.length === 0 ? (

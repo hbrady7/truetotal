@@ -10,20 +10,20 @@
   "detectionRate": 1,
   "perRule": {
     "CODE-01": {
-      "planted": 20,
-      "detected": 20
+      "planted": 19,
+      "detected": 19
+    },
+    "UNITS-01": {
+      "planted": 13,
+      "detected": 13
+    },
+    "MATH-01": {
+      "planted": 14,
+      "detected": 14
     },
     "DUP-01": {
       "planted": 20,
       "detected": 20
-    },
-    "MATH-01": {
-      "planted": 16,
-      "detected": 16
-    },
-    "UNITS-01": {
-      "planted": 14,
-      "detected": 14
     },
     "NCCI-01": {
       "planted": 6,
@@ -32,6 +32,10 @@
     "DATE-01": {
       "planted": 2,
       "detected": 2
+    },
+    "EOB-01": {
+      "planted": 4,
+      "detected": 4
     },
     "ROOM-01": {
       "planted": 2,

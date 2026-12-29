@@ -19,13 +19,13 @@ function StepLoading() {
 
 // Later steps load only when needed, so the checker opens quickly on phones.
 const ReviewStep = dynamic(() => import("./review-step").then((m) => m.ReviewStep), { loading: () => <StepLoading /> });
+const QuestionsStep = dynamic(() => import("./questions-step").then((m) => m.QuestionsStep), { loading: () => <StepLoading /> });
 const ResultsStep = dynamic(() => import("./results-step").then((m) => m.ResultsStep), { loading: () => <StepLoading /> });
-
-const NO_ANSWERS = {};
 
 const INTROS: Partial<Record<Step, string>> = {
   add: "Start with your bill. Everything is read on this device.",
   review: "Here's what we read. Look it over and fix anything we got wrong. Lines marked \"Check this\" are ones we weren't sure about.",
+  questions: "A few quick questions help us check your rights. Each one says why we ask. Skip any you like. Your answers stay on this device.",
   results: "Each finding shows what we saw, how sure we are, and what you can do about it.",
 };
 
@@ -116,7 +116,8 @@ export function Checker() {
   // Fetch the next step's code while the person is busy with this one.
   useEffect(() => {
     if (reading || state.documents.length > 0) void import("./review-step");
-    if (state.step === "review") void import("./results-step");
+    if (state.step === "review") void import("./questions-step");
+    if (state.step === "review" || state.step === "questions") void import("./results-step");
   }, [reading, state.documents.length, state.step]);
 
   // Read ?sample=1 in the browser, so the page itself can be fully prerendered.
@@ -159,15 +160,25 @@ export function Checker() {
           dispatch={dispatch}
           undo={state.undo}
           onBack={() => dispatch({ type: "goTo", step: "add" })}
+          onContinue={() => dispatch({ type: "goTo", step: "questions" })}
+        />
+      ) : null}
+
+      {state.step === "questions" ? (
+        <QuestionsStep
+          documents={state.documents}
+          answers={state.answers}
+          dispatch={dispatch}
+          onBack={() => dispatch({ type: "goTo", step: "review" })}
           onContinue={() => dispatch({ type: "goTo", step: "results" })}
         />
       ) : null}
 
       {state.step === "results" ? (
-        <ResultsStep documents={state.documents} answers={NO_ANSWERS} onBack={() => dispatch({ type: "goTo", step: "review" })} />
+        <ResultsStep documents={state.documents} answers={state.answers} onBack={() => dispatch({ type: "goTo", step: "questions" })} />
       ) : null}
 
-      {state.step === "questions" || state.step === "act" ? (
+      {state.step === "act" ? (
         <div className="card mt-8 max-w-2xl p-6">
           <h2 className="text-xl font-bold">The next part is being built</h2>
           <p className="mt-2 text-ink-soft">

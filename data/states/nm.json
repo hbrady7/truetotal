@@ -1,0 +1,164 @@
+{
+  "state": "NM",
+  "name": "New Mexico",
+  "lastVerified": "2026-12-28",
+  "surpriseBilling": {
+    "stateLaw": "comprehensive",
+    "summary": "New Mexico's Surprise Billing Protection Act covers people in state-regulated plans. For emergency care from an out-of-network provider, or non-emergency care from an out-of-network provider at an in-network facility when you didn't choose or agree to that provider, you owe only your in-network cost sharing. Out-of-network providers can't knowingly send you a surprise bill or send it to collections. The law does not cover ambulance rides.",
+    "citations": [
+      {
+        "title": "Surprise Billing Protection Act, Laws 2019, SB 337 (final text; NMSA 1978 § 59A-57A-1 et seq.)",
+        "url": "https://www.nmlegis.gov/Sessions/19%20Regular/final/SB0337.pdf",
+        "checked": "2026-12-28"
+      },
+      {
+        "title": "New Mexico Legislative Council Service, Highlights 2023 (Surprise Billing Protection Act; HB 370)",
+        "url": "https://www.nmlegis.gov/Publications/Session/23/highlights.pdf",
+        "checked": "2026-12-28"
+      }
+    ],
+    "groundAmbulance": {
+      "protected": "no",
+      "summary": "New Mexico's surprise billing law specifically leaves out ambulance transportation, and we found no other state law that protects you from ground ambulance balance bills.",
+      "citations": [
+        {
+          "title": "Surprise Billing Protection Act, Laws 2019, SB 337 (definitions exclude ambulance transportation services)",
+          "url": "https://www.nmlegis.gov/Sessions/19%20Regular/final/SB0337.pdf",
+          "checked": "2026-12-28"
+        }
+      ]
+    }
+  },
+  "charityCare": {
+    "stateLaw": "no",
+    "summary": "New Mexico doesn't require hospitals to give free or discounted care. But hospitals and other licensed facilities must offer to screen uninsured patients for public coverage and the facility's own financial help before billing, and patients with household income up to 200% of the federal poverty level are protected from lawsuits and other collection actions.",
+    "freeCareUpToFplPercent": null,
+    "discountUpToFplPercent": null,
+    "appliesTo": null,
+    "citations": [
+      {
+        "title": "Patients' Debt Collection Protection Act, Laws 2021, SB 71 (final text; NMSA 1978 § 57-32-1 et seq.)",
+        "url": "https://www.nmlegis.gov/Sessions/21%20Regular/final/SB0071.pdf",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "medicalDebt": {
+    "creditReporting": {
+      "status": "none",
+      "summary": "We found no New Mexico law that limits reporting medical debt to credit bureaus. The state's patient debt law limits lawsuits, liens, garnishment and debt sales for low-income patients, but credit reporting is not on its list of banned collection actions.",
+      "citations": [
+        {
+          "title": "Patients' Debt Collection Protection Act, Laws 2021, SB 71 (definition of collection action)",
+          "url": "https://www.nmlegis.gov/Sessions/21%20Regular/final/SB0071.pdf",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    "interestCap": {
+      "status": "none",
+      "maxAnnualPercent": null,
+      "summary": "We found no New Mexico law that sets a special interest cap for medical debt.",
+      "citations": []
+    },
+    "statuteOfLimitations": {
+      "years": 6,
+      "basis": "written contract (NMSA 1978 § 37-1-3)",
+      "summary": "A creditor generally has 6 years to sue over a written contract. We couldn't confirm from an official source the shorter limit that may apply to debts with no written contract or to open accounts.",
+      "citations": [
+        {
+          "title": "NMSA 1978 § 37-1-3 as amended by Laws 2015, SB 107 (final text)",
+          "url": "https://www.nmlegis.gov/sessions/15%20Regular/final/SB0107.PDF",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    "otherProtections": [
+      {
+        "title": "No collection actions against low-income patients",
+        "summary": "If your household income is up to 200% of the federal poverty level, hospitals, other providers and collectors can't sue you, put a lien on your property, seize your bank account, garnish your wages or sell your medical debt. Any such actions must stop once you're found to qualify. You can't be made to give up these rights.",
+        "citations": [
+          {
+            "title": "Patients' Debt Collection Protection Act, Laws 2021, SB 71 (sections 2, 4 and 9)",
+            "url": "https://www.nmlegis.gov/Sessions/21%20Regular/final/SB0071.pdf",
+            "checked": "2026-12-28"
+          }
+        ]
+      },
+      {
+        "title": "Screening for coverage and financial help",
+        "summary": "Before seeking payment for emergency or medically necessary care, hospitals and other licensed facilities must offer to check your insurance and, if you're uninsured, offer to screen you for public coverage and the facility's financial assistance and help you apply.",
+        "citations": [
+          {
+            "title": "Patients' Debt Collection Protection Act, Laws 2021, SB 71 (section 3)",
+            "url": "https://www.nmlegis.gov/Sessions/21%20Regular/final/SB0071.pdf",
+            "checked": "2026-12-28"
+          }
+        ]
+      },
+      {
+        "title": "Clear bills and payment receipts",
+        "summary": "Medical bills must describe in plain language the date, amount and nature of every charge and whether insurance or assistance programs were billed. Within 30 business days of a payment, you must get a receipt showing the amount paid, the new balance and any interest.",
+        "citations": [
+          {
+            "title": "Patients' Debt Collection Protection Act, Laws 2021, SB 71 (sections 6 and 7)",
+            "url": "https://www.nmlegis.gov/Sessions/21%20Regular/final/SB0071.pdf",
+            "checked": "2026-12-28"
+          }
+        ]
+      },
+      {
+        "title": "Attorney General enforces patient debt rules",
+        "summary": "The Attorney General enforces New Mexico's patient debt law and must run a complaint process, so you can complain if a provider or collector breaks these rules.",
+        "citations": [
+          {
+            "title": "Patients' Debt Collection Protection Act, Laws 2021, SB 71 (section 10)",
+            "url": "https://www.nmlegis.gov/Sessions/21%20Regular/final/SB0071.pdf",
+            "checked": "2026-12-28"
+          }
+        ]
+      }
+    ]
+  },
+  "facilityFees": {
+    "status": "limited",
+    "summary": "Starting January 1, 2027, hospitals can't charge you a facility fee directly for outpatient preventive care, vaccines or telehealth (rural hospitals are exempt). The law also bars charging facility fees directly to patients without health insurance. Hospitals that charge facility fees must tell you the amount when you book and at your visit, post signs, and give itemized bills.",
+    "citations": [
+      {
+        "title": "Fair Pricing for Routine Medical Care Act, 2026 HB 306 (final text, HHHC substitute)",
+        "url": "https://www.nmlegis.gov/Sessions/26%20Regular/final/HB0306.pdf",
+        "checked": "2026-12-28"
+      },
+      {
+        "title": "New Mexico Legislative Council Service, Highlights 2026 (HB 306, Chapter 43)",
+        "url": "https://www.nmlegis.gov/Publications/Session/26/Highlights%2026.pdf",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "complaints": {
+    "insuranceDepartment": {
+      "name": "New Mexico Office of Superintendent of Insurance, Consumer Assistance / Managed Health Care Bureau",
+      "url": "https://www.osi.state.nm.us/en/complaints/",
+      "phone": "855-427-5674"
+    },
+    "attorneyGeneral": {
+      "name": "New Mexico Department of Justice (Attorney General), Consumer Protection complaints",
+      "url": "https://secure.nmag.gov/ECS",
+      "phone": null,
+      "confirmed": false
+    },
+    "citations": [
+      {
+        "title": "New Mexico OSI: File a Complaint",
+        "url": "https://www.osi.state.nm.us/en/complaints/",
+        "checked": "2026-12-28"
+      },
+      {
+        "title": "New Mexico OSI: Consumer Assistance (contact phone)",
+        "url": "https://www.osi.state.nm.us/en/consumer-assistance/",
+        "checked": "2026-12-28"
+      }
+    ]
+  }
+}

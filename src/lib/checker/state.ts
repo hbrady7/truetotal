@@ -2,9 +2,10 @@
  * State of one bill check, kept in memory in the browser. A pure reducer so it
  * can be tested without a browser.
  */
-import type { BillLine, CaseDocument, DocumentKind, HeaderFacts, LineField, Totals } from "@/lib/model";
+import type { BillLine, CaseDocument, DocumentKind, Eob, HeaderFacts, LineField, Totals } from "@/lib/model";
 import { newId } from "@/lib/model/constants";
 import { READER_VERSION } from "@/lib/reader/version";
+import type { Answers } from "@/lib/rules/types";
 
 export const STEPS = ["add", "review", "questions", "results", "act"] as const;
 export type Step = (typeof STEPS)[number];
@@ -20,11 +21,13 @@ export const STEP_LABELS: Record<Step, string> = {
 export type CheckerState = {
   step: Step;
   documents: CaseDocument[];
+  /** Answers to the quick questions. Like everything else, they stay in this browser. */
+  answers: Answers;
   /** The last deleted line, so it can be restored. */
   undo: { docId: string; line: BillLine; index: number } | null;
 };
 
-export const initialState: CheckerState = { step: "add", documents: [], undo: null };
+export const initialState: CheckerState = { step: "add", documents: [], answers: {}, undo: null };
 
 export type CheckerAction =
   | { type: "addDocument"; document: CaseDocument }
@@ -36,6 +39,8 @@ export type CheckerAction =
   | { type: "addLine"; docId: string; lineId?: string }
   | { type: "deleteLine"; docId: string; lineId: string }
   | { type: "undoDelete" }
+  | { type: "updateEob"; docId: string; patch: Partial<Omit<Eob, "lines">> }
+  | { type: "setAnswers"; patch: Partial<Answers> }
   | { type: "goTo"; step: Step }
   | { type: "reset" };
 
@@ -134,6 +139,17 @@ export function checkerReducer(state: CheckerState, action: CheckerAction): Chec
         return { ...d, lines };
       });
       return { ...next, undo: null };
+    }
+    case "updateEob":
+      return mapDoc(state, action.docId, (d) => {
+        const eob: Eob = d.eob ?? { networkStatus: "unknown", lines: [], totals: {} };
+        return { ...d, eob: { ...eob, ...action.patch, totals: { ...eob.totals, ...action.patch.totals } } };
+      });
+    case "setAnswers": {
+      const answers: Answers = { ...state.answers, ...action.patch };
+      // Drop answers the person cleared, so "undefined" never stands for an answer.
+      for (const key of Object.keys(action.patch) as (keyof Answers)[]) if (answers[key] === undefined) delete answers[key];
+      return { ...state, answers };
     }
     case "goTo":
       return { ...state, step: action.step };

@@ -18,6 +18,7 @@ import { extractPdfText, type PdfJsLike } from "../src/lib/reader/pdf";
 import { runRules } from "../src/lib/rules/engine";
 import type { CheckCase, Finding } from "../src/lib/rules/types";
 import { CATALOG } from "../tests/synth/catalog";
+import { alignBillWithEob, buildEob, pickEobStyle, renderEob } from "../tests/synth/eob";
 import { cleanScenario, plantError, possibleErrors, scenarioDoc, type ErrorKind } from "../tests/synth/errors";
 import { Rng } from "../tests/synth/random";
 import { pickStyle, renderBill } from "../tests/synth/render";
@@ -44,20 +45,22 @@ function endedHcpcsCodes(): string[] {
   return out.sort();
 }
 
+type Planted = ErrorKind | "EOB-01";
+
 type DocResult = {
   seed: number;
-  planted: ErrorKind | null;
+  planted: Planted | null;
   plantedLines: string[];
-  findings: { ruleId: string; confidence: string; lineIds: string[] }[];
+  findings: { ruleId: string; confidence: string; lineIds: string[]; matchesPlanted: boolean }[];
   detected: boolean;
   falseFindings: string[];
 };
 
 const ACTIONABLE = new Set(["likely_mistake", "worth_asking"]);
 
-function matchesPlanted(f: Finding, planted: ErrorKind | null, plantedLines: string[]): boolean {
+function matchesPlanted(f: Finding, planted: Planted | null, plantedLines: string[]): boolean {
   if (!planted || f.ruleId !== planted) return false;
-  if (planted === "MATH-01") return true;
+  if (planted === "MATH-01" || planted === "EOB-01") return true;
   const ids = f.evidence.flatMap((e) => e.lineIds);
   return ids.some((id) => plantedLines.includes(id));
 }
@@ -101,9 +104,18 @@ async function main() {
     const rng = new Rng(seed * 13 + 5);
     let scenario = cleanScenario(buildScenario(seed), genData);
     if (scenario.lines.length === 0) continue;
-    let planted: ErrorKind | null = null;
+    // About half of the bills from private insurers come with their EOB, which then has to match.
+    const eobRng = new Rng(seed * 23 + 9);
+    const privatePlan = Boolean(scenario.insurance && !/medicare|medicaid/i.test(scenario.insurance.name));
+    let withEob = privatePlan && scenario.lines.length <= 12 && eobRng.chance(0.5);
+    let planted: Planted | null = null;
     if (i % 2 === 1) {
-      for (const kind of rng.shuffle(possibleErrors(scenario))) {
+      const kinds: Planted[] = [...possibleErrors(scenario), ...(withEob ? (["EOB-01"] as const) : [])];
+      for (const kind of rng.shuffle(kinds)) {
+        if (kind === "EOB-01") {
+          planted = kind;
+          break;
+        }
         const next = plantError(scenario, kind, genData, rng, kind === "CODE-01" ? ended : catalogCodes);
         if (next) {
           scenario = next;
@@ -112,6 +124,15 @@ async function main() {
         }
       }
     }
+    // Lining the bill up with an EOB resets its totals, which would hide a planted math error.
+    if (planted === "MATH-01" || scenario.lines.length > 14) withEob = false;
+    let eobDoc: CaseDocument | null = null;
+    if (withEob) {
+      const eobTruth = buildEob(scenario, eobRng, pickEobStyle(eobRng), { network: "in", denied: false });
+      scenario = alignBillWithEob(scenario, eobTruth, planted === "EOB-01" ? eobRng.pick([2500, 10000, 30000]) : 0);
+      const eobText = await extractPdfText(pdfjs, await renderEob(eobTruth, scenario), { extraParams: { standardFontDataUrl } });
+      eobDoc = readPages(eobText.pages, { name: `${eobTruth.id}.pdf`, source: "pdf-text", now: new Date("2026-12-28T12:00:00Z") });
+    }
     // Planted out-of-stay dates must stay after discharge even if a style prints dates once per day.
     const style = { ...pickStyle(new Rng(seed * 31 + 7), scenario), dateOncePerDay: false, paymentLinesInDetail: false };
     if (scenario.encounter === "lab_only" || style.layout === "summary_bill") style.layout = "hospital_itemized";
@@ -119,7 +140,7 @@ async function main() {
     const text = await extractPdfText(pdfjs, bytes, { extraParams: { standardFontDataUrl } });
     const doc = readPages(text.pages, { name: `${scenario.id}.pdf`, source: "pdf-text", now: new Date("2026-12-28T12:00:00Z") });
     const plantedLines = (scenario.seededErrors[0]?.lineIndexes ?? []).map((index) => doc.lines[index]?.id ?? "");
-    const c: CheckCase = { documents: [doc], answers: {} };
+    const c: CheckCase = { documents: eobDoc ? [doc, eobDoc] : [doc], answers: eobDoc ? { coverage: "employer_or_marketplace" } : {} };
     const data = await loadRuleData(c, fsFetcher);
     const findings = runRules(c, data, addDays("2026-12-28", 0)).filter((f) => ACTIONABLE.has(f.confidence));
     const detected = planted ? findings.some((f) => matchesPlanted(f, planted, plantedLines)) : true;
@@ -128,7 +149,7 @@ async function main() {
       seed,
       planted,
       plantedLines,
-      findings: findings.map((f) => ({ ruleId: f.ruleId, confidence: f.confidence, lineIds: f.evidence.flatMap((e) => e.lineIds) })),
+      findings: findings.map((f) => ({ ruleId: f.ruleId, confidence: f.confidence, lineIds: f.evidence.flatMap((e) => e.lineIds), matchesPlanted: matchesPlanted(f, planted, plantedLines) })),
       detected,
       falseFindings,
     });
@@ -138,7 +159,7 @@ async function main() {
   const clean = results.filter((r) => !r.planted);
   const seeded = results.filter((r) => r.planted);
   const likely = results.flatMap((r) => r.findings.filter((f) => f.confidence === "likely_mistake").map((f) => ({ r, f })));
-  const likelyCorrect = likely.filter(({ r, f }) => r.planted === f.ruleId && (r.planted === "MATH-01" || f.lineIds.some((id) => r.plantedLines.includes(id))));
+  const likelyCorrect = likely.filter(({ f }) => f.matchesPlanted);
   const perRule: Record<string, { planted: number; detected: number }> = {};
   for (const r of seeded) {
     const entry = (perRule[r.planted!] ??= { planted: 0, detected: 0 });

@@ -1,0 +1,98 @@
+{
+  "state": "MO",
+  "name": "Missouri",
+  "lastVerified": "2026-12-28",
+  "surpriseBilling": {
+    "stateLaw": "partial",
+    "summary": "For plans regulated by Missouri, if an out-of-network doctor treats you at an in-network hospital or facility after you arrive with an emergency (until you're discharged), the doctor must bill your plan and can't bill you more than your in-network deductible, copay or coinsurance. The federal No Surprises Act covers other situations, like planned care at in-network hospitals.",
+    "citations": [
+      { "title": "RSMo § 376.690 (unanticipated out-of-network care; limit on amount billed to patient)", "url": "https://revisor.mo.gov/main/OneSection.aspx?section=376.690", "checked": "2026-12-28" },
+      { "title": "Missouri Department of Commerce and Insurance: No Surprises Act", "url": "https://insurance.mo.gov/health-insurance/no-surprises-act", "checked": "2026-12-28" }
+    ],
+    "groundAmbulance": {
+      "protected": "no",
+      "summary": "We found no Missouri law that protects patients from ground ambulance balance bills, and the federal No Surprises Act doesn't cover ground ambulances. An out-of-network ground ambulance may be able to bill you for more than your plan pays.",
+      "citations": []
+    }
+  },
+  "charityCare": {
+    "stateLaw": "no",
+    "summary": "We found no Missouri law requiring hospitals to give free or discounted care. Ask the hospital whether it has a financial assistance policy.",
+    "freeCareUpToFplPercent": null,
+    "discountUpToFplPercent": null,
+    "appliesTo": null,
+    "citations": []
+  },
+  "medicalDebt": {
+    "creditReporting": {
+      "status": "none",
+      "summary": "Missouri has no general law that keeps medical debt off your credit report. One narrow rule starting August 28, 2026: a hospital found by federal regulators to be out of compliance with price-transparency rules can't report your debt for care during that time to a credit bureau.",
+      "citations": [
+        { "title": "RSMo § 197.1045 (no collection action by hospitals out of compliance with price transparency laws)", "url": "https://revisor.mo.gov/main/OneSection.aspx?section=197.1045", "checked": "2026-12-28" }
+      ]
+    },
+    "interestCap": {
+      "status": "none",
+      "summary": "Missouri has no special interest cap for medical debt. If no rate was agreed, a creditor can charge 9% a year on an account once it's due and payment has been demanded. Court judgments on debts generally earn 9% a year, or a higher rate if your contract set one.",
+      "maxAnnualPercent": null,
+      "citations": [
+        { "title": "RSMo § 408.020 (legal interest when no rate agreed)", "url": "https://revisor.mo.gov/main/OneSection.aspx?section=408.020", "checked": "2026-12-28" },
+        { "title": "RSMo § 408.040 (interest on judgments)", "url": "https://revisor.mo.gov/main/OneSection.aspx?section=408.040", "checked": "2026-12-28" }
+      ]
+    },
+    "statuteOfLimitations": {
+      "years": 10,
+      "basis": "a written promise to pay money (RSMo § 516.110); 5 years for other contracts and accounts (§ 516.120)",
+      "summary": "A creditor has 10 years to sue if you signed a written promise to pay, such as a signed financial form. For other contracts and accounts, the limit is 5 years.",
+      "citations": [
+        { "title": "RSMo § 516.110 (actions within ten years)", "url": "https://revisor.mo.gov/main/OneSection.aspx?section=516.110", "checked": "2026-12-28" },
+        { "title": "RSMo § 516.120 (actions within five years)", "url": "https://revisor.mo.gov/main/OneSection.aspx?section=516.120", "checked": "2026-12-28" }
+      ]
+    },
+    "otherProtections": [
+      {
+        "title": "Hospitals that broke price rules can't collect",
+        "summary": "Starting August 28, 2026, a hospital can't send you to collections, sue you or report you to a credit bureau for care given while federal regulators found it out of compliance with price-transparency rules (shown by a federal penalty or official notice).",
+        "citations": [
+          { "title": "RSMo § 197.1045 (collection action prohibited when hospital out of compliance)", "url": "https://revisor.mo.gov/main/OneSection.aspx?section=197.1045", "checked": "2026-12-28" },
+          { "title": "Truly Agreed HB 2372 (2026), sections 197.1040 and 197.1045", "url": "https://documents.house.mo.gov/billtracking/bills261/hlrbillspdf/5868S.08T.pdf", "checked": "2026-12-28" }
+        ]
+      },
+      {
+        "title": "Limits on wage garnishment",
+        "summary": "A creditor can take no more than 25% of your take-home pay. If you're the head of a family and live in Missouri, the limit is 10%.",
+        "citations": [
+          { "title": "RSMo § 525.030 (amount to be withheld from wages)", "url": "https://revisor.mo.gov/main/OneSection.aspx?section=525.030", "checked": "2026-12-28" }
+        ]
+      },
+      {
+        "title": "Your home is protected up to $40,000",
+        "summary": "Up to $40,000 of value in the home you live in is protected from being taken to pay debts like medical bills.",
+        "citations": [
+          { "title": "RSMo § 513.475 (homestead exemption)", "url": "https://revisor.mo.gov/main/OneSection.aspx?section=513.475", "checked": "2026-12-28" }
+        ]
+      }
+    ]
+  },
+  "facilityFees": {
+    "status": "none",
+    "summary": "We found no Missouri law that limits or bans hospital facility fees for clinic or telehealth visits.",
+    "citations": []
+  },
+  "complaints": {
+    "insuranceDepartment": {
+      "name": "Missouri Department of Commerce and Insurance",
+      "url": "https://insurance.mo.gov/consumer-complaints/insurance-complaints",
+      "phone": "1-800-726-7390"
+    },
+    "attorneyGeneral": {
+      "name": "Missouri Attorney General, Consumer Protection",
+      "url": "https://ago.mo.gov/get-help/programs-services-from-a-z/consumer-complaints/",
+      "phone": "1-800-392-8222"
+    },
+    "citations": [
+      { "title": "Missouri Department of Commerce and Insurance: Insurance Complaints", "url": "https://insurance.mo.gov/consumer-complaints/insurance-complaints", "checked": "2026-12-28" },
+      { "title": "Missouri Attorney General: Consumer Complaints", "url": "https://ago.mo.gov/get-help/programs-services-from-a-z/consumer-complaints/", "checked": "2026-12-28" }
+    ]
+  }
+}

@@ -21,7 +21,7 @@ One JSON file per state plus DC (`al.json` … `wy.json`, `dc.json`), validated 
 - `medicalDebt.statuteOfLimitations`: years a creditor has to sue on medical debt (usually the contract or open-account statute). Say which basis you used.
 - `medicalDebt.otherProtections`: up to 6 other notable protections (limits on liens, wage garnishment, home foreclosure, lawsuits, required notices).
 - `facilityFees`: laws that limit or ban hospital facility fees for clinic or telehealth visits.
-- `complaints`: the state insurance department and attorney general consumer complaint pages, with phone numbers when the page lists one.
+- `complaints`: the state insurance department and attorney general consumer complaint pages, with phone numbers when the page lists one. If the page blocked automated access and couldn't be opened, add `"confirmed": false` to that contact so a person checks it before launch.
 
 ## Example (structure only — not real facts)
 

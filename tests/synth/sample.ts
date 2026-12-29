@@ -86,7 +86,7 @@ const style: Style = {
   labelValueSameCell: false,
 };
 
-if (process.argv[1] && import.meta.url.endsWith("sample.ts")) {
+if (process.argv[1]?.endsWith("sample.ts")) {
   const { bytes, truth } = await renderBill(sampleScenario(), style, { banner: "SAMPLE BILL - made-up data for trying TrueTotal - not a real bill" });
   mkdirSync("public/samples", { recursive: true });
   writeFileSync("public/samples/sample-bill.pdf", bytes);

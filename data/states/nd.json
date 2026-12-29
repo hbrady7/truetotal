@@ -1,0 +1,100 @@
+{
+  "state": "ND",
+  "name": "North Dakota",
+  "lastVerified": "2026-12-28",
+  "surpriseBilling": {
+    "stateLaw": "none",
+    "summary": "North Dakota has no surprise billing law of its own for doctors and hospitals. State law makes preferred-provider plans pay for emergency care as if it were in network when you can't reasonably reach an in-network provider, but it doesn't bar the provider from billing you the rest. The federal No Surprises Act protects you from most surprise bills, and state law covers ground ambulances (see below).",
+    "citations": [
+      { "title": "N.D.C.C. § 26.1-47-03 (health benefits plans; emergency care reimbursed as if in network)", "url": "https://ndlegis.gov/cencode/t26-1c47.pdf", "checked": "2026-12-28" },
+      { "title": "North Dakota Insurance Department: No Surprises Act", "url": "https://www.insurance.nd.gov/consumers/other-resources/no-surprises-act", "checked": "2026-12-28" }
+    ],
+    "groundAmbulance": {
+      "protected": "yes",
+      "summary": "Since July 1, 2025, a ground ambulance service licensed in North Dakota can't bill an insured patient more than the deductible, copay or coinsurance they would owe an in-network ambulance. For plans regulated by the state, insurers must pay an out-of-network ground ambulance the lesser of 250% of Medicare or its billed charge. Air ambulances aren't covered by this law.",
+      "citations": [
+        { "title": "N.D.C.C. § 23-27-08 (balance billing prohibited)", "url": "https://ndlegis.gov/cencode/t23c27.pdf", "checked": "2026-12-28" },
+        { "title": "N.D.C.C. § 26.1-47-12 (reimbursement rate for out-of-network ambulance service providers)", "url": "https://ndlegis.gov/cencode/t26-1c47.pdf", "checked": "2026-12-28" },
+        { "title": "House Bill 1322 (2025), enrolled version", "url": "https://ndlegis.gov/assembly/69-2025/regular/documents/25-0744-06000.pdf", "checked": "2026-12-28" },
+        { "title": "North Dakota Legislative Council: Effective Dates of 2025-26 Legislation (HB 1322, July 1, 2025)", "url": "https://ndlegis.gov/sites/default/files/resource/69-2025/effective-dates-legislation/25.9565.03000.pdf", "checked": "2026-12-28" }
+      ]
+    }
+  },
+  "charityCare": {
+    "stateLaw": "no",
+    "summary": "We found no North Dakota law requiring hospitals to give free or discounted care. Ask the hospital whether it has a financial assistance policy.",
+    "freeCareUpToFplPercent": null,
+    "discountUpToFplPercent": null,
+    "appliesTo": null,
+    "citations": []
+  },
+  "medicalDebt": {
+    "creditReporting": {
+      "status": "none",
+      "summary": "North Dakota has no law of its own that limits reporting medical debt to credit bureaus.",
+      "citations": []
+    },
+    "interestCap": {
+      "status": "capped",
+      "maxAnnualPercent": 12,
+      "summary": "No matter what you signed, a medical provider in North Dakota can charge at most 1% a month (12% a year) in interest or finance charges on a medical bill, and a hospital can charge no more than $25 a month. Court judgments are different: they usually earn the prime rate plus 3 points, reset each year.",
+      "citations": [
+        { "title": "N.D.C.C. § 13-01-14.1 (late payment charges and interest on accounts for medical services)", "url": "https://ndlegis.gov/cencode/t13c01.pdf", "checked": "2026-12-28" },
+        { "title": "N.D.C.C. § 28-20-34 (interest rate on judgments)", "url": "https://ndlegis.gov/cencode/t28c20.pdf", "checked": "2026-12-28" }
+      ]
+    },
+    "statuteOfLimitations": {
+      "years": 6,
+      "basis": "contracts and obligations, written or not (N.D.C.C. § 28-01-16)",
+      "summary": "A creditor generally has 6 years to sue you over a contract or debt, whether or not it was in writing.",
+      "citations": [
+        { "title": "N.D.C.C. § 28-01-16 (actions having six-year limitations)", "url": "https://ndlegis.gov/cencode/t28c01.pdf", "checked": "2026-12-28" }
+      ]
+    },
+    "otherProtections": [
+      {
+        "title": "90 days before a medical bill counts as late",
+        "summary": "A medical bill doesn't become late until 90 days after you got the care (45 days after billing for nursing homes and basic care facilities). A provider can't add late charges unless it sends you regular statements showing the balance and the charge.",
+        "citations": [
+          { "title": "N.D.C.C. § 13-01-14.1 (accounts for medical services; when delinquent)", "url": "https://ndlegis.gov/cencode/t13c01.pdf", "checked": "2026-12-28" },
+          { "title": "N.D.C.C. § 13-01-15 (periodic statement required before late charges)", "url": "https://ndlegis.gov/cencode/t13c01.pdf", "checked": "2026-12-28" }
+        ]
+      },
+      {
+        "title": "Limits on wage garnishment",
+        "summary": "A creditor can take no more than 25% of your take-home pay, and that amount drops by $20 a week for each dependent who lives with you.",
+        "citations": [
+          { "title": "N.D.C.C. § 32-09.1-03 (restriction on garnishment of earnings)", "url": "https://ndlegis.gov/cencode/t32c09-1.pdf", "checked": "2026-12-28" }
+        ]
+      },
+      {
+        "title": "Your home is protected up to $150,000",
+        "summary": "Up to $150,000 of equity in the home you live in is protected from judgment liens and forced sale to pay debts like medical bills.",
+        "citations": [
+          { "title": "N.D.C.C. § 47-18-01 (homestead exemption)", "url": "https://ndlegis.gov/cencode/t47c18.pdf", "checked": "2026-12-28" }
+        ]
+      }
+    ]
+  },
+  "facilityFees": {
+    "status": "none",
+    "summary": "We found no North Dakota law that limits or bans hospital facility fees for clinic or telehealth visits.",
+    "citations": []
+  },
+  "complaints": {
+    "insuranceDepartment": {
+      "name": "North Dakota Insurance Department",
+      "url": "https://www.insurance.nd.gov/consumers/complaints",
+      "phone": "701-328-2440"
+    },
+    "attorneyGeneral": {
+      "name": "North Dakota Attorney General, Consumer Protection Division",
+      "url": "https://attorneygeneral.nd.gov/consumer-resources/consumer-complaints/",
+      "phone": "1-800-472-2600"
+    },
+    "citations": [
+      { "title": "North Dakota Insurance Department: Complaints", "url": "https://www.insurance.nd.gov/consumers/complaints", "checked": "2026-12-28" },
+      { "title": "North Dakota Attorney General: Consumer Complaints", "url": "https://attorneygeneral.nd.gov/consumer-resources/consumer-complaints/", "checked": "2026-12-28" }
+    ]
+  }
+}

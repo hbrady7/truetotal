@@ -1,0 +1,112 @@
+{
+  "state": "DC",
+  "name": "District of Columbia",
+  "lastVerified": "2026-12-28",
+  "surpriseBilling": {
+    "stateLaw": "none",
+    "summary": "We found no D.C. law of its own that bans surprise balance bills. The federal No Surprises Act still protects you for most emergency care and for out-of-network care at in-network hospitals.",
+    "citations": [
+      { "title": "DC Attorney General: Surprise medical bills are now illegal (federal law)", "url": "https://oag.dc.gov/blog/surprise-medical-bills-are-now-illegal", "checked": "2026-12-28" }
+    ],
+    "groundAmbulance": {
+      "protected": "no",
+      "summary": "We found no D.C. law that protects you from ground ambulance balance bills, and the federal No Surprises Act doesn't cover ground ambulances.",
+      "citations": []
+    }
+  },
+  "charityCare": {
+    "stateLaw": "yes",
+    "summary": "Since October 2026, D.C. hospitals and other covered health care facilities must give free care to patients in their service area with household income at or below 200% of the federal poverty level. From 200% to 500%, they must cut your out-of-pocket costs by 75%, 60% or 40%, depending on income. Your insurance, immigration status or savings can't be used against you, and you can apply up to 240 days after the first bill, or any time your bill is in collections.",
+    "freeCareUpToFplPercent": 200,
+    "discountUpToFplPercent": 500,
+    "appliesTo": "D.C. hospitals and other covered health care facilities (not nursing homes, intermediate care facilities or home health agencies), for patients in their service area",
+    "citations": [
+      { "title": "D.C. Law 26-172, Medical Debt Mitigation Amendment Act of 2026 (D.C. Code §§ 44-423 to 44-428)", "url": "https://code.dccouncil.gov/us/dc/council/laws/26-172", "checked": "2026-12-28" },
+      { "title": "D.C. Law 26-189, Fiscal Year 2027 Budget Support Act of 2026, sec. 7271 (makes Law 26-172 apply as of Oct. 2026)", "url": "https://code.dccouncil.gov/us/dc/council/laws/26-189", "checked": "2026-12-28" }
+    ]
+  },
+  "medicalDebt": {
+    "creditReporting": {
+      "status": "banned",
+      "summary": "Since October 2026, health care providers and debt collectors can't report the amount or existence of your medical debt to credit bureaus in D.C.",
+      "citations": [
+        { "title": "D.C. Code § 28-3814(dd)(6), added by D.C. Law 26-172", "url": "https://code.dccouncil.gov/us/dc/council/laws/26-172", "checked": "2026-12-28" },
+        { "title": "D.C. Law 26-189, sec. 7271", "url": "https://code.dccouncil.gov/us/dc/council/laws/26-189", "checked": "2026-12-28" }
+      ]
+    },
+    "interestCap": {
+      "status": "capped",
+      "maxAnnualPercent": 3,
+      "summary": "Interest on medical debt in D.C. can't be more than 3% a year. If you get financial assistance for a hospital bill and keep up with your plan, a debt collector can't charge you any interest on it.",
+      "citations": [
+        { "title": "D.C. Code § 28-3814(dd)(2), added by D.C. Law 26-172", "url": "https://code.dccouncil.gov/us/dc/council/laws/26-172", "checked": "2026-12-28" },
+        { "title": "D.C. Law 26-189, sec. 7271", "url": "https://code.dccouncil.gov/us/dc/council/laws/26-189", "checked": "2026-12-28" }
+      ]
+    },
+    "statuteOfLimitations": {
+      "years": 3,
+      "basis": "simple contracts, express or implied (D.C. Code § 12-301(7))",
+      "summary": "In D.C., a creditor generally has 3 years to sue on a contract, written or implied, which usually covers medical bills.",
+      "citations": [
+        { "title": "D.C. Code § 12-301", "url": "https://code.dccouncil.gov/us/dc/council/code/sections/12-301", "checked": "2026-12-28" }
+      ]
+    },
+    "otherProtections": [
+      {
+        "title": "180-day wait and 90-day notice before collections",
+        "summary": "A health care provider or debt collector can't start collecting a medical debt until 180 days after your first bill, and must give you at least 90 days' notice first. For hospital-type facilities, the notice must explain how to apply for free or discounted care.",
+        "citations": [
+          { "title": "D.C. Code § 28-3814(dd)(1), added by D.C. Law 26-172", "url": "https://code.dccouncil.gov/us/dc/council/laws/26-172", "checked": "2026-12-28" }
+        ]
+      },
+      {
+        "title": "No home liens; limits on wage garnishment",
+        "summary": "A provider or debt collector can't put a lien on your main home for medical debt. It also can't garnish your wages if your household income is under 500% of the federal poverty level.",
+        "citations": [
+          { "title": "D.C. Code § 28-3814(dd)(5), added by D.C. Law 26-172", "url": "https://code.dccouncil.gov/us/dc/council/laws/26-172", "checked": "2026-12-28" }
+        ]
+      },
+      {
+        "title": "Collections pause during insurance appeals",
+        "summary": "If you are appealing an insurance decision about the bill, the provider or debt collector can't contact you to collect it, sue you, or sell the debt while the appeal is pending or for 90 days after.",
+        "citations": [
+          { "title": "D.C. Code § 28-3814(dd)(4), added by D.C. Law 26-172", "url": "https://code.dccouncil.gov/us/dc/council/laws/26-172", "checked": "2026-12-28" }
+        ]
+      },
+      {
+        "title": "Affordable payment plans",
+        "summary": "If you're approved for reduced-cost care, the facility must offer a payment plan of no more than 3% of your monthly household income, with the first payment due at least 30 days after you leave or finish treatment.",
+        "citations": [
+          { "title": "D.C. Code § 44-426, added by D.C. Law 26-172", "url": "https://code.dccouncil.gov/us/dc/council/laws/26-172", "checked": "2026-12-28" }
+        ]
+      },
+      {
+        "title": "Limits on medical credit cards",
+        "summary": "Providers can't help fill out a medical credit card or loan application for you, can't charge one before your procedure, and can't require a credit card on file before emergency care.",
+        "citations": [
+          { "title": "D.C. Code § 28-3820, added by D.C. Law 26-172", "url": "https://code.dccouncil.gov/us/dc/council/laws/26-172", "checked": "2026-12-28" }
+        ]
+      },
+      {
+        "title": "Cap on hospital liens after accidents",
+        "summary": "If you're injured in an accident and get a settlement, a hospital's lien on it can't be more than 33% of the award. If you have health insurance, the lien is limited to what you would owe under your plan.",
+        "citations": [
+          { "title": "D.C. Code § 40-201, amended by D.C. Law 26-172", "url": "https://code.dccouncil.gov/us/dc/council/laws/26-172", "checked": "2026-12-28" }
+        ]
+      }
+    ]
+  },
+  "facilityFees": {
+    "status": "none",
+    "summary": "We found no D.C. law that limits or bans hospital facility fees for clinic or telehealth visits.",
+    "citations": []
+  },
+  "complaints": {
+    "insuranceDepartment": { "name": "D.C. Department of Insurance, Securities and Banking, Consumer Services Division", "url": "https://disb.dc.gov/service/file-complaint-or-report-fraud", "phone": "202-727-8000" },
+    "attorneyGeneral": { "name": "D.C. Office of the Attorney General, Office of Consumer Protection", "url": "https://oag.dc.gov/consumer-protection/submit-consumer-complaint", "phone": "202-442-9828" },
+    "citations": [
+      { "title": "DISB: File a complaint or report fraud", "url": "https://disb.dc.gov/service/file-complaint-or-report-fraud", "checked": "2026-12-28" },
+      { "title": "DC Attorney General: Submit a consumer complaint", "url": "https://oag.dc.gov/consumer-protection/submit-consumer-complaint", "checked": "2026-12-28" }
+    ]
+  }
+}

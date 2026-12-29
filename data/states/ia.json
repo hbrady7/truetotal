@@ -1,0 +1,91 @@
+{
+  "state": "IA",
+  "name": "Iowa",
+  "lastVerified": "2026-12-28",
+  "surpriseBilling": {
+    "stateLaw": "none",
+    "summary": "Iowa has no surprise billing law of its own. The Iowa Insurance Division points consumers to the federal No Surprises Act, which protects you for emergency care and for out-of-network doctors at in-network facilities. A 2026 bill on out-of-network emergency payments did not pass.",
+    "citations": [
+      { "title": "Iowa Insurance Division: No Surprises Act Consumer Information", "url": "https://iid.iowa.gov/legal-resources/no-surprises-act/no-surprises-act-consumer-information", "checked": "2026-12-28" },
+      { "title": "Iowa Legislature: Bill History for Senate File 2455 (2026)", "url": "https://www.legis.iowa.gov/legislation/billTracking/billHistory?billName=SF2455&ga=91", "checked": "2026-12-28" }
+    ],
+    "groundAmbulance": {
+      "protected": "no",
+      "summary": "We found no Iowa law that protects patients from ground ambulance balance bills, and the Iowa Insurance Division notes the federal No Surprises Act doesn't cover ground ambulances. An out-of-network ground ambulance may be able to bill you for more than your plan pays.",
+      "citations": [
+        { "title": "Iowa Insurance Division: No Surprises Act Consumer Information (not ground ambulance services)", "url": "https://iid.iowa.gov/legal-resources/no-surprises-act/no-surprises-act-consumer-information", "checked": "2026-12-28" }
+      ]
+    }
+  },
+  "charityCare": {
+    "stateLaw": "no",
+    "summary": "We found no Iowa law requiring hospitals to give free or discounted care. Ask the hospital whether it has a financial assistance policy.",
+    "freeCareUpToFplPercent": null,
+    "discountUpToFplPercent": null,
+    "appliesTo": null,
+    "citations": []
+  },
+  "medicalDebt": {
+    "creditReporting": {
+      "status": "none",
+      "summary": "Iowa has no law of its own that limits reporting medical debt to credit bureaus.",
+      "citations": []
+    },
+    "interestCap": {
+      "status": "none",
+      "summary": "Iowa has no special interest cap for medical debt. Unless you agreed in writing to a different rate, the legal rate is 5% a year, including on open accounts starting six months after the last charge. Court judgments earn the contract rate if there is one, or otherwise the one-year Treasury rate plus 2%.",
+      "maxAnnualPercent": null,
+      "citations": [
+        { "title": "Iowa Code § 535.2 (rate of interest)", "url": "https://www.legis.iowa.gov/docs/code/535.2.pdf", "checked": "2026-12-28" },
+        { "title": "Iowa Code § 535.3 (interest on judgments)", "url": "https://www.legis.iowa.gov/docs/code/535.3.pdf", "checked": "2026-12-28" },
+        { "title": "Iowa Code § 668.13 (interest rate calculation for judgments)", "url": "https://www.legis.iowa.gov/docs/code/668.13.pdf", "checked": "2026-12-28" }
+      ]
+    },
+    "statuteOfLimitations": {
+      "years": 10,
+      "basis": "written contracts (Iowa Code § 614.1(5)); 5 years if nothing was in writing (§ 614.1(4))",
+      "summary": "A creditor generally has 10 years to sue on a written agreement, such as a signed financial form. If there was no written agreement, the limit is 5 years.",
+      "citations": [
+        { "title": "Iowa Code § 614.1 (limitations of actions)", "url": "https://www.legis.iowa.gov/docs/code/614.1.pdf", "checked": "2026-12-28" }
+      ]
+    },
+    "otherProtections": [
+      {
+        "title": "Yearly limits on wage garnishment",
+        "summary": "Each creditor can garnish only a set amount of your pay per year, based on your expected yearly earnings: $250 if under $12,000, rising in steps to $2,000 if under $50,000, and 10% of earnings if you make $50,000 or more. Federal limits on each paycheck also apply.",
+        "citations": [
+          { "title": "Iowa Code § 642.21 (exemption from net earnings)", "url": "https://www.legis.iowa.gov/docs/code/642.21.pdf", "checked": "2026-12-28" }
+        ]
+      },
+      {
+        "title": "Your home is protected",
+        "summary": "The home you live in is protected from being sold to pay debts like medical bills, up to half an acre in a city or 40 acres elsewhere.",
+        "citations": [
+          { "title": "Iowa Code § 561.16 (homestead exemption)", "url": "https://www.legis.iowa.gov/docs/code/561.16.pdf", "checked": "2026-12-28" },
+          { "title": "Iowa Code § 561.2 (homestead extent and value)", "url": "https://www.legis.iowa.gov/docs/code/561.2.pdf", "checked": "2026-12-28" }
+        ]
+      }
+    ]
+  },
+  "facilityFees": {
+    "status": "none",
+    "summary": "We found no Iowa law that limits or bans hospital facility fees for clinic or telehealth visits.",
+    "citations": []
+  },
+  "complaints": {
+    "insuranceDepartment": {
+      "name": "Iowa Insurance Division",
+      "url": "https://iid.iowa.gov/consumers/filing-complaints",
+      "phone": "515-654-6600"
+    },
+    "attorneyGeneral": {
+      "name": "Iowa Attorney General, Consumer Protection Division",
+      "url": "https://www.iowaattorneygeneral.gov/for-consumers/file-a-consumer-complaint",
+      "phone": "515-281-5926"
+    },
+    "citations": [
+      { "title": "Iowa Insurance Division: Filing Complaints", "url": "https://iid.iowa.gov/consumers/filing-complaints", "checked": "2026-12-28" },
+      { "title": "Iowa Attorney General: File a Consumer Complaint", "url": "https://www.iowaattorneygeneral.gov/for-consumers/file-a-consumer-complaint", "checked": "2026-12-28" }
+    ]
+  }
+}
