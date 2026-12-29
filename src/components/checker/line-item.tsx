@@ -3,7 +3,8 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { uncertainFields } from "@/lib/checker/state";
 import { parseDate } from "@/lib/dates";
-import { LINE_KINDS, type BillLine, type LineKind } from "@/lib/model";
+import type { BillLine, LineKind } from "@/lib/model";
+import { LINE_KINDS } from "@/lib/model/constants";
 import { parseMoney } from "@/lib/money";
 import { normalizeRevenueCode, parseCode } from "@/lib/reader/tokens";
 import { centsToInput, listFields, showDate, showMoney } from "./format";

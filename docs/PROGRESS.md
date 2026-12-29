@@ -27,6 +27,8 @@ M4: the questions step (coverage, emergency, network, Good Faith Estimate, ZIP, 
 
 ## Latest verify result
 
+2026-12-28 (CI fix): `npm run verify` passed locally: types, lint, 164 unit tests, data validation (7 datasets, 2,070 files), reader and rules evals, build, secret check, 64 Playwright tests, Lighthouse CI calibrated to this machine (benchmarkIndex 1,843, so 5.3x).
+
 2026-12-28 (M3): see the commit for M3; full verify run before push.
 
 2026-12-28 (M1): `npm run verify` passed locally: types, lint, 3 unit tests, build (22 static routes), secret check, 46 Playwright tests (axe on every page, phone + desktop), Lighthouse CI on 5 pages (performance ≥ 0.99 warm, accessibility 1.0, best practices ≥ 0.96, SEO 1.0 with `is-crawlable` skipped).
@@ -40,9 +42,12 @@ M4: the questions step (coverage, emergency, network, Good Faith Estimate, ZIP, 
 | hcpcs | 2027q1 | January 2027 alpha-numeric HCPCS | 2026-12-28 |
 | pfs | 2027a | RVU26D (2026), RVU27A (2027), ZIP5 January 2027 | 2026-12-28 |
 | prices | 2026q4-2027q1 | OPPS Addendum B Oct 2026, CLFS 2026 Q4, ASP Jan 2027 | 2026-12-28 |
+| hospitals | 2026-10 | CMS Hospital General Information (modified 2026-10-26) | 2026-12-28 |
+| poverty | 2026 | HHS poverty guidelines for 2026 | 2026-12-28 |
 
 ## Log
 
+- 2026-12-28: CI fix after M3. The launch PR's full verify failed only on Lighthouse Total Blocking Time on the slower GitHub runner. Lighthouse now calibrates its CPU slowdown to each machine (see DECISIONS.md), and /check loads its later steps on demand. Also added the data M4 needs: hospital ownership (CMS Hospital General Information, 5,435 hospitals), the 2026 HHS poverty guidelines, and a ZIP-to-state map from the CMS ZIP file. Verified the federal rules M4 relies on in eCFR, CMS, CFPB and Medicaid.gov (sources listed in `src/lib/rules/sources.ts`).
 - 2026-12-28: M3 done. Ran all data jobs locally (the same scripts run in GitHub Actions when data/sources changes). 154 unit tests; rules coverage ≥ 90%. Fixed two real bugs found by the evals: grouped bills lost revenue codes (now carried from section headings), and bills without revenue codes were treated as doctor bills even from hospitals (now also judged by the provider's name).
 - 2026-12-28: M2 done. Reader eval: 100% exact lines on tune and holdout. 130 unit tests; reader parsing coverage ≥ 90% lines / ≥ 85% branches. Found the AMA CPT license terms on the NCCI downloads and logged them as Q1 for the lawyer.
 - 2026-12-28: M1 done. Enabled Vercel Web Analytics on the project (cookieless page views; query strings stripped in `beforeSend`).

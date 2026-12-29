@@ -2,14 +2,16 @@
  * The on-device reader: positioned text in, a structured bill out.
  * Pure TypeScript, so it runs in a Web Worker and in Node tests alike.
  */
-import { newId, type BillLine, type CaseDocument, type ReadSource } from "@/lib/model";
+import type { BillLine, CaseDocument, ReadSource } from "@/lib/model";
+import { newId } from "@/lib/model/constants";
+import { READER_VERSION } from "./version";
 import { extractHeader } from "./header";
 import { detectKind } from "./kind";
 import { buildRows } from "./layout";
 import { parseLines } from "./lines";
 import type { PageText, Row } from "./types";
 
-export const READER_VERSION = "ondevice-1.0.0";
+export { READER_VERSION } from "./version";
 
 export type ReadInfo = {
   name: string;

@@ -1,0 +1,36 @@
+{
+  "dataset": "poverty",
+  "title": "HHS poverty guidelines",
+  "publisher": "U.S. Department of Health and Human Services, ASPE",
+  "page": "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines",
+  "version": "2026",
+  "year": 2026,
+  "expectedRows": {
+    "householdOf4": [
+      30000,
+      40000
+    ]
+  },
+  "license": "U.S. government public information.",
+  "notes": "Financial assistance policies usually set limits as a percent of these guidelines. HHS publishes new guidelines each January; the data job picks them up.",
+  "lastRun": {
+    "title": "HHS poverty guidelines",
+    "publisher": "U.S. Department of Health and Human Services, ASPE",
+    "page": "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines",
+    "version": "2026",
+    "retrieved": "2026-12-28",
+    "rows": {
+      "householdOf4": 33000
+    },
+    "files": [
+      {
+        "url": "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines",
+        "bytes": 56569,
+        "sha256": "aa844e60b8bc3b0dd1af114acb7ba013a6c03d64709aa8a5fb3e018a6df08eb7"
+      }
+    ],
+    "path": "/data/poverty/",
+    "license": "U.S. government public information.",
+    "notes": "Financial assistance policies usually set limits as a percent of these guidelines. HHS publishes new guidelines each January; the data job picks them up."
+  }
+}

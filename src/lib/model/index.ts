@@ -3,34 +3,20 @@
  * person's browser. Money is integer cents; dates are ISO "YYYY-MM-DD".
  */
 import { z } from "zod";
+import { CODE_TYPES, DOCUMENT_KINDS, LINE_KINDS, READ_SOURCES } from "./constants";
 
-export const DOCUMENT_KINDS = [
-  "itemized_bill",
-  "summary_bill",
-  "eob",
-  "collection_letter",
-  "good_faith_estimate",
-  "other",
-] as const;
-export type DocumentKind = (typeof DOCUMENT_KINDS)[number];
-
-export const DOCUMENT_KIND_LABELS: Record<DocumentKind, string> = {
-  itemized_bill: "Itemized bill",
-  summary_bill: "Summary bill",
-  eob: "Explanation of Benefits (EOB)",
-  collection_letter: "Collection letter",
-  good_faith_estimate: "Good Faith Estimate",
-  other: "Other document",
-};
-
-export const CODE_TYPES = ["cpt", "hcpcs", "revenue", "ndc", "drg", "unknown"] as const;
-export type CodeType = (typeof CODE_TYPES)[number];
-
-export const LINE_KINDS = ["charge", "payment", "adjustment"] as const;
-export type LineKind = (typeof LINE_KINDS)[number];
-
-export const READ_SOURCES = ["pdf-text", "pdf-ocr", "image-ocr", "claude", "manual", "paste", "sample"] as const;
-export type ReadSource = (typeof READ_SOURCES)[number];
+export {
+  CODE_TYPES,
+  DOCUMENT_KIND_LABELS,
+  DOCUMENT_KINDS,
+  LINE_KINDS,
+  READ_SOURCES,
+  newId,
+  type CodeType,
+  type DocumentKind,
+  type LineKind,
+  type ReadSource,
+} from "./constants";
 
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 const cents = z.number().int().safe();
@@ -156,10 +142,3 @@ export const CaseDocumentSchema = z.object({
 });
 export type CaseDocument = z.infer<typeof CaseDocumentSchema>;
 
-export function newId(prefix = "id"): string {
-  const random =
-    typeof crypto !== "undefined" && "randomUUID" in crypto
-      ? crypto.randomUUID().slice(0, 8)
-      : Math.random().toString(36).slice(2, 10);
-  return `${prefix}_${random}`;
-}

@@ -6,6 +6,7 @@
  *   <year>/rvu-<first two characters>.json  { "71046": [status, work, peNonFacility, peFacility, mp, pctc, global], "71046-26": [...] }
  *   <year>/meta.json                       { conversionFactor, localities: { "0111205": [pwGpci, peGpci, mpGpci, state, name] } }
  *   zip-locality.json                      { zip3: { "941": "0111205" }, zip5: { "94105": "0111206" } }
+ *   zip-state.json                         { zip3: { "941": "CA" }, zip5: { "<exceptions>": "NV" } } (state of each ZIP, from the same CMS file)
  * The CMS file's CPT descriptions are dropped (AMA copyright).
  */
 import path from "node:path";
@@ -67,15 +68,8 @@ function parseGpci(rows) {
   return localities;
 }
 
-function parseZip5(text) {
-  const byZip = new Map();
-  for (const line of text.split(/\r?\n/)) {
-    if (line.length < 14) continue;
-    const zip = line.slice(2, 7);
-    if (!/^\d{5}$/.test(zip)) continue;
-    byZip.set(zip, `${line.slice(7, 12)}${line.slice(12, 14)}`);
-  }
-  // Store one locality per 3-digit prefix, plus the ZIP codes that differ from it.
+/** One value per 3-digit prefix (the most common), plus the ZIP codes that differ from it. */
+function compressByPrefix(byZip) {
   const groups = new Map();
   for (const [zip, key] of byZip) {
     const p = zip.slice(0, 3);
@@ -86,11 +80,29 @@ function parseZip5(text) {
   const zip3 = {};
   const zip5 = {};
   for (const [p, counts] of groups) {
-    const majority = [...counts.entries()].sort((a, b) => b[1] - a[1])[0][0];
+    const majority = [...counts.entries()].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0][0];
     zip3[p] = majority;
   }
   for (const [zip, key] of byZip) if (zip3[zip.slice(0, 3)] !== key) zip5[zip] = key;
-  return { zip3, zip5, count: byZip.size };
+  return { zip3, zip5 };
+}
+
+// The CMS file splits Kansas and Missouri by Medicare contractor area (eastern and western).
+const STATE_ALIASES = { EK: "KS", WK: "KS", EM: "MO", WM: "MO" };
+
+export function parseZip5(text) {
+  const byZip = new Map();
+  const stateByZip = new Map();
+  for (const line of text.split(/\r?\n/)) {
+    if (line.length < 14) continue;
+    const zip = line.slice(2, 7);
+    if (!/^\d{5}$/.test(zip)) continue;
+    byZip.set(zip, `${line.slice(7, 12)}${line.slice(12, 14)}`);
+    const raw = line.slice(0, 2);
+    const state = STATE_ALIASES[raw] ?? raw;
+    if (/^[A-Z]{2}$/.test(state)) stateByZip.set(zip, state);
+  }
+  return { ...compressByPrefix(byZip), states: compressByPrefix(stateByZip), count: byZip.size };
 }
 
 if (process.argv[1]?.endsWith("pfs.mjs")) {
@@ -134,6 +146,7 @@ if (process.argv[1]?.endsWith("pfs.mjs")) {
   rows.zips = zips.count;
   rows.localities = localityCount;
   writeJson(path.join(outDir, "zip-locality.json"), { release: source.zipLocality.release, zip3: zips.zip3, zip5: zips.zip5 });
+  writeJson(path.join(outDir, "zip-state.json"), { release: source.zipLocality.release, zip3: zips.states.zip3, zip5: zips.states.zip5 });
   console.log(`ZIP codes: ${zips.count} (${Object.keys(zips.zip3).length} prefixes, ${Object.keys(zips.zip5).length} exceptions)`);
   writeManifest("pfs", {
     title: source.title,

@@ -67,6 +67,166 @@ export const SOURCES = {
     url: "https://www.cms.gov/medicare/payment/part-b-drugs/asp-pricing-files",
     checked: CHECKED,
   },
+  gfeRule: {
+    title: "45 CFR 149.610 — Good faith estimates for uninsured (or self-pay) individuals",
+    url: "https://www.ecfr.gov/current/title-45/section-149.610",
+    checked: CHECKED,
+  },
+  ppdrRule: {
+    title: "45 CFR 149.620 — Patient-provider dispute resolution ($400 and 120 calendar days)",
+    url: "https://www.ecfr.gov/current/title-45/section-149.620",
+    checked: CHECKED,
+  },
+  ppdrConsumer: {
+    title: "CMS: Dispute a medical bill (the $25 dispute fee)",
+    url: "https://www.cms.gov/medical-bill-rights/help/dispute-a-bill",
+    checked: CHECKED,
+  },
+  nsaEmergency: {
+    title: "45 CFR 149.410 — Balance billing in cases of emergency services",
+    url: "https://www.ecfr.gov/current/title-45/section-149.410",
+    checked: CHECKED,
+  },
+  nsaNonEmergency: {
+    title: "45 CFR 149.420 — Balance billing for non-emergency services by nonparticipating providers at participating facilities",
+    url: "https://www.ecfr.gov/current/title-45/section-149.420",
+    checked: CHECKED,
+  },
+  nsaAirAmbulance: {
+    title: "45 CFR 149.440 — Balance billing in cases of air ambulance services",
+    url: "https://www.ecfr.gov/current/title-45/section-149.440",
+    checked: CHECKED,
+  },
+  nsaHelpDesk: {
+    title: "CMS No Surprises Help Desk, 1-800-985-3059",
+    url: "https://www.cms.gov/nosurprises/consumers/understanding-costs-in-advance",
+    checked: CHECKED,
+  },
+  appealsInternal: {
+    title: "29 CFR 2560.503-1(h)(3)(i) — at least 180 days to appeal a denial (applied to all plans by 45 CFR 147.136)",
+    url: "https://www.ecfr.gov/current/title-29/section-2560.503-1",
+    checked: CHECKED,
+  },
+  appealsExternal: {
+    title: "45 CFR 147.136 — Internal claims and appeals and external review (at least four months to request external review)",
+    url: "https://www.ecfr.gov/current/title-45/section-147.136",
+    checked: CHECKED,
+  },
+  medicareRedetermination: {
+    title: "42 CFR 405.942 — 120 days to request a Medicare redetermination",
+    url: "https://www.ecfr.gov/current/title-42/section-405.942",
+    checked: CHECKED,
+  },
+  medicareAdvantageReconsideration: {
+    title: "42 CFR 422.582 — 60 days to ask a Medicare Advantage plan to reconsider",
+    url: "https://www.ecfr.gov/current/title-42/section-422.582",
+    checked: CHECKED,
+  },
+  limitingCharge: {
+    title: "42 CFR 414.48 — Limits on actual charges of nonparticipating suppliers (115% limiting charge)",
+    url: "https://www.ecfr.gov/current/title-42/section-414.48",
+    checked: CHECKED,
+  },
+  medicaidPaymentInFull: {
+    title: "42 CFR 447.15 — Acceptance of state payment as payment in full",
+    url: "https://www.ecfr.gov/current/title-42/section-447.15",
+    checked: CHECKED,
+  },
+  medicaidRetroactive: {
+    title: "42 CFR 435.915 — Effective date (retroactive Medicaid coverage)",
+    url: "https://www.ecfr.gov/current/title-42/section-435.915",
+    checked: CHECKED,
+  },
+  medicaidRetroactive2027: {
+    title: "CMS Informational Bulletin, November 18, 2026: P.L. 119-21 section 71112 (retroactive Medicaid coverage for applications from January 1, 2027)",
+    url: "https://www.medicaid.gov/federal-policy-guidance/downloads/cib111826.pdf",
+    checked: CHECKED,
+  },
+  medicaidManagedCareAppeal: {
+    title: "42 CFR 438.402(c)(2)(ii) — 60 days to appeal to a Medicaid managed care plan",
+    url: "https://www.ecfr.gov/current/title-42/section-438.402",
+    checked: CHECKED,
+  },
+  medicaidFairHearing: {
+    title: "42 CFR 431.221(d) — Medicaid fair hearing requests (no more than 90 days allowed)",
+    url: "https://www.ecfr.gov/current/title-42/section-431.221",
+    checked: CHECKED,
+  },
+  qmb: {
+    title: "CMS: Qualified Medicare Beneficiary (QMB) program and the ban on billing QMBs for Medicare cost sharing",
+    url: "https://www.cms.gov/medicare/medicaid-coordination/about/qualified-medicare-beneficiary-program",
+    checked: CHECKED,
+  },
+  nsaRights: {
+    title: "CMS: Know your rights with insurance (No Surprises Act protections and the ground ambulance exception)",
+    url: "https://www.cms.gov/medical-bill-rights/know-your-rights/using-insurance",
+    checked: CHECKED,
+  },
+  groundAmbulancePlan: {
+    title: "CMS: Action plan for a ground ambulance bill",
+    url: "https://www.cms.gov/medical-bill-rights/help/plan/insurance-ground-ambulance-bill",
+    checked: CHECKED,
+  },
+  cashPrice: {
+    title: "45 CFR 180.20 — Definition of a hospital's discounted cash price",
+    url: "https://www.ecfr.gov/current/title-45/section-180.20",
+    checked: CHECKED,
+  },
+  standardCharges: {
+    title: "45 CFR 180.50 — Hospitals must post their standard charges, including discounted cash prices",
+    url: "https://www.ecfr.gov/current/title-45/section-180.50",
+    checked: CHECKED,
+  },
+  creditBureauPolicy: {
+    title: "CFPB (archived blog): paid medical debt, medical collections under $500 and those less than a year old are no longer on credit reports",
+    url: "https://www.consumerfinance.gov/archive/blog/medical-debt-anything-already-paid-or-under-500-should-no-longer-be-on-your-credit-report/",
+    checked: CHECKED,
+  },
+  timeBarredDebt: {
+    title: "12 CFR 1006.26(b) — Debt collectors can't sue or threaten to sue on time-barred debt",
+    url: "https://www.ecfr.gov/current/title-12/section-1006.26",
+    checked: CHECKED,
+  },
+  hospitalGeneralInfo: {
+    title: "CMS Provider Data Catalog: Hospital General Information (ownership type)",
+    url: "https://data.cms.gov/provider-data/dataset/xubh-q36u",
+    checked: CHECKED,
+  },
+  fapApplicationPeriod: {
+    title: "26 CFR 1.501(r)-1(b)(3) — Financial assistance application period (at least 240 days)",
+    url: "https://www.ecfr.gov/current/title-26/section-1.501(r)-1",
+    checked: CHECKED,
+  },
+  fapAgb: {
+    title: "26 CFR 1.501(r)-5 — Limits on charges for people eligible for financial assistance",
+    url: "https://www.ecfr.gov/current/title-26/section-1.501(r)-5",
+    checked: CHECKED,
+  },
+  fapCollections: {
+    title: "26 CFR 1.501(r)-6 — Billing and collections (120 days before extraordinary collection actions; suspending them while an application is pending)",
+    url: "https://www.ecfr.gov/current/title-26/section-1.501(r)-6",
+    checked: CHECKED,
+  },
+  povertyGuidelines: {
+    title: "HHS poverty guidelines (2026)",
+    url: "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines",
+    checked: CHECKED,
+  },
+  medicalDebtRuleVacated: {
+    title: "CFPB: Regulation V medical debt rule (vacated July 11, 2025)",
+    url: "https://www.consumerfinance.gov/rules-policy/final-rules/consumer-reporting-regulation-v/",
+    checked: CHECKED,
+  },
+  hipaaAccess: {
+    title: "45 CFR 164.524 — Access of individuals to protected health information (30 days)",
+    url: "https://www.ecfr.gov/current/title-45/section-164.524",
+    checked: CHECKED,
+  },
+  debtValidation: {
+    title: "12 CFR 1006.34 — Notice for validation of debts (Regulation F)",
+    url: "https://www.ecfr.gov/current/title-12/section-1006.34",
+    checked: CHECKED,
+  },
 } satisfies Record<string, Source>;
 
 /** Modifiers that can bypass an NCCI edit with modifier indicator 1 (NCCI technical guidance, 2026). */

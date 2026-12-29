@@ -1,7 +1,8 @@
 "use client";
 
 import { useId, useRef, useState, type DragEvent } from "react";
-import { DOCUMENT_KIND_LABELS, type CaseDocument } from "@/lib/model";
+import type { CaseDocument } from "@/lib/model";
+import { DOCUMENT_KIND_LABELS } from "@/lib/model/constants";
 import { plural } from "./format";
 
 export type AddStepProps = {

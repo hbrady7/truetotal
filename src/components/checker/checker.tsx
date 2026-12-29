@@ -1,13 +1,25 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { checkerReducer, initialState, manualDocument, type Step } from "@/lib/checker/state";
 import { ReadError, readPdfOnDevice, readTextOnDevice } from "@/lib/reader/client";
 import { AddStep } from "./add-step";
-import { ResultsStep } from "./results-step";
-import { ReviewStep } from "./review-step";
 import { StepHeader } from "./step-header";
+
+function StepLoading() {
+  return (
+    <p role="status" aria-live="polite" className="mt-8 flex items-center gap-3 text-lg">
+      <span aria-hidden="true" className="size-5 animate-spin rounded-full border-[3px] border-primary-soft border-t-primary" />
+      Loading the next step…
+    </p>
+  );
+}
+
+// Later steps load only when needed, so the checker opens quickly on phones.
+const ReviewStep = dynamic(() => import("./review-step").then((m) => m.ReviewStep), { loading: () => <StepLoading /> });
+const ResultsStep = dynamic(() => import("./results-step").then((m) => m.ResultsStep), { loading: () => <StepLoading /> });
 
 const NO_ANSWERS = {};
 
@@ -100,6 +112,12 @@ export function Checker() {
       setError("We couldn't load the sample bill. Check your connection and try again.");
     }
   }, [onFiles]);
+
+  // Fetch the next step's code while the person is busy with this one.
+  useEffect(() => {
+    if (reading || state.documents.length > 0) void import("./review-step");
+    if (state.step === "review") void import("./results-step");
+  }, [reading, state.documents.length, state.step]);
 
   // Read ?sample=1 in the browser, so the page itself can be fully prerendered.
   useEffect(() => {

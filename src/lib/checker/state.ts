@@ -2,16 +2,9 @@
  * State of one bill check, kept in memory in the browser. A pure reducer so it
  * can be tested without a browser.
  */
-import {
-  newId,
-  type BillLine,
-  type CaseDocument,
-  type DocumentKind,
-  type HeaderFacts,
-  type LineField,
-  type Totals,
-} from "@/lib/model";
-import { READER_VERSION } from "@/lib/reader";
+import type { BillLine, CaseDocument, DocumentKind, HeaderFacts, LineField, Totals } from "@/lib/model";
+import { newId } from "@/lib/model/constants";
+import { READER_VERSION } from "@/lib/reader/version";
 
 export const STEPS = ["add", "review", "questions", "results", "act"] as const;
 export type Step = (typeof STEPS)[number];

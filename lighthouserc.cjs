@@ -1,6 +1,18 @@
 // Lighthouse CI on the local production build (Part G, gate 6).
 // `is-crawlable` is skipped so SEO is measured as if indexing were allowed:
 // pre-launch pages are deliberately noindex.
+const fs = process.getBuiltinModule("node:fs");
+const path = process.getBuiltinModule("node:path");
+
+// The CPU slowdown that emulates a mid-tier phone on this machine, measured by
+// scripts/lighthouse-calibrate.mjs just before the run (`npm run test:lighthouse`).
+let calibration = null;
+try {
+  calibration = JSON.parse(fs.readFileSync(path.join("node_modules", ".cache", "lighthouse-calibration.json"), "utf8"));
+} catch {
+  console.warn("No Lighthouse CPU calibration found; using Lighthouse's default 4x slowdown. Run `npm run test:lighthouse`.");
+}
+
 const PORT = 3200;
 const base = `http://127.0.0.1:${PORT}`;
 const pages = ["/", "/how-it-works", "/privacy", "/check", "/help"];
@@ -29,6 +41,7 @@ module.exports = {
       settings: {
         skipAudits: ["is-crawlable"],
         chromeFlags: "--no-sandbox --headless=new",
+        ...(calibration ? { throttling: { cpuSlowdownMultiplier: calibration.multiplier } } : {}),
       },
     },
     assert: {
