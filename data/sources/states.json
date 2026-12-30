@@ -16,14 +16,14 @@
     "title": "State rights: surprise billing, charity care, medical debt, facility fees and complaint contacts",
     "publisher": "State legislatures and state agencies (researched by TrueTotal; each claim cites its official source)",
     "page": "https://www.usa.gov/state-consumer",
-    "version": "2026-12-29-0b59a6",
+    "version": "2026-12-29-bf52a6",
     "retrieved": "2026-12-29",
     "rows": {
       "jurisdictions": 51
     },
     "files": [],
-    "sourceHash": "0b59a6426e04e476cb6bca64118a4bd03137f73642b18458fa667e5935dd2b12",
-    "path": "/data/states/2026-12-29-0b59a6/",
+    "sourceHash": "bf52a60e51a9c7ab379dbd4800876feb4e2b05047674e9589744f39c1dfa6e20",
+    "path": "/data/states/2026-12-29-bf52a6/",
     "license": "State laws and government information are public. Summaries are our own plain-English wording.",
     "notes": "Each state file in data/states cites the state statute or agency page for every claim, with the date it was checked. Anything we couldn't confirm is marked unknown and left out of the checks."
   }

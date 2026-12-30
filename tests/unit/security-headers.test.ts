@@ -10,6 +10,13 @@ describe("security headers", () => {
     expect(csp).not.toContain("'unsafe-eval'");
   });
 
+  it("upgrades insecure requests only where the site is served over HTTPS", () => {
+    expect(contentSecurityPolicy(false)).toContain("upgrade-insecure-requests");
+    expect(contentSecurityPolicy(false, false)).not.toContain("upgrade-insecure-requests");
+    const vercel = securityHeaders({ isDev: false, indexingAllowed: true, httpsOnly: true }).find((h) => h.key === "Content-Security-Policy");
+    expect(vercel?.value).toContain("upgrade-insecure-requests");
+  });
+
   it("allows eval only in development", () => {
     expect(contentSecurityPolicy(true)).toContain("'unsafe-eval'");
   });

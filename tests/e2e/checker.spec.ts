@@ -119,7 +119,10 @@ test("the sample bill's results explain what to look at, with no errors", async 
   await expect(summary).toContainText("$542.00");
   await expect(page.getByRole("heading", { level: 3, name: "Listed twice: CBC W AUTO DIFF" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 3, name: "More than one day allows: IV PUSH INITIAL" })).toBeVisible();
-  await expect(page.getByRole(testInfo.project.name === "phone" ? "list" : "table", { name: "Your charges compared with what Medicare pays" })).toBeVisible();
+  const prices = page.getByRole(testInfo.project.name === "phone" ? "list" : "table", { name: "Your charges compared with what Medicare pays" });
+  await expect(prices).toBeVisible();
+  // Medicare's price covers every unit on the line, and the label says how many.
+  await expect(prices).toContainText("Medicare drug payment limit per 1 MG, for 4 units");
   await expect(page.getByText("These are possible issues, not legal or medical advice.")).toBeVisible();
   expect(consoleErrors).toEqual([]);
   await expectNoSeriousA11yIssues(page);

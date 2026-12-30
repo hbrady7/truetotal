@@ -273,6 +273,12 @@ export async function loadRuleData(c: CheckCase, fetchJson: Fetcher = browserFet
   const FACILITY_EM = /^992(2[1-9]|3[0-9])$|^9928[1-5]$/;
 
   const medicarePrice = (line: BillLine, setting: Setting, zip?: string) => {
+    const price = medicareUnitPrice(line, setting, zip);
+    // The price covers every unit on the line, so the label says so.
+    return price && line.units > 1 ? { ...price, basis: `${price.basis}, for ${line.units} units` } : price;
+  };
+
+  const medicareUnitPrice = (line: BillLine, setting: Setting, zip?: string) => {
     const code = line.code;
     if (!isCode(code) || setting === "inpatient") return undefined;
     const units = line.units > 0 ? line.units : 1;

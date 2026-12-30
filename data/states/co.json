@@ -171,9 +171,8 @@
   "complaints": {
     "insuranceDepartment": {
       "name": "Colorado Division of Insurance, Consumer Services",
-      "url": "https://doi.colorado.gov/for-consumers/ask-a-question-or-file-a-complaint",
-      "phone": null,
-      "confirmed": false
+      "url": "https://doi.colorado.gov/for-consumers/file-a-complaint",
+      "phone": "303-894-7490 or 1-800-930-3745"
     },
     "attorneyGeneral": {
       "name": "Colorado Attorney General, Consumer Protection Section",

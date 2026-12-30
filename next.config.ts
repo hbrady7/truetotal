@@ -20,7 +20,8 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/(.*)",
-        headers: securityHeaders({ isDev, indexingAllowed: SITE.indexingAllowed }),
+        // Vercel always serves HTTPS; local builds (tests) are plain HTTP.
+        headers: securityHeaders({ isDev, indexingAllowed: SITE.indexingAllowed, httpsOnly: process.env.VERCEL === "1" }),
       },
       {
         // Reader files live in folders named by version, so they never change once published.
