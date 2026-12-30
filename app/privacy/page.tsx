@@ -36,6 +36,10 @@ export default function PrivacyPage() {
         opened, by you or anyone else, because we never have a copy.
       </p>
       <p>
+        You can export a saved case to a file, to keep a copy or move it to another device. A locked
+        case exports locked, with the same passcode. An unlocked file can be read by anyone who has it.
+      </p>
+      <p>
         To remove everything, use <strong>Delete everything</strong> on the Saved cases page, or clear
         this site&apos;s data in your browser settings.
       </p>

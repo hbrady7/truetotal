@@ -44,6 +44,8 @@ export type CheckerAction =
   | { type: "updateEob"; docId: string; patch: Partial<Omit<Eob, "lines">> }
   | { type: "setAnswers"; patch: Partial<Answers> }
   | { type: "goTo"; step: Step }
+  /** A saved case opened from this device. */
+  | { type: "load"; documents: CaseDocument[]; answers: Answers; step: Step }
   | { type: "reset" };
 
 export function blankLine(docId: string, id = newId("line")): BillLine {
@@ -161,6 +163,8 @@ export function checkerReducer(state: CheckerState, action: CheckerAction): Chec
     }
     case "goTo":
       return { ...state, step: action.step };
+    case "load":
+      return { step: action.step, documents: action.documents, answers: action.answers, undo: null };
     case "reset":
       return initialState;
   }

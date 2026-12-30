@@ -9,7 +9,10 @@ import { checkPhotosOnDevice, ReadError, readPdfOnDevice, readPhotosOnDevice, re
 import type { PhotoQuality } from "@/lib/reader/ocr";
 import type { PageText } from "@/lib/reader/types";
 import type { NextStep } from "@/lib/rules/types";
+import { defaultCaseName } from "@/lib/storage/names";
 import { AddStep } from "./add-step";
+import { SavePanel, UnlockCard } from "./save-panel";
+import { useSavedCase } from "./use-saved-case";
 import { StepHeader } from "./step-header";
 
 function StepLoading() {
@@ -67,6 +70,7 @@ export function Checker() {
   const [actFocus, setActFocus] = useState<NextStep | undefined>(undefined);
   const [photoCheck, setPhotoCheck] = useState<PhotoCheck | null>(null);
   const [claude, setClaude] = useState<ClaudeStatus>("off");
+  const cases = useSavedCase(state, dispatch);
   const [choice, setChoice] = useState<ReadChoice | null>(null);
   // Pages already read for each photo document, so another page can be added without reading them again.
   const photoPages = useRef(new Map<string, PageText[]>());
@@ -322,7 +326,17 @@ export function Checker() {
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 md:py-12">
       <StepHeader step={state.step} headingRef={headingRef} intro={INTROS[state.step]} />
 
-      {state.step === "add" ? (
+      {cases.openError ? (
+        <p role="alert" className="mt-6 rounded-md border border-danger/40 bg-danger-soft p-4">
+          {cases.openError}
+        </p>
+      ) : null}
+      {cases.locked ? <UnlockCard onUnlock={cases.unlock} /> : null}
+      {!cases.locked && state.step !== "add" && state.documents.length > 0 ? (
+        <SavePanel saved={cases.saved} status={cases.status} defaultName={defaultCaseName(state.documents)} onSave={cases.save} />
+      ) : null}
+
+      {state.step === "add" && !cases.locked ? (
         <AddStep
           documents={state.documents}
           reading={reading}
@@ -393,7 +407,17 @@ export function Checker() {
       ) : null}
 
       {state.step === "act" ? (
-        <ActStep documents={state.documents} answers={state.answers} initial={actFocus} onBack={() => dispatch({ type: "goTo", step: "results" })} />
+        <ActStep
+          documents={state.documents}
+          answers={state.answers}
+          initial={actFocus}
+          onBack={() => dispatch({ type: "goTo", step: "results" })}
+          initialValues={cases.saved?.case.letters[0]?.values}
+          onValues={cases.saveLetterValues}
+          onEvent={cases.addEvent}
+          onReminders={cases.syncReminders}
+          saved={Boolean(cases.saved)}
+        />
       ) : null}
     </div>
   );

@@ -11,6 +11,7 @@ import type { TemplateVars } from "@/lib/letters/template";
 import type { CaseDocument } from "@/lib/model";
 import { formatUSD } from "@/lib/money";
 import type { Answers, NextStep } from "@/lib/rules/types";
+import type { Reminder as CaseReminder, TimelineKind } from "@/lib/storage/schema";
 import { Chevron } from "../chevron";
 import { LetterBuilder } from "../letters/letter-builder";
 import { WhereToComplain } from "../letters/where-to-complain";
@@ -29,23 +30,38 @@ async function downloadIcs(reminders: Reminder[], name: string) {
   downloadBytes(buildIcs(reminders), name, "text/calendar");
 }
 
+type Primitive = string | number | boolean;
+
 export function ActStep({
   documents,
   answers,
   initial,
   onBack,
+  initialValues,
+  onValues,
+  onEvent,
+  onReminders,
+  saved = false,
 }: {
   documents: CaseDocument[];
   answers: Answers;
   /** A letter or script picked on the results page. */
   initial?: NextStep;
   onBack: () => void;
+  /** What the person typed into letters before, from a saved case. */
+  initialValues?: Record<string, Primitive>;
+  onValues?: (values: Record<string, Primitive>) => void;
+  /** For a saved case's timeline. */
+  onEvent?: (kind: TimelineKind, text: string) => void;
+  /** The plan's deadlines, kept as a saved case's reminders. */
+  onReminders?: (reminders: Omit<CaseReminder, "done">[]) => void;
+  saved?: boolean;
 }) {
   const id = useId();
   const { result, error } = useCheckResult(documents, answers);
   const [letterId, setLetterId] = useState<string | undefined>(initial?.kind === "letter" ? initial.template : undefined);
   const [openScript, setOpenScript] = useState<string | undefined>(initial?.kind === "call" ? initial.script : undefined);
-  const [values, setValues] = useState<TemplateVars>({});
+  const [values, setValues] = useState<TemplateVars>(() => ({ ...(initialValues ?? {}) }));
   const [status, setStatus] = useState("");
   const letterRef = useRef<HTMLHeadingElement>(null);
   const scriptsRef = useRef<HTMLHeadingElement>(null);
@@ -62,6 +78,20 @@ export function ActStep({
     return [...SCRIPTS].sort((a, b) => Number(!planned.includes(a.id)) - Number(!planned.includes(b.id)));
   }, [plan]);
   const reminders = plan.filter((s) => s.deadline).map((s) => reminderFor(s, provider));
+
+  // A saved case keeps the plan's deadlines as reminders, and what the person typed into letters.
+  useEffect(() => {
+    if (!result || !onReminders) return;
+    onReminders(plan.filter((s) => s.deadline).map((s) => ({ id: s.id, date: s.deadline!.date, title: `${s.deadline!.label.replace(/ by$/, "")}: ${s.title}`, basis: s.deadline!.basis })));
+  }, [result, plan, onReminders]);
+  useEffect(() => {
+    if (!onValues) return;
+    const timer = window.setTimeout(() => {
+      const typed = Object.fromEntries(Object.entries(values).filter((e): e is [string, Primitive] => ["string", "number", "boolean"].includes(typeof e[1])));
+      onValues(typed);
+    }, 600);
+    return () => window.clearTimeout(timer);
+  }, [values, onValues]);
 
   // Coming from a finding's button: go straight to that letter or script.
   useEffect(() => {
@@ -91,6 +121,7 @@ export function ActStep({
     const [{ renderPdf, downloadBytes }, { reportBlocks }] = await Promise.all([import("@/lib/letters/pdf"), import("@/lib/letters/report")]);
     downloadBytes(await renderPdf(reportBlocks(documents, result.findings, result.prices), { title: "Bill check report", footer: "TrueTotal: possible issues, not legal or medical advice." }), "bill-check-report.pdf", "application/pdf");
     setStatus("Downloaded the report.");
+    onEvent?.("report", "Downloaded the bill check report");
   };
 
   if (error) {
@@ -189,7 +220,15 @@ export function ActStep({
           {letterById(activeLetter)?.recipient === "none" ? "" : " Letters work best on paper, sent so you can prove they arrived."}
         </p>
         <div className="mt-5">
-          <LetterBuilder letterId={activeLetter} onLetterChange={setLetterId} base={base} values={values} onValues={(patch) => setValues((v) => ({ ...v, ...patch }))} />
+          <LetterBuilder
+            letterId={activeLetter}
+            onLetterChange={setLetterId}
+            base={base}
+            values={values}
+            onValues={(patch) => setValues((v) => ({ ...v, ...patch }))}
+            onUsed={(how, title) => onEvent?.("letter", `${how === "downloaded" ? "Downloaded" : "Copied"} the letter: ${title}`)}
+          />
+          {saved ? <p className="mt-3 text-sm text-ink-soft">What you type is saved with this case on this device, so you won&apos;t have to type it again.</p> : null}
         </div>
       </section>
 

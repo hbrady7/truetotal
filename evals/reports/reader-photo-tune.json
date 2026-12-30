@@ -8,14 +8,14 @@
   },
   "clean": {
     "lines": 1026,
-    "exactLineRecall": 0.9503,
-    "exactLinePrecision": 0.9596
+    "exactLineRecall": 0.9552,
+    "exactLinePrecision": 0.9646
   },
   "hard": {
     "lines": 511,
-    "exactLineRecall": 0.5558,
-    "wrongLines": 182,
-    "wrongLinesFlaggedForReview": 0.9945
+    "exactLineRecall": 0.5284,
+    "wrongLines": 195,
+    "wrongLinesFlaggedForReview": 1
   },
   "target": {
     "cleanExactLineRecall": 0.9,
@@ -37,9 +37,21 @@
       ]
     },
     {
-      "id": "photo-clean-30013",
+      "id": "photo-clean-30017",
       "problems": [
-        "flagged: units 71 vs 7"
+        "flagged: desc \"DECADRON PER 1MG\" vs \"DECADRON PER 1IMG\""
+      ]
+    },
+    {
+      "id": "photo-clean-30018",
+      "problems": [
+        "flagged: desc \"FENTANYL CITRATE INJ 0.1MG\" vs \"FENTANYL CITRATE INJ 0.1IMG\""
+      ]
+    },
+    {
+      "id": "photo-clean-30025",
+      "problems": [
+        "flagged: code J2270 vs 32270"
       ]
     },
     {
@@ -47,12 +59,6 @@
       "problems": [
         "missed: JOINT INJECTION MAJOR 20225",
         "missed: SUBSEQUENT HOSPITAL CARE MOD 22466"
-      ]
-    },
-    {
-      "id": "photo-clean-30050",
-      "problems": [
-        "flagged: units 3 vs 1"
       ]
     },
     {
@@ -69,15 +75,15 @@
       ]
     },
     {
-      "id": "photo-clean-30067",
+      "id": "photo-clean-30065",
       "problems": [
-        "UNFLAGGED: desc \"AMBULANCE ALS LEVEL 1 EMERG\" vs \"AMBULANCE ALS LEVEL I EMERG\""
+        "UNFLAGGED: units 99 vs 1"
       ]
     },
     {
-      "id": "photo-clean-30068",
+      "id": "photo-clean-30067",
       "problems": [
-        "UNFLAGGED: desc \"INSURANCE PAYMENT - SAMPLE MUTUAL INSURANCE\" vs \"INSURANCE PAYMENT SAMPLE MUTUAL INSURANCE\""
+        "UNFLAGGED: desc \"AMBULANCE ALS LEVEL 1 EMERG\" vs \"AMBULANCE ALS LEVEL I EMERG\""
       ]
     },
     {
@@ -91,12 +97,6 @@
       "problems": [
         "missed: SUTURE NYLON 4-0 24600",
         "missed: SURGICAL PACK GENERAL 33650"
-      ]
-    },
-    {
-      "id": "photo-clean-30081",
-      "problems": [
-        "flagged: desc \"UPPER GI ENDOSCOPY W BIOPSY\" vs \"‘UPPER GI ENDOSCOPY W BIOPSY\""
       ]
     },
     {
@@ -116,18 +116,16 @@
       ]
     },
     {
-      "id": "photo-clean-30087",
+      "id": "photo-clean-30088",
       "problems": [
-        "flagged: desc \"ER VISIT LEVEL 5\" vs \"ER VISIT LEVEL §\""
+        "flagged: units 2 vs 1",
+        "flagged: units 3 vs 1"
       ]
     },
     {
-      "id": "photo-clean-30093",
+      "id": "photo-clean-30106",
       "problems": [
-        "UNFLAGGED: desc \"BLOOD GASES ANY COMBO\" vs \"BLOOD GASES ANY\"",
-        "flagged: desc \"FENTANYL CITRATE INJ 0.1MG\" vs \"FENTANYL CITRATE INJ\"",
-        "flagged: desc \"ACETAMINOPHEN INJ 10MG\" vs \"ACETAMINOPHEN INJ\"",
-        "UNFLAGGED: desc \"ONDANSETRON 4MG ODT\" vs \"ONDANSETRON 4MG\""
+        "flagged: date 2026-09-23 vs undefined"
       ]
     }
   ]

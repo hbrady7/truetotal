@@ -8,31 +8,25 @@
   },
   "clean": {
     "lines": 715,
-    "exactLineRecall": 0.9748,
-    "exactLinePrecision": 0.9859
+    "exactLineRecall": 0.9776,
+    "exactLinePrecision": 0.9887
   },
   "hard": {
     "lines": 275,
-    "exactLineRecall": 0.6909,
-    "wrongLines": 74,
-    "wrongLinesFlaggedForReview": 0.7027
+    "exactLineRecall": 0.6764,
+    "wrongLines": 77,
+    "wrongLinesFlaggedForReview": 0.8182
   },
   "target": {
     "cleanExactLineRecall": 0.9,
     "hardWrongLinesFlagged": 0.8
   },
-  "pass": false,
+  "pass": true,
   "worst": [
     {
-      "id": "photo-clean-930012",
+      "id": "photo-clean-930014",
       "problems": [
-        "extra (flagged): \"| Belance Due\" 26634"
-      ]
-    },
-    {
-      "id": "photo-clean-930017",
-      "problems": [
-        "flagged: units 100 vs 1"
+        "flagged: desc \"FENTANYL CITRATE INJ 0.1MG\" vs \"FENTANYL CITRATE INJ 0.1IMG\""
       ]
     },
     {
@@ -52,13 +46,19 @@
     {
       "id": "photo-clean-930026",
       "problems": [
-        "UNFLAGGED: code J2250 vs 12250"
+        "flagged: code J2250 vs 12250"
       ]
     },
     {
       "id": "photo-clean-930030",
       "problems": [
-        "flagged: code J7030 vs 37030"
+        "extra (flagged): \"| Discounts\" -52639"
+      ]
+    },
+    {
+      "id": "photo-clean-930041",
+      "problems": [
+        "UNFLAGGED: units 4 vs 1"
       ]
     },
     {
@@ -66,14 +66,6 @@
       "problems": [
         "missed: OFFICE/OUTPT VISIT EST MOD 31700",
         "missed: OFFICE VISIT EST LEVEL 3 18800"
-      ]
-    },
-    {
-      "id": "photo-clean-930044",
-      "problems": [
-        "flagged: units 2 vs 1",
-        "flagged: units 3 vs 1",
-        "flagged: units 7 vs 1"
       ]
     },
     {
@@ -91,29 +83,40 @@
       ]
     },
     {
-      "id": "photo-clean-930072",
+      "id": "photo-clean-930071",
       "problems": [
-        "flagged: desc \"KETOROLAC INJ 15MG\" vs \"KETOROLAC INJ 15 MG\"",
-        "UNFLAGGED: desc \"CATHETER IV 20G\" vs \"CATHETER 1V 20G\""
+        "flagged: desc \"THER/DIAG IV PUSH INIT\" vs \"THERI/DIAG IV PUSH INIT\""
       ]
     },
     {
-      "id": "photo-hard-935008",
+      "id": "photo-clean-930072",
       "problems": [
-        "flagged: date 2025-09-19 vs 2025-08-19"
+        "flagged: amount 27750 vs 27150",
+        "flagged: desc \"TORADOL INJ PER 15MG\" vs \"TORADOL INJ PER 15 MG\""
+      ]
+    },
+    {
+      "id": "photo-hard-935004",
+      "problems": [
+        "flagged: code 36415 vs undefined",
+        "flagged: code 82803 vs undefined",
+        "flagged: code 87635 vs undefined",
+        "flagged: date 2026-03-05 vs undefined; code 70450 vs undefined",
+        "flagged: code 76700 vs undefined",
+        "flagged: date 2026-03-05 vs undefined; code 99282 vs undefined"
       ]
     },
     {
       "id": "photo-hard-935009",
       "problems": [
-        "flagged: desc \"GLUCOSE QUANT BLOOD\" vs \"1 GLUCOSE QUANT BLOOD\"",
-        "flagged: desc \"BNP NATRIURETIC PEPTIDE\" vs \"1 BNP NATRIURETIC PEPTIDE\""
+        "missed: BASIC METABOLIC PANEL 14155",
+        "flagged: desc \"GLUCOSE QUANT BLOOD\" vs \"3 GLUCOSE QUANT BLOOD\""
       ]
     },
     {
       "id": "photo-hard-935010",
       "problems": [
-        "flagged: code J0131 vs undefined; desc \"IV TYLENOL PER 10MG\" vs \"JO131 IV TYLENOL PER 10MG\""
+        "flagged: code J0131 vs undefined"
       ]
     },
     {

@@ -47,6 +47,7 @@ export function pickPhotoStyle(rng: Rng, kind: PhotoKind): PhotoStyle {
 }
 
 const PDFJS = path.join(process.cwd(), "node_modules", "pdfjs-dist", "build");
+const FONTS = path.join(process.cwd(), "node_modules", "pdfjs-dist", "standard_fonts");
 
 export type Rasterizer = { toPhotos(pdf: Uint8Array, style: PhotoStyle): Promise<Buffer[]>; close(): Promise<void> };
 
@@ -56,6 +57,11 @@ export async function openRasterizer(): Promise<Rasterizer> {
   await page.route("http://synth.local/**", async (route) => {
     const url = new URL(route.request().url());
     if (url.pathname === "/index.html") return route.fulfill({ contentType: "text/html", body: "<!doctype html><title>synth</title>" });
+    // pdf.js's own copies of the standard fonts, so photos look the same on every computer.
+    if (url.pathname.startsWith("/standard_fonts/")) {
+      const name = path.basename(url.pathname);
+      return route.fulfill({ contentType: "application/octet-stream", body: readFileSync(path.join(FONTS, name)) });
+    }
     const file = url.pathname === "/pdf.mjs" ? "pdf.min.mjs" : url.pathname === "/pdf.worker.mjs" ? "pdf.worker.min.mjs" : null;
     if (!file) return route.fulfill({ status: 404, body: "" });
     return route.fulfill({ contentType: "text/javascript", body: readFileSync(path.join(PDFJS, file)) });
@@ -69,7 +75,7 @@ export async function openRasterizer(): Promise<Rasterizer> {
           const pdfjs = await import("http://synth.local/pdf.mjs" as string);
           pdfjs.GlobalWorkerOptions.workerSrc = "http://synth.local/pdf.worker.mjs";
           const bytes = Uint8Array.from(atob(data), (c) => c.charCodeAt(0));
-          const task = pdfjs.getDocument({ data: bytes });
+          const task = pdfjs.getDocument({ data: bytes, standardFontDataUrl: "http://synth.local/standard_fonts/", useSystemFonts: false });
           const doc = await task.promise;
           const out: string[] = [];
           for (let n = 1; n <= doc.numPages; n += 1) {

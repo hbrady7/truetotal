@@ -29,6 +29,7 @@ export function LetterBuilder({
   base,
   values,
   onValues,
+  onUsed,
 }: {
   letterId: string;
   onLetterChange: (id: string) => void;
@@ -37,6 +38,8 @@ export function LetterBuilder({
   /** What the person typed, shared across letters. */
   values: TemplateVars;
   onValues: (patch: TemplateVars) => void;
+  /** Told when the person downloads or copies a letter (for a saved case's timeline). */
+  onUsed?: (how: "downloaded" | "copied", title: string) => void;
 }) {
   const id = useId();
   const [status, setStatus] = useState("");
@@ -84,12 +87,14 @@ export function LetterBuilder({
     const { letterPdf, downloadBytes } = await import("@/lib/letters/pdf");
     downloadBytes(await letterPdf(doc.title, text), `${doc.id}.pdf`, "application/pdf");
     setStatus("Downloaded the PDF.");
+    onUsed?.("downloaded", doc.title);
   };
 
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(text);
       setStatus("Copied the letter. Paste it into an email or a document.");
+      onUsed?.("copied", doc.title);
     } catch {
       setStatus("Your browser didn't let us copy. Select the letter text and copy it yourself.");
     }

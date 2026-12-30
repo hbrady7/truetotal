@@ -13,9 +13,9 @@
   },
   "hard": {
     "lines": 156,
-    "exactLineRecall": 0.5769,
-    "wrongLines": 40,
-    "wrongLinesFlaggedForReview": 0.9
+    "exactLineRecall": 0.6282,
+    "wrongLines": 31,
+    "wrongLinesFlaggedForReview": 0.9677
   },
   "target": {
     "cleanExactLineRecall": 0.9,
@@ -42,7 +42,7 @@
       "id": "photo-hard-75020",
       "problems": [
         "flagged: date 2026-10-15 vs undefined; code 99213 vs undefined",
-        "flagged: code 99214 vs undefined"
+        "missed: OFFICE/OUTPT VISIT EST MOD 32900"
       ]
     },
     {
@@ -68,31 +68,24 @@
     {
       "id": "photo-hard-75045",
       "problems": [
-        "flagged: desc \"THYROID STIM HORMONE\" vs \"3 THYROID STIM HORMONE\"",
-        "missed: PROTHROMBIN TIME 4475"
-      ]
-    },
-    {
-      "id": "photo-hard-75058",
-      "problems": [
-        "UNFLAGGED: code 99232 vs undefined"
+        "flagged: desc \"Routine blood draw\" vs \"3 Routine blood draw\"",
+        "flagged: desc \"CBC AUTOMATED\" vs \"2 CBC AUTOMATED\""
       ]
     },
     {
       "id": "photo-hard-75059",
       "problems": [
         "missed: BLOOD DRAW ROUTINE 1850",
-        "flagged: date 2026-05-23 vs undefined; desc \"BASIC METABOLIC PANEL\" vs \"0572326 BASIC METABOLIC PANEL\"",
-        "flagged: date 2026-05-23 vs undefined; desc \"CBC NO DIFF\" vs \"05/2328 CBC NO DIFF\""
+        "flagged: date 2026-05-23 vs undefined; desc \"BASIC METABOLIC PANEL\" vs \"052326 BASIC METABOLIC PANEL\""
       ]
     },
     {
       "id": "photo-hard-75062",
       "problems": [
-        "flagged: date 2025-08-28 vs 2028-08-28; amount 18275 vs -5665; desc \"OFFICE VISIT EST LEVEL 3\" vs \"OFFICE VISIT EST LEVEL 3 18275\"",
-        "flagged: date 2025-08-28 vs 2028-08-28; code 99214 vs 13455; desc \"OFFICE/OUTPT VISIT EST MOD\" vs \"087282025 9214 OFFICE/OUTPT VISIT EST MOD\"",
-        "flagged: date 2025-09-07 vs 2028-08-28; units 1 vs 4; desc \"Office visit, established, level 4\" vs \"090772028 Office visit, established. level\"",
-        "flagged: date 2025-09-24 vs 2028-08-28; desc \"DISCHARGE DAY MGMT 30 MIN OR LESS\" vs \"0972412028 DISCHARGE DAY MGMT 30 MIN OR\""
+        "flagged: units 1 vs 3; desc \"OFFICE VISIT EST LEVEL 3\" vs \"OFFICE VISIT EST LEVEL\"",
+        "flagged: code 99214 vs 13455; desc \"OFFICE/OUTPT VISIT EST MOD\" vs \"9214 OFFICE/OUTPT VISIT EST MOD\"",
+        "flagged: code 99214 vs 13728; units 1 vs 4; desc \"Office visit, established, level 4\" vs \"9214 Office visit, established, level\"",
+        "flagged: code 99238 vs undefined; desc \"DISCHARGE DAY MGMT 30 MIN OR LESS\" vs \"9238 DISCHARGE DAY MGMT 30 MIN OR\""
       ]
     },
     {
@@ -104,24 +97,26 @@
     {
       "id": "photo-hard-75071",
       "problems": [
-        "flagged: date 2025-05-12 vs undefined; amount 5975 vs 5075; desc \"BLOOD DRAW ROUTINE\" vs \"0512/2025 BLOOD DRAW ROUTINE\"",
+        "flagged: amount 5975 vs 5075",
+        "flagged: desc \"UA WITH MICRO\" vs \"os122025 UA WITH MICRO\"",
         "flagged: date 2025-05-12 vs 2025-08-12; code 82947 vs 82047; amount 5908 vs 5008",
-        "flagged: date 2025-05-12 vs 2025-08-12"
+        "missed: TROPONIN I 24405"
       ]
     },
     {
       "id": "photo-hard-75088",
       "problems": [
-        "flagged: date 2026-07-17 vs 2026-07-07",
-        "UNFLAGGED: date 2026-07-17 vs 2026-07-07",
-        "UNFLAGGED: date 2026-07-17 vs 2026-07-07",
-        "UNFLAGGED: date 2026-07-17 vs 2026-07-07"
+        "flagged: desc \"BLOOD DRAW ROUTINE\" vs \"\"",
+        "flagged: desc \"UA WITH MICRO\" vs \"\"",
+        "flagged: desc \"THROMBOPLASTIN TIME PARTIAL\" vs \"\"",
+        "flagged: desc \"SARS-COV-2 AMP PROBE\" vs \"\""
       ]
     },
     {
       "id": "photo-hard-75090",
       "problems": [
-        "flagged: desc \"OFFICE VISIT, ESTABLISHED, LEVEL 3\" vs \"OFFICE VISIT, ESTABLISHED,\""
+        "missed: OFFICE VISIT, ESTABLISHED, LEVEL 3 24300",
+        "missed: OFFICE VISIT, ESTABLISHED, LEVEL 4 22875"
       ]
     },
     {
@@ -129,6 +124,12 @@
       "problems": [
         "flagged: desc \"PT/INR\" vs \"PTANR\"",
         "flagged: amount 7950 vs 7050"
+      ]
+    },
+    {
+      "id": "photo-hard-75113",
+      "problems": [
+        "flagged: date 2025-05-25 vs 1928-05-25"
       ]
     }
   ]

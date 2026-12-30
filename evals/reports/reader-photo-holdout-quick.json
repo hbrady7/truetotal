@@ -13,14 +13,26 @@
   },
   "hard": {
     "lines": 42,
-    "exactLineRecall": 1,
-    "wrongLines": 0,
-    "wrongLinesFlaggedForReview": 0
+    "exactLineRecall": 0.8571,
+    "wrongLines": 6,
+    "wrongLinesFlaggedForReview": 1
   },
   "target": {
     "cleanExactLineRecall": 0.9,
     "hardWrongLinesFlagged": 0.8
   },
   "pass": true,
-  "worst": []
+  "worst": [
+    {
+      "id": "photo-hard-935004",
+      "problems": [
+        "flagged: code 36415 vs undefined",
+        "flagged: code 82803 vs undefined",
+        "flagged: code 87635 vs undefined",
+        "flagged: date 2026-03-05 vs undefined; code 70450 vs undefined",
+        "flagged: code 76700 vs undefined",
+        "flagged: date 2026-03-05 vs undefined; code 99282 vs undefined"
+      ]
+    }
+  ]
 }
