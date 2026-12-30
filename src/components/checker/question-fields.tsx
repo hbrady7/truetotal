@@ -119,6 +119,10 @@ export function DateQuestion({ label, why, value, onChange }: { label: string; w
   );
 }
 
+/**
+ * A whole number, typed as text with a number keypad. (A type="number" field loses what was typed
+ * before the page's scripts load in Safari, and is harder to use with assistive technology.)
+ */
 export function NumberQuestion({
   label,
   why,
@@ -135,24 +139,35 @@ export function NumberQuestion({
   onChange: (value: number | undefined) => void;
 }) {
   const id = useId();
+  const [text, setText] = useState(value === undefined ? "" : String(value));
+  const [error, setError] = useState(false);
   return (
     <div>
       <Label id={id} label={label} why={why} />
       <input
         id={id}
-        type="number"
         inputMode="numeric"
-        min={min}
-        max={max}
-        step={1}
-        aria-describedby={`${id}-why`}
+        pattern="[0-9]*"
+        autoComplete="off"
+        aria-describedby={`${id}-why${error ? ` ${id}-error` : ""}`}
+        aria-invalid={error || undefined}
         className={`${INPUT} w-28`}
-        value={value ?? ""}
+        value={text}
         onChange={(e) => {
-          const n = Number(e.target.value);
-          onChange(e.target.value === "" || !Number.isInteger(n) || n < min || n > max ? undefined : n);
+          const next = e.target.value;
+          setText(next);
+          const trimmed = next.trim();
+          const n = Number(trimmed);
+          const ok = /^\d+$/.test(trimmed) && n >= min && n <= max;
+          setError(trimmed !== "" && !ok);
+          onChange(ok ? n : undefined);
         }}
       />
+      {error ? (
+        <p id={`${id}-error`} className="mt-1 text-sm font-semibold text-danger">
+          Enter a whole number from {min} to {max}.
+        </p>
+      ) : null}
     </div>
   );
 }

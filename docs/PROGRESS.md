@@ -44,6 +44,8 @@ Polish done in M10: offline support; keyboard and small-screen checks; plain-Eng
 
 ## Latest verify result
 
+2026-12-30 (M10–M12): `npm run verify` passed locally: letters and guides up to date, types, lint, 389 unit tests in 17 files, data validation, all evals, build, secret check, npm audit, 188 Playwright tests (phone + desktop), Lighthouse with every page's blocking time 78–125 ms and the home page's scripts at 148 KiB (budget 150 KiB). The run before it had one failure, in the offline test on the phone: a "setTypeOfService EINVAL" socket error from Node 13 seconds in. That test passed 4 times out of 4 on its own and in the full rerun. Locally, all 39 main-flow tests pass in WebKit; Firefox passed all 38 in CI.
+
 2026-12-29 (M9): `npm run verify` passed locally: letters and guides up to date, types, lint, 382 unit tests in 16 files, data validation, all evals, build, secret check, 121 Playwright tests (phone + desktop), Lighthouse (calibrated).
 
 2026-12-29 (M8): `npm run verify`: types, lint, 362 unit tests, data validation, all evals (photo slice included), build, secret check and all 110 Playwright tests passed; Lighthouse failed one sample (Total Blocking Time 257 ms on the home page, over the 200 ms gate that waits on the owner's decision), then passed when rerun on its own (calibrated 11.1x).
