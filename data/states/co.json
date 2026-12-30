@@ -4,7 +4,7 @@
   "lastVerified": "2026-12-29",
   "surpriseBilling": {
     "stateLaw": "comprehensive",
-    "summary": "If you have a state-regulated plan, an out-of-network provider at an in-network facility, or an out-of-network hospital or provider giving emergency care, can't bill you for more than your in-network copay, coinsurance or deductible. Your plan must cover emergency care at the in-network benefit level.",
+    "summary": "If you have a state-regulated plan, some providers can't bill you more than your in-network copay, coinsurance or deductible. This covers an out-of-network provider at an in-network facility. It also covers an out-of-network hospital or provider giving emergency care. Your plan must cover emergency care as if it were in-network.",
     "citations": [
       {
         "title": "Colorado HB19-1174 (Out-of-network health care services), signed act",
@@ -19,7 +19,7 @@
     ],
     "groundAmbulance": {
       "protected": "unknown",
-      "summary": "We couldn't confirm whether Colorado law currently protects you from ground ambulance balance bills. A 2025 bill that would have banned them (HB25-1088) was vetoed. A 2019 law told the Division of Insurance to set payment rules for private ambulance companies that hold patients harmless, but we couldn't confirm that such rules are in effect.",
+      "summary": "We couldn't confirm whether Colorado law protects you from ground ambulance balance bills right now. A 2025 bill that would have banned them (HB25-1088) was vetoed. A 2019 law told the Division of Insurance to set payment rules for private ambulance companies that protect patients from extra bills. We couldn't confirm that such rules are in effect.",
       "citations": [
         {
           "title": "Colorado General Assembly: HB25-1088 Costs for Ground Ambulance Services (vetoed May 29, 2025)",
@@ -36,10 +36,10 @@
   },
   "charityCare": {
     "stateLaw": "yes",
-    "summary": "Colorado's Hospital Discounted Care law covers Colorado residents with household income up to 250% of the federal poverty level who get care in a hospital setting. Hospitals must screen uninsured patients, charges are capped at a state-set discounted rate, and monthly payments can't exceed 4% of your income for the hospital bill, 2% for each professional's bill, or 6% on a combined bill. After 36 months of payments, the bill counts as paid in full. The law requires discounts, not free care.",
+    "summary": "Colorado's Hospital Discounted Care law covers Colorado residents with household income up to 250% of the federal poverty level, for care in a hospital setting. Hospitals must screen uninsured patients. Charges are capped at a discounted rate the state sets. Monthly payments can't be more than 4% of your income for the hospital bill, 2% for each professional's bill, or 6% on a combined bill. After 36 months of payments, the bill counts as paid in full. The law requires discounts, not free care.",
     "freeCareUpToFplPercent": null,
     "discountUpToFplPercent": 250,
-    "appliesTo": "Hospitals and freestanding emergency departments, and licensed professionals billing for care in inpatient or outpatient hospital settings",
+    "appliesTo": "Hospitals, freestanding emergency rooms, and licensed professionals who bill for care in hospital settings (inpatient or outpatient)",
     "citations": [
       {
         "title": "Colorado HB21-1198 (Health-care billing requirements for indigent patients), signed act (C.R.S. 25.5-3-501 et seq.)",
@@ -56,7 +56,7 @@
   "medicalDebt": {
     "creditReporting": {
       "status": "banned",
-      "summary": "Since August 7, 2023, credit bureaus can't include medical debt on Colorado consumers' credit reports, except for very large loans above the national conforming mortgage limit, and collectors must tell you about this rule. This ban is set to end July 1, 2028 unless lawmakers extend it.",
+      "summary": "Since August 7, 2023, credit bureaus can't put medical debt on Colorado consumers' credit reports. The exception is very large loans above the national conforming mortgage limit. Collectors must tell you about this rule. The ban is set to end July 1, 2028, unless lawmakers extend it.",
       "citations": [
         {
           "title": "Colorado HB23-1126, enrolled act (C.R.S. 5-18-109(1)(f); repeal date July 1, 2028)",
@@ -90,7 +90,7 @@
     "statuteOfLimitations": {
       "years": 6,
       "basis": "liquidated debt or determinable amount of money due (C.R.S. 13-80-103.5(1)(a))",
-      "summary": "A creditor generally has 6 years to sue to collect a set amount of money owed, such as a medical bill.",
+      "summary": "A creditor generally has 6 years to sue over a set amount owed, like a medical bill.",
       "citations": [
         {
           "title": "C.R.S. 13-80-103.5, Colorado Revised Statutes 2024, Title 13 (Office of Legislative Legal Services)",
@@ -102,7 +102,7 @@
     "otherProtections": [
       {
         "title": "No home foreclosure for hospital bills",
-        "summary": "No one collecting a hospital bill can start foreclosure on your primary home or homestead, including a mobile home.",
+        "summary": "No one collecting a hospital bill can start foreclosure on your main home or homestead. This includes a mobile home.",
         "citations": [
           {
             "title": "Colorado HB21-1198, signed act (C.R.S. 6-20-201 and 6-20-203)",
@@ -113,7 +113,7 @@
       },
       {
         "title": "Wait and notice before liens or garnishment",
-        "summary": "For hospital bills, collectors can't put a lien on your property, seize your bank account or garnish your wages until 182 days after your care, and must give you 30 days' notice first, with information on how to apply for discounted care.",
+        "summary": "For hospital bills, collectors must wait 182 days after your care before they put a lien on your property, seize your bank account or garnish your wages. They must give you 30 days' notice first. The notice must say how to apply for discounted care.",
         "citations": [
           {
             "title": "Colorado HB21-1198, signed act (C.R.S. 6-20-203(2)-(3))",
@@ -124,7 +124,7 @@
       },
       {
         "title": "Free itemized statement from collectors",
-        "summary": "If you ask in writing, a debt collector must stop collecting a medical debt until it sends you a free itemized statement listing the dates, services, charges and payments.",
+        "summary": "If you ask in writing, a debt collector must send you a free itemized statement. It must list the dates, services, charges and payments. Until it does, it must stop collecting the debt.",
         "citations": [
           {
             "title": "Colorado SB23-093, signed act (C.R.S. 5-16-109)",
@@ -135,7 +135,7 @@
       },
       {
         "title": "Collections pause during insurance appeals",
-        "summary": "While an insurance appeal or review of the bill is pending (or was pending in the last 63 days), a collector can't report the debt to credit bureaus, contact you to collect it, sue, or sell the debt.",
+        "summary": "A collector must wait while an insurance appeal or review of the bill is pending, or was pending in the last 63 days. During that time it can't report the debt to credit bureaus, contact you to collect it, sue, or sell the debt.",
         "citations": [
           {
             "title": "Colorado SB23-093, signed act",
@@ -146,7 +146,7 @@
       },
       {
         "title": "Proof required in medical debt lawsuits",
-        "summary": "Anyone suing over a medical debt must attach an itemized list of the charges, and before a default judgment, must give the court evidence of the amount and nature of the debt, including the original creditor.",
+        "summary": "Anyone suing over a medical debt must attach an itemized list of the charges. Before the court can rule against you for not responding, they must give it proof of the amount and type of debt, including the original creditor.",
         "citations": [
           {
             "title": "Colorado SB23-093, signed act (C.R.S. 5-16-111)",
@@ -159,7 +159,7 @@
   },
   "facilityFees": {
     "status": "limited",
-    "summary": "Since July 1, 2024, hospitals and health systems can't bill you directly for a facility fee on preventive care in an outpatient setting (some rural hospitals and Denver Health are exempt). Providers that charge facility fees must warn you, list the fee on an itemized bill, and give 30 days' notice before charging one after a clinic is bought by a hospital.",
+    "summary": "Since July 1, 2024, hospitals and health systems can't bill you directly for a facility fee on preventive care in an outpatient setting. Some rural hospitals and Denver Health are exempt. Providers that charge facility fees must warn you and list the fee on an itemized bill. They must also give 30 days' notice before they start charging one at a clinic a hospital has bought.",
     "citations": [
       {
         "title": "Colorado General Assembly: HB23-1215 Limits On Hospital Facility Fees",

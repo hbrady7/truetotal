@@ -62,7 +62,7 @@ export default function SourcesPage() {
       </p>
       {datasets.length === 0 ? <p>No datasets are published yet.</p> : null}
       {datasets.map(([key, d]) => (
-        <section key={key} aria-labelledby={`ds-${key}`} className="card !mt-5 p-5">
+        <section key={key} aria-labelledby={`ds-${key}`} className="card !mt-5 p-5" data-citations>
           <h3 id={`ds-${key}`} className="!mt-0 text-lg font-bold">
             {d.title}
           </h3>
@@ -94,7 +94,7 @@ export default function SourcesPage() {
       ))}
 
       <h2>Rules and guidance we rely on</h2>
-      <ul>
+      <ul data-citations>
         {Object.values(SOURCES).map((s) => (
           <li key={s.url}>
             <a href={s.url} rel="noreferrer" target="_blank">

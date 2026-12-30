@@ -41,7 +41,7 @@
   },
   "charityCare": {
     "stateLaw": "no",
-    "summary": "We found no Utah law that requires hospitals to give free or discounted care based on income. Many hospitals still have financial assistance programs, so ask the hospital for its policy and an application.",
+    "summary": "We found no Utah law that requires hospitals to give free or discounted care based on income. A hospital may still have its own financial help program, so ask for its policy and an application.",
     "freeCareUpToFplPercent": null,
     "discountUpToFplPercent": null,
     "appliesTo": null,

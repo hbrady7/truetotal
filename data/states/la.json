@@ -4,7 +4,7 @@
   "lastVerified": "2026-12-29",
   "surpriseBilling": {
     "stateLaw": "none",
-    "summary": "Louisiana has no surprise billing ban of its own for doctors and hospitals. State law mainly requires insurers and hospitals to warn you that out-of-network doctors at in-network facilities may bill you. The federal No Surprises Act is what protects you from most surprise bills, and state law covers emergency ground ambulance bills (see below).",
+    "summary": "Louisiana has no surprise billing ban of its own for doctors and hospitals. State law mainly requires insurers and hospitals to warn you that out-of-network doctors at in-network facilities may bill you. The federal No Surprises Act protects you from most surprise bills. State law covers emergency ground ambulance bills (see below).",
     "citations": [
       {
         "title": "La. R.S. 22:1880 (balance billing disclosure)",
@@ -19,7 +19,7 @@
     ],
     "groundAmbulance": {
       "protected": "yes",
-      "summary": "If your plan is regulated by Louisiana (including government self-funded plans), an out-of-network ground ambulance must accept your plan's payment for covered emergency services as payment in full. It can bill you only your in-network copay, coinsurance and deductible. Your plan must pay the rate set by the local government or, if none, up to 325% of Medicare.",
+      "summary": "This applies if your plan is regulated by Louisiana, including government self-funded plans. An out-of-network ground ambulance must accept your plan's payment for covered emergency services as payment in full. It can bill you only your in-network copay, coinsurance and deductible. Your plan must pay the rate set by the local government. If there isn't one, it pays up to 325% of Medicare.",
       "citations": [
         {
           "title": "La. R.S. 22:1880.2 (out-of-network emergency ambulance payment; no balance billing)",
@@ -46,7 +46,7 @@
     "interestCap": {
       "status": "capped",
       "maxAnnualPercent": 3,
-      "summary": "Since June 9, 2026, interest on medical debt for medically necessary care can't be more than 3% a year, and any agreement for a higher rate is void. It covers debts owed to providers and debt buyers, including ambulance trips, but not medical bills put on a credit card or a bank loan. You can report violations to the Attorney General. We couldn't confirm whether it also limits interest a court adds to a judgment.",
+      "summary": "Since June 9, 2026, interest on medical debt for medically necessary care can't be more than 3% a year. Any agreement for a higher rate is void. It covers debts owed to providers and debt buyers, including ambulance trips. It doesn't cover medical bills put on a credit card or a bank loan. You can report violations to the Attorney General. We couldn't confirm whether it also limits interest a court adds to a judgment.",
       "citations": [
         {
           "title": "La. R.S. 51:1503 (interest rate limitation on medical debt)",
@@ -85,7 +85,7 @@
     "otherProtections": [
       {
         "title": "Your home is fully protected from big medical bills",
-        "summary": "Your home is normally protected from seizure up to $35,000 in value. If the debt comes directly from a catastrophic or terminal illness or injury (uninsured medical bills over $10,000 and more than half your yearly income), the protection covers your home's full value.",
+        "summary": "Your home is normally protected from seizure up to $35,000 in value. Some debts get full protection for your home's value. That's when the debt comes directly from a catastrophic or terminal illness or injury. It means uninsured medical bills over $10,000 and more than half your yearly income.",
         "citations": [
           {
             "title": "La. R.S. 20:1 (homestead exemption from seizure)",
@@ -96,7 +96,7 @@
       },
       {
         "title": "Limits on wage garnishment",
-        "summary": "At least 75% of your take-home pay is protected from creditors, and never less than 30 times the federal minimum wage per week.",
+        "summary": "At least 75% of your take-home pay is protected from creditors. It's never less than 30 times the federal minimum wage per week.",
         "citations": [
           {
             "title": "La. R.S. 13:3881 (general exemptions from seizure)",
@@ -109,7 +109,7 @@
   },
   "facilityFees": {
     "status": "none",
-    "summary": "Louisiana doesn't limit or ban hospital facility fees. But an off-campus clinic that is part of a hospital must post a notice telling patients they may get a separate facility charge.",
+    "summary": "Louisiana doesn't limit or ban hospital facility fees. But an off-campus clinic that's part of a hospital must post a notice. It must tell patients they may get a separate facility charge.",
     "citations": [
       {
         "title": "La. R.S. 22:1880.1 (provider-based entity disclosure)",

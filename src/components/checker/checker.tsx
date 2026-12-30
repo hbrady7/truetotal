@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { checkerReducer, initialState, manualDocument, type Step } from "@/lib/checker/state";
-import { type ClaudeStatus, claudeStatus } from "@/lib/claude/status";
+import { claudeStatus } from "@/lib/claude/status";
 import type { CaseDocument } from "@/lib/model";
 import { checkPhotosOnDevice, ReadError, readPdfOnDevice, readPhotosOnDevice, readTextOnDevice } from "@/lib/reader/client";
 import type { PhotoQuality } from "@/lib/reader/ocr";
@@ -15,6 +15,9 @@ import { AddStep } from "./add-step";
 import { SavePanel, UnlockCard } from "./save-panel";
 import { useSavedCase } from "./use-saved-case";
 import { StepHeader } from "./step-header";
+
+/** How long the page settles before it starts getting ready to work offline. */
+const OFFLINE_WARMUP_DELAY_MS = 10_000;
 
 function StepLoading() {
   return (
@@ -76,7 +79,6 @@ export function Checker() {
   const [error, setError] = useState<string | null>(null);
   const [actFocus, setActFocus] = useState<NextStep | undefined>(undefined);
   const [photoCheck, setPhotoCheck] = useState<PhotoCheck | null>(null);
-  const [claude, setClaude] = useState<ClaudeStatus>("off");
   const cases = useSavedCase(state, dispatch);
   const [choice, setChoice] = useState<ReadChoice | null>(null);
   // Pages already read for each photo document, so another page can be added without reading them again.
@@ -97,38 +99,42 @@ export function Checker() {
     window.scrollTo({ top: 0 });
   }, [state.step]);
 
-  // When the browser is idle, get ready to work offline: the later steps' code, the reader and pdf.js.
+  // Once the page has settled, get ready to work offline: the later steps' code, the reader and pdf.js.
+  // One module per idle moment, so getting ready never holds up a tap or a key press.
   useEffect(() => {
     const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
     if (process.env.NODE_ENV !== "production" || saveData || !("serviceWorker" in navigator)) return;
-    const prepare = () => {
-      // Fetch the later steps' code first, so the list of files to keep includes it.
-      void Promise.all([
-        loadReview(),
-        loadQuestions(),
-        loadResults(),
-        loadAct(),
-        loadPdf(),
-        loadReport(),
-      ])
-        .catch(() => undefined)
-        .then(() => import("@/lib/reader/client"))
-        .then(({ prepareForOffline }) => prepareForOffline())
-        .catch(() => undefined);
-    };
+    // The later steps' code comes first, so the list of files to keep includes it.
+    const loaders: (() => Promise<unknown>)[] = [
+      loadReview,
+      loadQuestions,
+      loadResults,
+      loadAct,
+      loadPdf,
+      loadReport,
+      () => import("@/lib/reader/client").then(({ prepareForOffline }) => prepareForOffline()),
+    ];
+    let cancelled = false;
+    let handle = 0;
     // Safari has no requestIdleCallback.
     const hasIdle = "requestIdleCallback" in window;
-    const handle = hasIdle ? window.requestIdleCallback(prepare, { timeout: 8000 }) : window.setTimeout(prepare, 4000);
-    return () => (hasIdle ? window.cancelIdleCallback(handle) : window.clearTimeout(handle));
+    const next = (i: number) => {
+      if (cancelled || i >= loaders.length) return;
+      const run = () => void loaders[i]!().catch(() => undefined).then(() => next(i + 1));
+      handle = hasIdle ? window.requestIdleCallback(run, { timeout: 10_000 }) : window.setTimeout(run, 300);
+    };
+    const timer = window.setTimeout(() => next(0), OFFLINE_WARMUP_DELAY_MS);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+      if (hasIdle) window.cancelIdleCallback(handle);
+      else window.clearTimeout(handle);
+    };
   }, []);
 
-  // Offer the Claude reader only if the site has it turned on.
+  // Ask early whether the site has the Claude reader on, so the answer is ready when a file arrives.
   useEffect(() => {
-    let live = true;
-    void claudeStatus().then((s) => live && setClaude(s));
-    return () => {
-      live = false;
-    };
+    void claudeStatus();
   }, []);
 
   /** Reads photos as one document (one page each), or as more pages of an existing photo document. */
@@ -229,13 +235,14 @@ export function Checker() {
       const readable = files.filter((f) => isPdf(f) || isPhoto(f));
       if (readable.length === 0) return;
       // With the Claude reader on, the person chooses how to read it. Nothing is sent until they do.
-      if (claude === "on") {
+      // Ask the (cached) status check itself, so a file added before it answers still gets the choice.
+      if ((await claudeStatus()) === "on") {
         setChoice({ files: readable });
         return;
       }
       if ((await readOnDevice(readable)) && other.length === 0) dispatch({ type: "goTo", step: "review" });
     },
-    [claude, readOnDevice],
+    [readOnDevice],
   );
 
   /** Reads with Claude; if Claude can't, reads on this device and says so. */

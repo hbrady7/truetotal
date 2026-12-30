@@ -4,13 +4,13 @@
   "lastVerified": "2026-12-29",
   "surpriseBilling": {
     "stateLaw": "comprehensive",
-    "summary": "If your health plan covers emergency care, an out-of-network emergency room or provider can't bill you more than your plan's normal cost sharing. Out-of-network providers at in-network hospitals and other facilities also can't balance bill you for non-emergency care, unless you gave proper advance written consent for certain services. Payment disputes go to an independent process run by the Insurance Department.",
+    "summary": "If your health plan covers emergency care, an out-of-network emergency room or provider can't bill you more than your plan's normal cost sharing. Out-of-network providers at in-network hospitals and other places also can't balance bill you for other care. The exception is some services where you gave proper written consent ahead of time. Payment fights go to an independent process run by the Insurance Department.",
     "citations": [
       { "title": "N.H. RSA ch. 358-T (prohibition on balance billing), §§ 358-T:2 to 358-T:4", "url": "https://gc.nh.gov/rsa/html/XXXI/358-T/358-T-mrg.htm", "checked": "2026-12-29" }
     ],
     "groundAmbulance": {
       "protected": "yes",
-      "summary": "Since January 1, 2026, a ground ambulance company in New Hampshire can't bill you more than your health plan's normal cost sharing for covered ambulance services, whether or not it is in your plan's network. The only exception is a scheduled transfer between facilities where an out-of-network ambulance got your advance written consent.",
+      "summary": "Since January 1, 2026, a ground ambulance company in New Hampshire can't bill you more than your plan's normal cost sharing for covered rides. This is true whether or not it's in your plan's network. The only exception is a planned transfer between facilities, when an out-of-network ambulance got your written consent ahead of time.",
       "citations": [
         { "title": "N.H. RSA 358-T:5 (balance billing for ground ambulance services prohibited)", "url": "https://gc.nh.gov/rsa/html/XXXI/358-T/358-T-mrg.htm", "checked": "2026-12-29" }
       ]
@@ -18,7 +18,7 @@
   },
   "charityCare": {
     "stateLaw": "no",
-    "summary": "We found no New Hampshire law that requires hospitals to give free or discounted care at set income levels. But a hospital must charge uninsured (self-pay) patients no more than the amount it generally gets for that service from patients with insurance.",
+    "summary": "We found no New Hampshire law that requires hospitals to give free or discounted care at set income levels. But a hospital can't charge uninsured (self-pay) patients more than it generally gets for that service from patients with insurance.",
     "freeCareUpToFplPercent": null,
     "discountUpToFplPercent": null,
     "appliesTo": null,
@@ -35,7 +35,7 @@
     "interestCap": {
       "status": "none",
       "maxAnnualPercent": null,
-      "summary": "We found no New Hampshire law that caps interest specifically on medical debt.",
+      "summary": "We found no New Hampshire law that caps interest just for medical debt.",
       "citations": []
     },
     "statuteOfLimitations": {
@@ -49,7 +49,7 @@
     "otherProtections": [
       {
         "title": "Price cap for uninsured hospital patients",
-        "summary": "If you have no insurance, a New Hampshire hospital must accept as full payment no more than the amount it generally gets from insured patients for the same service. It must tell you this in writing before the service and when it bills you.",
+        "summary": "If you have no insurance, a New Hampshire hospital can't make you pay more than it generally gets from insured patients for the same service. It must tell you this in writing before the service and when it bills you.",
         "citations": [
           { "title": "N.H. RSA 151:12-b", "url": "https://gc.nh.gov/rsa/html/XI/151/151-12-b.htm", "checked": "2026-12-29" }
         ]
@@ -58,7 +58,7 @@
   },
   "facilityFees": {
     "status": "none",
-    "summary": "We found no New Hampshire law that limits or bans hospital facility fees for clinic or telehealth visits.",
+    "summary": "We found no New Hampshire law that limits or bans hospital facility fees. That includes fees for clinic and telehealth visits.",
     "citations": []
   },
   "complaints": {

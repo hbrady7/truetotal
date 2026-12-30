@@ -5,7 +5,7 @@ import type { Citation } from "@/lib/states/schema";
 export function Citations({ items, label = "Sources" }: { items: Citation[]; label?: string }) {
   if (items.length === 0) return null;
   return (
-    <div className="mt-3 rounded-md bg-paper px-4 py-3 text-sm">
+    <div className="mt-3 rounded-md bg-paper px-4 py-3 text-sm" data-citations>
       <p className="font-semibold">{label}</p>
       <ul className="mt-1 list-disc space-y-1 pl-5">
         {items.map((c) => (

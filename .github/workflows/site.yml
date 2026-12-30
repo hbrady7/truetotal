@@ -3,7 +3,9 @@
 #
 #   push to main/build  -> light verify (types, lint, unit tests, build, secret check) + gitleaks
 #   pull request / manual run -> full verify (adds end-to-end, accessibility and Lighthouse) + gitleaks
-#   Monday and Thursday -> Claude reader eval, only if the ANTHROPIC_API_KEY secret exists
+#   Monday and Thursday (or a push with [browsers] in the message) -> the main flows on Safari's
+#     engine (iPhone) and Firefox; Monday and Thursday also run the
+#     Claude reader eval, only if the ANTHROPIC_API_KEY secret exists
 #     (schedules run from the default branch, so this starts at launch; it can also be run by hand)
 name: Site
 
@@ -28,6 +30,10 @@ on:
         default: false
       claude_evals:
         description: "Run the Claude reader eval (needs the ANTHROPIC_API_KEY secret; costs a few dollars)"
+        type: boolean
+        default: false
+      browsers:
+        description: "Run the main flows on Safari's engine (iPhone) and Firefox"
         type: boolean
         default: false
 
@@ -127,6 +133,39 @@ jobs:
           if git diff --cached --quiet; then echo "No data changes."; exit 0; fi
           git commit -m "Data: refresh ${{ steps.changed.outputs.datasets }}"
           git push origin HEAD:${{ github.ref_name }}
+
+  browsers:
+    name: Other browsers
+    # Also runs on a push whose commit message contains [browsers], since manual runs before launch
+    # use the workflow file on main, which doesn't have the browsers input yet.
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.browsers) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[browsers]'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Install WebKit and Firefox
+        run: npx playwright install --with-deps webkit firefox
+      - run: npm run build
+      - name: Main flows on an iPhone (WebKit) and Firefox
+        env:
+          CROSS_BROWSER: "1"
+        run: npx playwright test --project=iphone --project=firefox
+      - name: Keep test reports when something fails
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: browser-test-reports
+          path: |
+            test-results/
+            playwright-report/
+          include-hidden-files: true
+          retention-days: 7
+          if-no-files-found: ignore
 
   claude-evals:
     name: Claude reader eval

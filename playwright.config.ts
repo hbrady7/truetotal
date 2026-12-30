@@ -2,6 +2,15 @@ import { defineConfig, devices } from "@playwright/test";
 
 const PORT = Number(process.env.E2E_PORT ?? 3100);
 
+// The main flows, run on Safari's engine (an iPhone) and Firefox when CROSS_BROWSER=1 (the "browsers" CI job).
+const CORE_FLOWS = /\/(checker|questions|act|cases|photo|tools|claude)\.spec\.ts$/;
+const crossBrowser = process.env.CROSS_BROWSER
+  ? [
+      { name: "iphone", use: { ...devices["iPhone 13"] }, testMatch: CORE_FLOWS },
+      { name: "firefox", use: { ...devices["Desktop Firefox"], viewport: { width: 1280, height: 900 } }, testMatch: [CORE_FLOWS, /\/keyboard\.spec\.ts$/] },
+    ]
+  : [];
+
 export default defineConfig({
   testDir: "tests/e2e",
   fullyParallel: true,
@@ -21,6 +30,7 @@ export default defineConfig({
       name: "desktop",
       use: { ...devices["Desktop Chrome"], channel: "chrome", viewport: { width: 1280, height: 900 } },
     },
+    ...crossBrowser,
   ],
   webServer: {
     command: `npx next start -H 127.0.0.1 -p ${PORT}`,

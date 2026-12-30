@@ -4,7 +4,7 @@
   "lastVerified": "2026-12-28",
   "surpriseBilling": {
     "stateLaw": "comprehensive",
-    "summary": "Washington's Balance Billing Protection Act protects people in state-regulated plans (and self-funded job plans that opt in). Out-of-network providers can't balance bill you for emergency care, for non-emergency care at in-network facilities, or for air ambulance rides, and you can't be asked to sign away these rights. If you paid more than your in-network share, you must get a refund within 30 business days.",
+    "summary": "Washington's Balance Billing Protection Act protects people in state-regulated plans, and in self-funded job plans that opt in. Out-of-network providers can't balance bill you for emergency care, for other care at in-network facilities, or for air ambulance rides. You can't be asked to sign away these rights. If you paid more than your in-network share, you must get a refund within 30 business days.",
     "citations": [
       {
         "title": "RCW 48.49.020 (balance billing; when prohibited)",
@@ -14,7 +14,7 @@
     ],
     "groundAmbulance": {
       "protected": "yes",
-      "summary": "For state-regulated health plans issued or renewed on or after January 1, 2025, an out-of-network ground ambulance can't balance bill you. You owe only your in-network cost share, and if you paid more, the ambulance must refund you within 30 business days.",
+      "summary": "This covers state-regulated health plans issued or renewed on or after January 1, 2025. An out-of-network ground ambulance can't balance bill you. You owe only your in-network cost share. If you paid more, the ambulance must refund you within 30 business days.",
       "citations": [
         {
           "title": "RCW 48.49.200 (ground ambulance services; no balance billing)",
@@ -29,7 +29,7 @@
     "summary": "Every Washington hospital must give charity care. At most hospitals, care is free if your income is up to 200% of the federal poverty level, with discounts up to 300%. Hospitals in larger systems (and certain large hospitals) must give free care up to 300% and discounts up to 400%. Bills must tell you that you may qualify for free or discounted care, even with insurance.",
     "freeCareUpToFplPercent": 200,
     "discountUpToFplPercent": 300,
-    "appliesTo": "All hospitals; systems with 3+ acute hospitals and certain large hospitals must give free care to 300% FPL and discounts to 400% FPL",
+    "appliesTo": "All hospitals. Systems with 3 or more acute care hospitals, and certain large hospitals, must give free care up to 300% and discounts up to 400% of the poverty level.",
     "citations": [
       {
         "title": "RCW 70.170.060 (charity care; required hospital policies)",
@@ -41,7 +41,7 @@
   "medicalDebt": {
     "creditReporting": {
       "status": "banned",
-      "summary": "Since July 27, 2025, hospitals, providers and collection agencies can't report medical debt to credit bureaus, and credit bureaus can't include it in reports. If anyone reports a medical debt, the debt becomes void and can't be collected.",
+      "summary": "Since July 27, 2025, hospitals, providers and collection agencies can't report medical debt to credit bureaus. Credit bureaus can't include it in reports. If anyone reports a medical debt, the debt becomes void and can't be collected.",
       "citations": [
         {
           "title": "RCW 70.54.475 (medical debt void if furnished to a credit reporting agency)",
@@ -58,7 +58,7 @@
     "interestCap": {
       "status": "capped",
       "maxAnnualPercent": 9,
-      "summary": "Interest on medical debt before a court judgment can't be more than 9% a year. After a judgment, consumer debts generally carry 9% interest unless a written contract set a different rate.",
+      "summary": "Before a court judgment, interest on medical debt can't be more than 9% a year. After a judgment, consumer debts generally carry 9% interest, unless a written contract set a different rate.",
       "citations": [
         {
           "title": "RCW 19.52.010(2) (prejudgment interest on medical debt)",
@@ -75,7 +75,7 @@
     "statuteOfLimitations": {
       "years": 6,
       "basis": "written contract or account receivable (RCW 4.16.040); 3 years for an oral contract (RCW 4.16.080)",
-      "summary": "A creditor generally has 6 years to sue over a written contract or a business's unpaid account, which usually covers medical bills. For an oral agreement that isn't a business account, the limit is 3 years.",
+      "summary": "A creditor generally has 6 years to sue over a written contract or a business's unpaid account. That usually covers medical bills. For a spoken agreement that isn't a business account, the limit is 3 years.",
       "citations": [
         {
           "title": "RCW 4.16.040 (actions limited to six years)",
@@ -92,7 +92,7 @@
     "otherProtections": [
       {
         "title": "120-day wait before debt goes to collections",
-        "summary": "A health care provider or facility can't sell or assign your medical debt to a collection agency until at least 120 days after it sent you the first bill.",
+        "summary": "A health care provider or facility must wait at least 120 days after it sent you the first bill. Only then can it sell or transfer your medical debt to a collection agency.",
         "citations": [
           {
             "title": "RCW 70.54.470 (medical debt; limits on sale or assignment)",
@@ -103,7 +103,7 @@
       },
       {
         "title": "Free itemized statement from collectors",
-        "summary": "A collection agency must tell you that you can ask for an itemized statement of a medical debt. If you ask, it must send one for free, showing services, adjustments, payments, interest and any charity care, and it must stop collecting until it does.",
+        "summary": "A collection agency must tell you that you can ask for an itemized statement of a medical debt. If you ask, it must send one for free. It must show services, adjustments, payments, interest and any charity care. It must stop collecting until it does.",
         "citations": [
           {
             "title": "RCW 19.16.250(28) (collection agencies; medical debt)",
@@ -114,7 +114,7 @@
       },
       {
         "title": "Collections pause during charity care application",
-        "summary": "For hospital debt, a collection agency's first notice must say you may qualify for charity care. Once the agency knows you've applied for charity care or appealed a denial, it must stop collecting until that is decided.",
+        "summary": "For hospital debt, a collection agency's first notice must say you may qualify for charity care. If the agency knows you've applied for charity care or appealed a denial, it must stop collecting until that is decided.",
         "citations": [
           {
             "title": "RCW 19.16.250(29) (collection agencies; hospital debt)",
@@ -125,7 +125,7 @@
       },
       {
         "title": "Coverage and charity care check before collections",
-        "summary": "Hospitals must make every reasonable effort to find out whether you have coverage and whether you qualify for charity care, and must check for coverage before trying to collect from you. Every hospital bill must say you may qualify for free or discounted care.",
+        "summary": "Hospitals must make every reasonable effort to find out if you have coverage and if you qualify for charity care. They must check for coverage before trying to collect from you. Every hospital bill must say you may qualify for free or discounted care.",
         "citations": [
           {
             "title": "RCW 70.170.060(10) (hospital determination before collection)",
@@ -138,7 +138,7 @@
   },
   "facilityFees": {
     "status": "limited",
-    "summary": "Hospitals can't charge a facility fee for audio-only telemedicine visits. Off-campus hospital-owned clinics that charge facility fees must tell you before nonemergency care that you may get a separate facility bill, and must post that notice in the clinic and online.",
+    "summary": "Hospitals can't charge a facility fee for audio-only telemedicine visits, like phone visits. Off-campus clinics owned by a hospital that charge facility fees must warn you before care that isn't an emergency. They must say you may get a separate facility bill. They must also post that notice in the clinic and online.",
     "citations": [
       {
         "title": "RCW 70.41.530 (audio-only telemedicine; no facility fees)",

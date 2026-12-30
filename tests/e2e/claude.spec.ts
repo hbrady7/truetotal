@@ -46,7 +46,11 @@ const CLAUDE_DOC: ClaudeDocument = {
 };
 
 async function readerOn(page: Page) {
-  await page.route("**/api/health", (route) => route.fulfill({ json: { reader: "on", data: {} } }));
+  await page.route("**/api/health", async (route) => {
+    // Answer slowly, like a cold start: a file added before the answer must still get the choice.
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    await route.fulfill({ json: { reader: "on", data: {} } });
+  });
 }
 
 function countCalls(page: Page, path: string) {

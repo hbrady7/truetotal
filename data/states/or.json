@@ -4,7 +4,7 @@
   "lastVerified": "2026-12-28",
   "surpriseBilling": {
     "stateLaw": "comprehensive",
-    "summary": "If you have a state-regulated plan, an out-of-network provider can't bill you more than your in-network share for emergency care or for other care at an in-network hospital or facility. The only exception is non-emergency care when you chose the out-of-network provider, and the provider must tell you that you'll owe more.",
+    "summary": "If you have a state-regulated plan, an out-of-network provider can't bill you more than your in-network share for emergency care. The same goes for other care at an in-network hospital or facility. The only exception is care that isn't an emergency when you chose the out-of-network provider. Then the provider must tell you that you'll owe more.",
     "citations": [
       {
         "title": "ORS 743B.287 (balance billing prohibited for health care facility services)",
@@ -14,7 +14,7 @@
     ],
     "groundAmbulance": {
       "protected": "yes",
-      "summary": "Since January 1, 2026, a ground ambulance can't bill you for covered services once you've paid your in-network cost share, if you have a state-regulated plan (self-funded job plans and PEBB/OEBB plans can choose to opt in). If you overpaid, the ambulance must refund you within 45 business days.",
+      "summary": "Since January 1, 2026, this protects people with a state-regulated plan. Self-funded job plans and PEBB/OEBB plans can choose to opt in. A ground ambulance can't bill you for covered services once you've paid your in-network cost share. If you overpaid, the ambulance must refund you within 45 business days.",
       "citations": [
         {
           "title": "ORS 743B.292 (balance billing prohibited for ground ambulance services; 2025 c.614, HB 3243)",
@@ -31,10 +31,10 @@
   },
   "charityCare": {
     "stateLaw": "yes",
-    "summary": "Nonprofit hospitals and their clinics must cover 100% of your cost if your household income is up to 200% of the federal poverty level, at least 75% up to 300%, at least 50% up to 350%, and at least 25% up to 400%. Hospitals must screen many patients for this help before billing, and you can apply up to 12 months after you pay and get a refund if you qualified.",
+    "summary": "Nonprofit hospitals and their clinics must cover 100% of your cost if your household income is up to 200% of the federal poverty level. They must cover at least 75% up to 300%, at least 50% up to 350%, and at least 25% up to 400%. Hospitals must screen many patients for this help before billing. You can apply up to 12 months after you pay, and get a refund if you qualified.",
     "freeCareUpToFplPercent": 200,
     "discountUpToFplPercent": 400,
-    "appliesTo": "Nonprofit hospitals in Oregon and their affiliated clinics (screening rules apply to licensed hospitals)",
+    "appliesTo": "Nonprofit hospitals in Oregon and their affiliated clinics. Screening rules apply to licensed hospitals.",
     "citations": [
       {
         "title": "ORS 442.614 (requirements for financial assistance policies) and ORS 442.615 (screening; appeals)",
@@ -75,7 +75,7 @@
     "statuteOfLimitations": {
       "years": 6,
       "basis": "contract or liability, express or implied (ORS 12.080)",
-      "summary": "A creditor generally has 6 years to sue over a contract debt, whether the agreement was written or implied.",
+      "summary": "A creditor generally has 6 years to sue over a contract debt, written or implied.",
       "citations": [
         {
           "title": "ORS 12.080 (action on certain contracts or liabilities)",
@@ -87,7 +87,7 @@
     "otherProtections": [
       {
         "title": "Screening before collections",
-        "summary": "Before a hospital or its clinic sends an unpaid bill to collections, it must screen you for financial assistance and give you its financial assistance policy and an application. You can also ask for a screening at any time.",
+        "summary": "Before a hospital or its clinic sends an unpaid bill to collections, it must screen you for financial help. It must also give you its financial help policy and an application. You can ask for a screening at any time.",
         "citations": [
           {
             "title": "Oregon SB 605 (2025), enrolled, ORS 646A.677(3)-(4)",
@@ -98,7 +98,7 @@
       },
       {
         "title": "Automatic screening for hospital help",
-        "summary": "Hospitals must screen you for financial help without asking for paperwork, before sending a bill, if you are uninsured, on the Oregon Health Plan, or owe more than $1,500 for one hospital visit (this amount was raised from $500 in 2026). The screening can't hurt your credit.",
+        "summary": "Some patients must be screened for financial help before a bill is sent, without being asked for paperwork. This applies if you're uninsured, on the Oregon Health Plan, or owe more than $1,500 for one hospital visit. That amount was raised from $500 in 2026. The screening can't hurt your credit.",
         "citations": [
           {
             "title": "ORS 442.615 (presumptive eligibility screening)",
@@ -125,7 +125,7 @@
       },
       {
         "title": "Family members not responsible",
-        "summary": "A hospital, clinic or debt collector can't try to collect your medical debt from your child or another family member who isn't legally responsible for it.",
+        "summary": "A hospital, clinic or debt collector can't try to collect your medical debt from your child. The same goes for other family members who aren't legally responsible for it.",
         "citations": [
           {
             "title": "Oregon SB 605 (2025), enrolled, ORS 646A.677(9)",

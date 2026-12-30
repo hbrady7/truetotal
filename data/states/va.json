@@ -4,14 +4,14 @@
   "lastVerified": "2026-12-29",
   "surpriseBilling": {
     "stateLaw": "comprehensive",
-    "summary": "If you have a state-regulated health plan, out-of-network providers can't balance bill you for emergency care, or for surgery, anesthesia, pathology, radiology, lab or hospitalist services at an in-network facility. You owe only your in-network cost sharing, and a provider must refund any overpayment within 30 business days.",
+    "summary": "If you have a state-regulated health plan, out-of-network providers can't balance bill you for emergency care. The same goes for surgery, anesthesia, pathology, radiology, lab or hospitalist services at an in-network facility. You owe only your in-network cost sharing. A provider must refund any overpayment within 30 business days.",
     "citations": [
       { "title": "Va. Code 38.2-3445.01 (balance billing for certain services prohibited)", "url": "https://law.lis.virginia.gov/vacode/38.2-3445.01/", "checked": "2026-12-29" },
       { "title": "Va. Code 38.2-3438 (definitions)", "url": "https://law.lis.virginia.gov/vacode/38.2-3438/", "checked": "2026-12-29" }
     ],
     "groundAmbulance": {
       "protected": "no",
-      "summary": "Virginia's surprise billing law protects you for emergency care at the hospital, but not for ground ambulance rides. An out-of-network ambulance company may still balance bill you.",
+      "summary": "Virginia's surprise billing law protects you for emergency care at the hospital. It doesn't cover ground ambulance rides. An out-of-network ambulance company may still balance bill you.",
       "citations": [
         { "title": "Va. Code 38.2-3438 (emergency services means hospital emergency department care)", "url": "https://law.lis.virginia.gov/vacode/38.2-3438/", "checked": "2026-12-29" },
         { "title": "Va. Code 38.2-3407.9 (reimbursement for emergency medical services vehicle transportation)", "url": "https://law.lis.virginia.gov/vacode/38.2-3407.9/", "checked": "2026-12-29" }
@@ -20,10 +20,10 @@
   },
   "charityCare": {
     "stateLaw": "yes",
-    "summary": "Virginia hospitals must screen uninsured patients for Medicaid and financial help, post their charity care policies, and offer eligible uninsured patients a no-fee payment plan based on ability to pay. Facilities with a certificate of public need must also provide a set amount of charity care. State law doesn't set statewide income limits for free or discounted care.",
+    "summary": "Virginia hospitals must screen uninsured patients for Medicaid and financial help. They must post their charity care policies. They must offer eligible uninsured patients a payment plan with no fees, based on what they can pay. Facilities with a certificate of public need must also give a set amount of charity care. State law doesn't set income limits for free or discounted care.",
     "freeCareUpToFplPercent": null,
     "discountUpToFplPercent": null,
-    "appliesTo": "All hospitals (screening, notices, payment plans); facilities with certificate of public need charity care conditions",
+    "appliesTo": "All hospitals (screening, notices, payment plans), and facilities whose certificate of public need requires charity care",
     "citations": [
       { "title": "Va. Code 32.1-137.01 (posting of charity care policies)", "url": "https://law.lis.virginia.gov/vacode/32.1-137.01/", "checked": "2026-12-29" },
       { "title": "Va. Code 32.1-137.010 (financial assistance; payment plans)", "url": "https://law.lis.virginia.gov/vacode/32.1-137.010/", "checked": "2026-12-29" },
@@ -33,7 +33,7 @@
   "medicalDebt": {
     "creditReporting": {
       "status": "banned",
-      "summary": "Virginia hospitals and other licensed medical care facilities, licensed health professionals, ambulance (EMS) agencies, and medical debt collectors may not report any medical debt to credit bureaus.",
+      "summary": "Virginia hospitals and other licensed medical facilities can't report any medical debt to credit bureaus. Neither can licensed health professionals, ambulance (EMS) agencies or medical debt collectors.",
       "citations": [
         { "title": "Va. Code 59.1-444.4 (reporting of medical debt prohibited)", "url": "https://law.lis.virginia.gov/vacode/59.1-444.4/", "checked": "2026-12-29" }
       ]
@@ -41,7 +41,7 @@
     "interestCap": {
       "status": "capped",
       "maxAnnualPercent": 3,
-      "summary": "Hospitals, their clinics, large medical practices (at least $20 million a year in revenue) and medical debt buyers can't charge interest or late fees until 90 days after the final bill's due date, and then no more than 3% a year. Debt sold to a debt buyer is also capped at 3%.",
+      "summary": "Hospitals, their clinics, large medical practices (at least $20 million a year in revenue) and medical debt buyers can't charge interest or late fees until 90 days after the final bill's due date. After that, interest can't be more than 3% a year. Debt sold to a debt buyer is also capped at 3%.",
       "citations": [
         { "title": "Va. Code 59.1-612 (Medical Debt Protection Act; billing and collection rules)", "url": "https://law.lis.virginia.gov/vacode/59.1-612/", "checked": "2026-12-29" },
         { "title": "Va. Code 59.1-611 (definitions, including large health care facility)", "url": "https://law.lis.virginia.gov/vacodefull/title59.1/chapter59/", "checked": "2026-12-29" }
@@ -58,21 +58,21 @@
     "otherProtections": [
       {
         "title": "Limits on harsh collection actions",
-        "summary": "No medical provider or debt collector in Virginia may have you arrested, foreclose on your home, or put a lien on your personal property over medical debt, and wages can't be garnished if you qualify for the provider's financial help. Before suing or taking other serious steps, they must wait 120 days after the final bill's due date and give you 30 days' written notice.",
+        "summary": "In Virginia, no medical provider or debt collector may have you arrested over medical debt. They can't foreclose on your home or put a lien on your personal property. If you qualify for the provider's financial help, your wages can't be garnished. Before suing or taking other serious steps, they must wait 120 days after the final bill's due date. They must also give you 30 days' written notice.",
         "citations": [
           { "title": "Va. Code 59.1-612 (Medical Debt Protection Act)", "url": "https://law.lis.virginia.gov/vacode/59.1-612/", "checked": "2026-12-29" }
         ]
       },
       {
         "title": "Hospitals must check for financial help before collecting",
-        "summary": "A Virginia hospital can't sue, report or take other extraordinary collection steps against you until it has made reasonable efforts to see whether you qualify for Medicaid or its financial assistance. Uninsured patients who qualify must be offered a payment plan with no fees, and can renegotiate it.",
+        "summary": "A Virginia hospital must make a reasonable effort to see if you qualify for Medicaid or its financial help. Until it does, it can't sue you, report you or take other serious steps to collect. Uninsured patients who qualify must be offered a payment plan with no fees. They can also renegotiate the plan.",
         "citations": [
           { "title": "Va. Code 32.1-137.010 (financial assistance; payment plans)", "url": "https://law.lis.virginia.gov/vacode/32.1-137.010/", "checked": "2026-12-29" }
         ]
       },
       {
         "title": "Refunds of overpayments",
-        "summary": "If you paid more than you owed after financial assistance from a large health care facility, the facility or its debt collector must refund the extra within 60 days after the overpayment is found.",
+        "summary": "If financial help from a large health care facility means you paid more than you owed, the facility or its debt collector must refund the extra. It must do so within 60 days after the overpayment is found.",
         "citations": [
           { "title": "Va. Code 59.1-612(G)", "url": "https://law.lis.virginia.gov/vacode/59.1-612/", "checked": "2026-12-29" }
         ]

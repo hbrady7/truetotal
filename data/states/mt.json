@@ -4,7 +4,7 @@
   "lastVerified": "2026-12-28",
   "surpriseBilling": {
     "stateLaw": "none",
-    "summary": "We found no Montana law that stops out-of-network providers from balance billing you beyond the federal No Surprises Act. State law does require state-regulated insurers to charge only in-network cost sharing for out-of-network emergency care.",
+    "summary": "Beyond the federal No Surprises Act, we found no Montana law that stops out-of-network providers from balance billing you. State law does require state-regulated insurers to charge only in-network cost sharing for out-of-network emergency care.",
     "citations": [
       {
         "title": "MCA 33-32-215 (emergency services; in-network cost sharing)",
@@ -19,7 +19,7 @@
     ],
     "groundAmbulance": {
       "protected": "partial",
-      "summary": "Montana doesn't ban ground ambulance balance bills, but it limits credit damage. A Montana-licensed ambulance service can't report an unpaid ambulance bill to credit bureaus once your insurer has paid its share. If you're uninsured, the same rule applies after you've paid toward the bill and filed a complaint with the Attorney General that the charges aren't usual and customary.",
+      "summary": "Montana doesn't ban ground ambulance balance bills, but it limits harm to your credit. A Montana-licensed ambulance service can't report an unpaid ambulance bill to credit bureaus once your insurer has paid its share. If you're uninsured, the same rule applies after two steps. You must have paid toward the bill and filed a complaint with the Attorney General that the charges aren't usual and customary.",
       "citations": [
         {
           "title": "MCA 30-14-2602 (ambulance bills; no credit reporting)",
@@ -31,7 +31,7 @@
   },
   "charityCare": {
     "stateLaw": "no",
-    "summary": "We found no Montana law that requires hospitals to give free or discounted care based on income. Many hospitals still have financial assistance programs, so ask the hospital for its policy and an application.",
+    "summary": "We found no Montana law that requires hospitals to give free or discounted care based on income. A hospital may still have its own financial help program, so ask for its policy and an application.",
     "freeCareUpToFplPercent": null,
     "discountUpToFplPercent": null,
     "appliesTo": null,
@@ -40,7 +40,7 @@
   "medicalDebt": {
     "creditReporting": {
       "status": "limited",
-      "summary": "Montana has no general ban on medical debt in credit reports. The only limit we found is for ambulance bills: a licensed ambulance service, or its collection agency, can't report an unpaid balance once your insurer has paid (or, if you're uninsured, after you've paid toward it and complained to the Attorney General).",
+      "summary": "Montana has no general ban on medical debt in credit reports. The only limit we found is for ambulance bills. A licensed ambulance service, or its collection agency, can't report an unpaid balance once your insurer has paid. If you're uninsured, the rule applies after you've paid toward it and complained to the Attorney General.",
       "citations": [
         {
           "title": "MCA 30-14-2602 (ambulance bills; no credit reporting)",
@@ -58,7 +58,7 @@
     "statuteOfLimitations": {
       "years": 6,
       "basis": "written contract (MCA 27-2-202(1)); 5 years for a contract or account not in writing (27-2-202(2))",
-      "summary": "A creditor generally has 6 years to sue over a written contract, and 5 years for a contract or account that wasn't in writing.",
+      "summary": "A creditor generally has 6 years to sue over a written contract. It has 5 years for a contract or account that wasn't in writing.",
       "citations": [
         {
           "title": "MCA 27-2-202 (actions based on contract or other obligation), MCA 2025",
@@ -71,7 +71,7 @@
   },
   "facilityFees": {
     "status": "none",
-    "summary": "We found no Montana law in effect that limits hospital facility fees for clinic or telehealth visits.",
+    "summary": "We found no Montana law in effect that limits hospital facility fees. That includes fees for clinic and telehealth visits.",
     "citations": []
   },
   "complaints": {

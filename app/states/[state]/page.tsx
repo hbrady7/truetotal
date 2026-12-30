@@ -127,7 +127,7 @@ export default async function StatePage({ params }: Props) {
           {data.charityCare.appliesTo ? <p className="text-sm text-ink-soft">Applies to: {data.charityCare.appliesTo}</p> : null}
           <Citations items={data.charityCare.citations} />
           <p>
-            Nonprofit hospitals everywhere must also follow federal financial assistance rules. See if you might qualify with our{" "}
+            In every state, nonprofit hospitals must also follow federal rules on financial help. See if you might qualify with our{" "}
             <Link href="/tools/financial-help">financial help screener</Link>.
           </p>
         </Section>
@@ -135,8 +135,8 @@ export default async function StatePage({ params }: Props) {
         <Section id="credit" title="Medical debt on credit reports" status={CREDIT[credit.status]} summary={credit.summary}>
           {credit.status === "banned" || credit.status === "limited" ? (
             <p>
-              In October 2025 the federal Consumer Financial Protection Bureau said it believes federal law overrides state laws like this one. That
-              view isn&apos;t binding and courts will decide, so mention the state law if you dispute a report.
+              In October 2025 the Consumer Financial Protection Bureau said it believes federal law overrides state laws like this one. That view
+              isn&apos;t binding, and courts will decide. So mention the state law if you dispute a report.
             </p>
           ) : null}
           <Citations items={credit.status === "banned" || credit.status === "limited" ? [...credit.citations, SOURCES.fcraPreemption2025] : credit.citations} />
@@ -175,7 +175,7 @@ export default async function StatePage({ params }: Props) {
         <section aria-labelledby="complain">
           <h2 id="complain">Where to complain in {data.name}</h2>
           <p>If a billing office or insurer won&apos;t fix a problem, these state offices take complaints. Filing is free.</p>
-          <ul>
+          <ul data-citations>
             {contacts.map((c) => (
               <li key={c.url}>
                 <a href={c.url} rel="noreferrer">

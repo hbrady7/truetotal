@@ -4,14 +4,14 @@
   "lastVerified": "2026-12-28",
   "surpriseBilling": {
     "stateLaw": "partial",
-    "summary": "If you have a state-regulated health insurance policy and you sign your benefits over to an out-of-network provider (an assignment of benefits), your insurer must pay the provider directly, and that payment counts as payment in full. The provider can't bill you more than your deductible, coinsurance or copay. If the provider doesn't accept the assignment, this protection may not apply.",
+    "summary": "This applies if you have a state-regulated health insurance policy. If you sign your benefits over to an out-of-network provider (an assignment of benefits), your insurer must pay the provider directly. That payment counts as payment in full. The provider can't bill you more than your deductible, coinsurance or copay. If the provider doesn't accept the assignment, this protection may not apply.",
     "citations": [
       { "title": "Mississippi HB 374 (2013), amending Miss. Code 83-9-5 (as signed)", "url": "https://billstatus.ls.state.ms.us/documents/2013/html/HB/0300-0399/HB0374SG.htm", "checked": "2026-12-28" },
       { "title": "Mississippi Insurance Department, Health Insurance 101 and Balance Billing", "url": "https://www.mid.ms.gov/healthcare/questionsanswers/TopicTwo.pdf", "checked": "2026-12-28" }
     ],
     "groundAmbulance": {
       "protected": "yes",
-      "summary": "If you have a state-regulated health insurance policy, your insurer must pay an out-of-network ground ambulance at least a set minimum rate, and that payment counts as payment in full. You owe only your copay, coinsurance or deductible. This rule took effect July 1, 2024 and is set to end June 30, 2028 unless lawmakers extend it.",
+      "summary": "If you have a state-regulated health insurance policy, your insurer must pay an out-of-network ground ambulance at least a set minimum rate. That payment counts as payment in full. You owe only your copay, coinsurance or deductible. This rule took effect July 1, 2024. It's set to end June 30, 2028, unless lawmakers extend it.",
       "citations": [
         { "title": "Mississippi HB 1489 (2024), section 2 (as sent to Governor)", "url": "https://billstatus.ls.state.ms.us/documents/2024/html/HB/1400-1499/HB1489SG.htm", "checked": "2026-12-28" },
         { "title": "Mississippi Legislature, HB 1489 (2024) history (approved by Governor May 2, 2024)", "url": "https://billstatus.ls.state.ms.us/2024/pdf/history/HB/HB1489.xml", "checked": "2026-12-28" }

@@ -4,17 +4,17 @@
   "lastVerified": "2026-12-28",
   "surpriseBilling": {
     "stateLaw": "none",
-    "summary": "We found no Hawaii law that protects you from surprise out-of-network bills beyond the federal No Surprises Act. The federal law still protects most people with insurance for emergency care and for out-of-network doctors at in-network facilities.",
+    "summary": "Beyond the federal No Surprises Act, we found no Hawaii law that protects you from surprise out-of-network bills. The federal law still protects most people with insurance for emergency care. It also covers out-of-network doctors at in-network facilities.",
     "citations": [],
     "groundAmbulance": {
       "protected": "no",
-      "summary": "We found no Hawaii law that protects you from balance bills for ground ambulance rides, and the federal No Surprises Act doesn't cover them.",
+      "summary": "We found no Hawaii law that protects you from balance bills for ground ambulance rides. The federal No Surprises Act doesn't cover them either.",
       "citations": []
     }
   },
   "charityCare": {
     "stateLaw": "no",
-    "summary": "We found no Hawaii law that requires hospitals to give free or discounted care based on income. Many hospitals still have financial assistance programs, so ask the hospital for its policy and an application.",
+    "summary": "We found no Hawaii law that requires hospitals to give free or discounted care based on income. A hospital may still have its own financial help program, so ask for its policy and an application.",
     "freeCareUpToFplPercent": null,
     "discountUpToFplPercent": null,
     "appliesTo": null,
@@ -41,7 +41,7 @@
     "statuteOfLimitations": {
       "years": 6,
       "basis": "debt founded on any contract, obligation or liability (HRS § 657-1(1))",
-      "summary": "A creditor generally has 6 years to sue to collect a debt based on a contract, whether or not it was written down.",
+      "summary": "A creditor generally has 6 years to sue over a debt based on a contract, whether or not it was written down.",
       "citations": [
         {
           "title": "HRS § 657-1 (six-year limitation)",
@@ -53,7 +53,7 @@
     "otherProtections": [
       {
         "title": "State medical debt relief program (2026)",
-        "summary": "A 2026 law lets the state Office of Wellness and Resilience buy and forgive medical debt for residents with household income up to 400% of the federal poverty level, or income under $100,000 with medical debt of at least 5% of income, as funds allow. It got $500,000 for 2026-2027.",
+        "summary": "A 2026 law lets the state Office of Wellness and Resilience buy and forgive medical debt, as funds allow. It's for residents with household income up to 400% of the federal poverty level. It's also for those with income under $100,000 whose medical debt is at least 5% of income. The program got $500,000 for 2026-2027.",
         "citations": [
           {
             "title": "Session Laws of Hawaii 2026, Act 220 (SB 3025, medical debt acquisition and forgiveness program)",
@@ -66,7 +66,7 @@
   },
   "facilityFees": {
     "status": "none",
-    "summary": "We found no Hawaii law in effect that limits hospital facility fees for clinic or telehealth visits.",
+    "summary": "We found no Hawaii law in effect that limits hospital facility fees. That includes fees for clinic and telehealth visits.",
     "citations": []
   },
   "complaints": {

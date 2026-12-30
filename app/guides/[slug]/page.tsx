@@ -108,7 +108,7 @@ export default async function GuidePage({ params }: Props) {
 
         <section aria-labelledby="sources">
           <h2 id="sources">Sources</h2>
-          <ul>
+          <ul data-citations>
             {sources.map((s) => (
               <li key={s.url + s.title}>
                 <a href={s.url} rel="noreferrer">

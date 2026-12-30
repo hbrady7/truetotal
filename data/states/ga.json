@@ -4,13 +4,13 @@
   "lastVerified": "2026-12-28",
   "surpriseBilling": {
     "stateLaw": "comprehensive",
-    "summary": "If you have a state-regulated health plan, including Georgia's state employee plans, out-of-network doctors and hospitals can't bill you more than your in-network copay, coinsurance or deductible for emergency care. The same goes for surprise bills from out-of-network doctors at in-network hospitals, unless you agreed ahead of time, in writing and verbally, after getting a cost estimate.",
+    "summary": "This applies if you have a state-regulated health plan, including Georgia's state employee plans. Out-of-network doctors and hospitals can't bill you more than your in-network copay, coinsurance or deductible for emergency care. The same goes for surprise bills from out-of-network doctors at in-network hospitals. The exception is if you agreed ahead of time, in writing and out loud, after getting a cost estimate.",
     "citations": [
       { "title": "Georgia HB 888 (2020), Surprise Billing Consumer Protection Act, O.C.G.A. 33-20E-4 and 33-20E-5 (as passed and signed)", "url": "https://gov.georgia.gov/document/2020-signed-legislation/hb-888/download", "checked": "2026-12-28" }
     ],
     "groundAmbulance": {
       "protected": "no",
-      "summary": "Right now, Georgia law does not protect you from ground ambulance balance bills. A new law starts January 1, 2027: for emergency rides requested by a first responder, such as 911 crews or police, the ambulance must accept your state-regulated plan's payment and you will owe only your in-network copay, coinsurance or deductible.",
+      "summary": "Right now, Georgia law doesn't protect you from ground ambulance balance bills. A new law starts January 1, 2027. It covers emergency rides requested by a first responder, such as 911 crews or police. The ambulance must accept your state-regulated plan's payment. You'll owe only your in-network copay, coinsurance or deductible.",
       "citations": [
         { "title": "Georgia HB 506 (2026), amending O.C.G.A. 33-20E-23, effective Jan. 1, 2027 (as passed and signed)", "url": "https://gov.georgia.gov/document/2026-signed-legislation/hb-506/download", "checked": "2026-12-28" },
         { "title": "Office of the Governor, 2026 Signed Legislation", "url": "https://gov.georgia.gov/executive-action/legislation/signed-legislation/2026", "checked": "2026-12-28" },
@@ -20,7 +20,7 @@
   },
   "charityCare": {
     "stateLaw": "unknown",
-    "summary": "We couldn't confirm from an official source we could open whether Georgia law requires hospitals to give free or discounted care. Ask your hospital about its financial help policy and whether it gets money from Georgia's Indigent Care Trust Fund.",
+    "summary": "We couldn't confirm from an official source we could open whether Georgia law requires hospitals to give free or discounted care. Ask your hospital about its financial help policy. Also ask whether it gets money from Georgia's Indigent Care Trust Fund.",
     "freeCareUpToFplPercent": null,
     "discountUpToFplPercent": null,
     "appliesTo": null,
