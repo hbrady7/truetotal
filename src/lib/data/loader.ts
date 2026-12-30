@@ -26,7 +26,13 @@ type ZipState = { zip3: Record<string, string>; zip5: Record<string, string> };
 export type HospitalRow = [string, string, string, string, string, string, number];
 
 export const browserFetcher: Fetcher = async (path) => {
-  const response = await fetch(path);
+  let response: Response;
+  try {
+    response = await fetch(path);
+  } catch {
+    // Offline (and not cached): the checks that need this file are skipped.
+    return null;
+  }
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`Couldn't load ${path} (${response.status})`);
   return response.json();

@@ -9,6 +9,7 @@ import { checkPhotosOnDevice, ReadError, readPdfOnDevice, readPhotosOnDevice, re
 import type { PhotoQuality } from "@/lib/reader/ocr";
 import type { PageText } from "@/lib/reader/types";
 import type { NextStep } from "@/lib/rules/types";
+import { loadPdf, loadReport } from "@/lib/letters/lazy";
 import { defaultCaseName } from "@/lib/storage/names";
 import { AddStep } from "./add-step";
 import { SavePanel, UnlockCard } from "./save-panel";
@@ -25,10 +26,16 @@ function StepLoading() {
 }
 
 // Later steps load only when needed, so the checker opens quickly on phones.
-const ReviewStep = dynamic(() => import("./review-step").then((m) => m.ReviewStep), { loading: () => <StepLoading /> });
-const ActStep = dynamic(() => import("./act-step").then((m) => m.ActStep), { loading: () => <StepLoading /> });
-const QuestionsStep = dynamic(() => import("./questions-step").then((m) => m.QuestionsStep), { loading: () => <StepLoading /> });
-const ResultsStep = dynamic(() => import("./results-step").then((m) => m.ResultsStep), { loading: () => <StepLoading /> });
+// One import site per step: the bundler makes a separate loader for each place a module is imported,
+// so the step itself, the preloading and the offline warm-up all use these same functions.
+const loadReview = () => import("./review-step");
+const loadQuestions = () => import("./questions-step");
+const loadResults = () => import("./results-step");
+const loadAct = () => import("./act-step");
+const ReviewStep = dynamic(() => loadReview().then((m) => m.ReviewStep), { loading: () => <StepLoading /> });
+const ActStep = dynamic(() => loadAct().then((m) => m.ActStep), { loading: () => <StepLoading /> });
+const QuestionsStep = dynamic(() => loadQuestions().then((m) => m.QuestionsStep), { loading: () => <StepLoading /> });
+const ResultsStep = dynamic(() => loadResults().then((m) => m.ResultsStep), { loading: () => <StepLoading /> });
 
 const isPdf = (file: File) => file.type === "application/pdf" || /\.pdf$/i.test(file.name);
 const isPhoto = (file: File) => file.type.startsWith("image/") || /\.(jpe?g|png|webp|heic|heif|gif|bmp|tiff?)$/i.test(file.name);
@@ -89,6 +96,31 @@ export function Checker() {
     headingRef.current?.focus();
     window.scrollTo({ top: 0 });
   }, [state.step]);
+
+  // When the browser is idle, get ready to work offline: the later steps' code, the reader and pdf.js.
+  useEffect(() => {
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (process.env.NODE_ENV !== "production" || saveData || !("serviceWorker" in navigator)) return;
+    const prepare = () => {
+      // Fetch the later steps' code first, so the list of files to keep includes it.
+      void Promise.all([
+        loadReview(),
+        loadQuestions(),
+        loadResults(),
+        loadAct(),
+        loadPdf(),
+        loadReport(),
+      ])
+        .catch(() => undefined)
+        .then(() => import("@/lib/reader/client"))
+        .then(({ prepareForOffline }) => prepareForOffline())
+        .catch(() => undefined);
+    };
+    // Safari has no requestIdleCallback.
+    const hasIdle = "requestIdleCallback" in window;
+    const handle = hasIdle ? window.requestIdleCallback(prepare, { timeout: 8000 }) : window.setTimeout(prepare, 4000);
+    return () => (hasIdle ? window.cancelIdleCallback(handle) : window.clearTimeout(handle));
+  }, []);
 
   // Offer the Claude reader only if the site has it turned on.
   useEffect(() => {
@@ -304,10 +336,10 @@ export function Checker() {
 
   // Fetch the next step's code while the person is busy with this one.
   useEffect(() => {
-    if (reading || state.documents.length > 0) void import("./review-step");
-    if (state.step === "review") void import("./questions-step");
-    if (state.step === "review" || state.step === "questions") void import("./results-step");
-    if (state.step === "results") void import("./act-step");
+    if (reading || state.documents.length > 0) void loadReview();
+    if (state.step === "review") void loadQuestions();
+    if (state.step === "review" || state.step === "questions") void loadResults();
+    if (state.step === "results") void loadAct();
   }, [reading, state.documents.length, state.step]);
 
   // Read ?sample=1 in the browser, so the page itself can be fully prerendered.

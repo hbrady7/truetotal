@@ -32,9 +32,9 @@ export const fap03: Rule = {
           title: "Ask if you can be approved without a full application",
           summary:
             c.answers.assistance === "approved"
-              ? "You told us you were approved for financial help before. Nonprofit hospitals are allowed to use an earlier approval for new bills."
-              : "Nonprofit hospitals are allowed to decide you qualify using information from other sources, or an earlier approval, without a full application.",
-          why: "This is called presumptive eligibility. Hospitals don't have to offer it, but many do. Ask the billing office whether they can check your eligibility this way.",
+              ? "You told us you were approved for financial help before. Nonprofit hospitals may use an earlier approval for new bills."
+              : "Nonprofit hospitals may decide you qualify from other information, or an earlier approval, without a full application.",
+          why: "This is called presumptive eligibility. Hospitals don't have to do it. Ask the billing office if they can check this way.",
           confidence: "good_to_know",
           confidenceReason: "This depends on the hospital's own policy.",
           evidence: bills.map((b) => ({ docId: b.id, lineIds: [] })),

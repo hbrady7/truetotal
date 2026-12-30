@@ -2,7 +2,7 @@
 // Copies the browser files the on-device reader needs from node_modules into
 // public/, under versioned folders, so nothing is ever loaded from a CDN.
 // Runs before `next dev` and `next build`. The output is not committed.
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 function version(pkg) {
@@ -31,6 +31,15 @@ if (!existsSync(path.join(pdfjsOut, "pdf.worker.min.mjs"))) {
     ...wasm.map((f) => [path.join(src, "wasm", f), path.join("wasm", f)]),
   ]);
   console.log(`Copied pdf.js ${pdfjsVersion} assets to ${pdfjsOut}`);
+}
+// The list of pdf.js files, so the checker can ask the service worker to keep them for offline use.
+const pdfjsList = path.join(pdfjsOut, "files.json");
+if (!existsSync(pdfjsList)) {
+  const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]));
+  const files = walk(pdfjsOut)
+    .filter((f) => !f.endsWith("LICENSE") && !f.endsWith("files.json"))
+    .map((f) => `/${path.relative("public", f).split(path.sep).join("/")}`);
+  writeFileSync(pdfjsList, JSON.stringify(files));
 }
 
 // tesseract.js: its worker, the LSTM-only WebAssembly cores (with and without SIMD) and the

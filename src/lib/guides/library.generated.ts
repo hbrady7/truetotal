@@ -911,7 +911,7 @@ export const GUIDES: Guide[] = [
     "category": "debt",
     "summary": [
       "The big credit bureaus have said paid medical debt, medical debt under $500, and medical debt less than a year old don't go on credit reports.",
-      "A 2024 federal rule to remove more medical debt was struck down by a court in July 2025.",
+      "A 2025 federal rule to remove more medical debt was struck down by a court in July 2025.",
       "Some states ban or limit reporting medical debt. You can dispute errors with the credit bureaus."
     ],
     "deadlines": [],
@@ -955,7 +955,7 @@ export const GUIDES: Guide[] = [
       },
       {
         "type": "p",
-        "text": "In 2024 the Consumer Financial Protection Bureau made a rule to keep most medical debt off credit reports. A court struck it down on July 11, 2025, so it doesn't apply."
+        "text": "In January 2025 the Consumer Financial Protection Bureau finished a rule to keep most medical debt off credit reports. A court struck it down on July 11, 2025, so it doesn't apply."
       },
       {
         "type": "h2",

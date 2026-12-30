@@ -3,6 +3,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { formatLongDate } from "@/lib/dates";
 import { caseValues } from "@/lib/letters/context";
+import { loadPdf, loadReport } from "@/lib/letters/lazy";
 import { buildIcs, type Reminder } from "@/lib/letters/ics";
 import { letterById, SCRIPTS, scriptById } from "@/lib/letters/library";
 import { buildPlan, type PlanStep } from "@/lib/letters/plan";
@@ -26,7 +27,7 @@ function reminderFor(step: PlanStep, provider: string | undefined): Reminder {
 }
 
 async function downloadIcs(reminders: Reminder[], name: string) {
-  const { downloadBytes } = await import("@/lib/letters/pdf");
+  const { downloadBytes } = await loadPdf();
   downloadBytes(buildIcs(reminders), name, "text/calendar");
 }
 
@@ -118,7 +119,7 @@ export function ActStep({
 
   const downloadReport = async () => {
     if (!result) return;
-    const [{ renderPdf, downloadBytes }, { reportBlocks }] = await Promise.all([import("@/lib/letters/pdf"), import("@/lib/letters/report")]);
+    const [{ renderPdf, downloadBytes }, { reportBlocks }] = await Promise.all([loadPdf(), loadReport()]);
     downloadBytes(await renderPdf(reportBlocks(documents, result.findings, result.prices), { title: "Bill check report", footer: "TrueTotal: possible issues, not legal or medical advice." }), "bill-check-report.pdf", "application/pdf");
     setStatus("Downloaded the report.");
     onEvent?.("report", "Downloaded the bill check report");

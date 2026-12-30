@@ -5,7 +5,7 @@
  * page's own storage and are never fetched from the network.
  * Bump VERSION when this file's caching logic changes.
  */
-const VERSION = "1";
+const VERSION = "2";
 const PAGE_CACHE = `tt-pages-v${VERSION}`;
 const STATIC_CACHE = `tt-static-v${VERSION}`;
 const SHELL_PAGES = ["/", "/check", "/offline"];
@@ -56,13 +56,17 @@ self.addEventListener("message", (event) => {
   // The checker can ask us to keep extra files (reader code, OCR data) for offline use.
   if (event.data && event.data.type === "cache-urls" && Array.isArray(event.data.urls)) {
     event.waitUntil(
-      caches.open(STATIC_CACHE).then((cache) =>
-        Promise.all(
-          event.data.urls
-            .filter((url) => typeof url === "string" && url.startsWith("/") && !url.startsWith("/api/"))
-            .map((url) => cache.match(url).then((hit) => hit || cache.add(url).catch(() => undefined))),
-        ),
-      ),
+      caches
+        .open(STATIC_CACHE)
+        .then((cache) =>
+          Promise.all(
+            event.data.urls
+              .filter((url) => typeof url === "string" && url.startsWith("/") && !url.startsWith("/api/"))
+              .map((url) => cache.match(url).then((hit) => hit || cache.add(url).catch(() => undefined))),
+          ),
+        )
+        // Tell the page it can now work offline.
+        .then(() => event.source && event.source.postMessage({ type: "cached" })),
     );
   }
 });

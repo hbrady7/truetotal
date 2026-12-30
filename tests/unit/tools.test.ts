@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { fleschKincaidGrade } from "@/lib/letters/readability";
 import { codeKind, CPT_FAMILIES, describeCode, revenueCategory } from "@/lib/codes/describe";
 import { searchCpt } from "@/lib/codes/lookup";
 import type { Hospital, PovertyGuidelines } from "@/lib/rules/types";
@@ -136,5 +137,29 @@ describe("financial help screener", () => {
     const forProfit = screenFinancialHelp({ householdSize: 1, annualIncomeCents: 9_000_000 }, poverty, null, hospital("prop"));
     expect(forProfit.nonprofit).toBe(false);
     expect(forProfit.points.join(" ")).not.toMatch(/Medicaid/);
+  });
+});
+
+describe("tool answers", () => {
+  it("read at an 8th-grade level or below", () => {
+    const ohio = loadState("oh");
+    const answers: Parameters<typeof screenSurpriseBill>[0][] = [
+      { coverage: "job_or_marketplace", situation: "emergency" },
+      { coverage: "job_or_marketplace", situation: "air_ambulance" },
+      { coverage: "job_or_marketplace", situation: "in_network_facility", ancillary: "yes" },
+      { coverage: "job_or_marketplace", situation: "in_network_facility", signedConsent: "yes" },
+      { coverage: "job_or_marketplace", situation: "in_network_facility" },
+      { coverage: "job_or_marketplace", situation: "ground_ambulance" },
+      { coverage: "job_or_marketplace", situation: "other" },
+      { coverage: "none", situation: "emergency" },
+      { coverage: "government", situation: "emergency" },
+    ];
+    for (const a of answers) {
+      const r = screenSurpriseBill(a, ohio)!;
+      expect(fleschKincaidGrade([`${r.headline}.`, ...r.points].join("\n")), `${a.situation} ${a.coverage}`).toBeLessThanOrEqual(8);
+    }
+    const poverty = JSON.parse(readFileSync("public/data/poverty/2026.json", "utf8")) as PovertyGuidelines;
+    const f = screenFinancialHelp({ householdSize: 3, annualIncomeCents: 2_500_000, state: "OH" }, poverty, ohio, null);
+    expect(fleschKincaidGrade(f.points.join("\n"))).toBeLessThanOrEqual(8);
   });
 });

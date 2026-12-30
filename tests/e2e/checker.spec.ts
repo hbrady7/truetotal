@@ -25,6 +25,11 @@ test("the sample bill link loads the made-up bill", async ({ page }) => {
   await page.goto("/check?sample=1");
   await expect(page.getByRole("heading", { level: 1, name: "Check what we read" })).toBeVisible({ timeout: 30_000 });
   await expect(lines(page)).toHaveCount(12);
+  // Each charge explains its code in our own words and links to Medicare's price.
+  const er = lines(page).filter({ hasText: "ER VISIT LEVEL 4" });
+  await expect(er).toContainText("What this is: Emergency room visit, level 4 of 5");
+  await expect(er).toContainText("Department: Emergency room");
+  await expect(er.getByRole("link", { name: /Medicare price/ })).toHaveAttribute("href", "/tools/codes?code=99284");
 });
 
 test("editing a line updates the totals check, and a deleted line can be restored", async ({ page }) => {

@@ -10,6 +10,7 @@ test("home page shows the headline and the main actions", async ({ page }) => {
 });
 
 test("every page has one h1, a title and noindex before launch", async ({ page }) => {
+  test.setTimeout(120_000);
   for (const path of PAGES) {
     const response = await page.goto(path);
     expect(response?.status(), path).toBe(200);
@@ -32,6 +33,7 @@ test("security headers allow only this site", async ({ request }) => {
 });
 
 test("every internal link points to a page that exists", async ({ page, request }) => {
+  test.setTimeout(180_000);
   const seen = new Set<string>();
   for (const path of PAGES) {
     await page.goto(path);

@@ -4,7 +4,7 @@ title: Medical debt and your credit report
 description: Which medical debts can show up on a credit report, and how to fix errors.
 category: debt
 summary: The big credit bureaus have said paid medical debt, medical debt under $500, and medical debt less than a year old don't go on credit reports.
-summary: A 2024 federal rule to remove more medical debt was struck down by a court in July 2025.
+summary: A 2025 federal rule to remove more medical debt was struck down by a court in July 2025.
 summary: Some states ban or limit reporting medical debt. You can dispute errors with the credit bureaus.
 source: creditBureauPolicy
 source: medicalDebtRuleVacated
@@ -25,7 +25,7 @@ The three big credit bureaus have said they don't include:
 
 ## The federal rule that ended
 
-In 2024 the Consumer Financial Protection Bureau made a rule to keep most medical debt off credit reports. A court struck it down on July 11, 2025, so it doesn't apply.
+In January 2025 the Consumer Financial Protection Bureau finished a rule to keep most medical debt off credit reports. A court struck it down on July 11, 2025, so it doesn't apply.
 
 ## State laws
 

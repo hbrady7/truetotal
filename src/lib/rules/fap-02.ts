@@ -31,8 +31,8 @@ export const fap02: Rule = {
             ruleId: "FAP-02",
             ruleVersion: "1.0.0",
             title: "Ask the hospital about financial assistance",
-            summary: "Many hospitals offer free or lower-cost care to people who can't afford their bills. Nonprofit hospitals must have a written financial assistance policy.",
-            why: "If this is a nonprofit hospital, you have at least 240 days from the first bill after you left the hospital to apply, and applying pauses serious collection actions like credit reporting or lawsuits. Choose the hospital in the questions to see if it's nonprofit.",
+            summary: "Many hospitals give free or lower-cost care to people who can't afford their bills. Nonprofit hospitals must have a written policy for this.",
+            why: "If this is a nonprofit hospital, you have at least 240 days from the first bill after you left to apply. Once you apply, it must stop serious steps to collect, like lawsuits, until it decides. Pick the hospital in the questions to see if it's a nonprofit.",
             confidence: "good_to_know",
             confidenceReason: "We don't know yet which hospital sent this bill.",
             evidence,
@@ -54,13 +54,13 @@ export const fap02: Rule = {
           ruleVersion: "1.0.0",
           dataVersions: [`hospitals ${data.versions.hospitals ?? ""}`.trim()],
           title: "You have at least 240 days to apply for financial help",
-          summary: `Medicare's hospital list shows ${data.hospital!.name} as a nonprofit hospital. Nonprofit hospitals must accept applications for financial help for at least 240 days after the first bill they send after your care.${
+          summary: `Medicare's hospital list shows ${data.hospital!.name} as a nonprofit hospital. Nonprofit hospitals must take applications for help for at least 240 days after the first bill they send after your care.${
             deadline ? ` Based on ${first!.fromAnswer ? "the date you got your first bill" : "the date on this bill"}, apply by ${formatLongDate(deadline)}.` : ""
           }`,
-          why: "If you apply in this window, the hospital must pause serious collection actions, like reporting you to credit bureaus or suing, until it decides.",
+          why: "If you apply in this time, the hospital must stop serious steps to collect until it decides. That includes credit reporting and suing.",
           confidence: "your_rights",
           confidenceReason: first?.fromAnswer
-            ? "The rule applies to nonprofit hospitals that are tax-exempt charities, which is most hospitals listed as nonprofit."
+            ? "The rule applies to nonprofit hospitals that are tax-exempt charities."
             : "We used the date on this bill. If you got an earlier bill, the window started then, but it's always at least 240 days.",
           evidence,
           impactExplanation: "Not counted as savings.",

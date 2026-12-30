@@ -1,3 +1,4 @@
+import { fleschKincaidGrade } from "@/lib/letters/readability";
 import { describe, expect, it, vi } from "vitest";
 import { ncciActiveOn, parseNcciRecord } from "@/lib/data/loader";
 import type { BillLine, CaseDocument } from "@/lib/model";
@@ -77,8 +78,13 @@ function data(extra: Partial<RuleData> = {}): RuleData {
   };
 }
 
-const run = (rule: { run: (ctx: never) => unknown }, docs: CaseDocument[], answers: Answers = {}, d = data()) =>
-  rule.run({ case: { documents: docs, answers }, data: d, today: "2026-12-28" } as never) as ReturnType<typeof dup01.run>;
+/** Every finding the tests produce, to check the reading level of what people see. */
+const produced: { ruleId: string; title: string; summary: string; why: string }[] = [];
+const run = (rule: { run: (ctx: never) => unknown }, docs: CaseDocument[], answers: Answers = {}, d = data()) => {
+  const findings = rule.run({ case: { documents: docs, answers }, data: d, today: "2026-12-28" } as never) as ReturnType<typeof dup01.run>;
+  produced.push(...findings);
+  return findings;
+};
 
 describe("bill setting", () => {
   it("tells inpatient, hospital outpatient and professional bills apart", () => {
@@ -364,5 +370,14 @@ describe("more rule edge cases", () => {
     }
     const summary = summarize([], [doc([line()])]);
     expect(summary).toEqual({ likelyCents: 0, worthAskingCents: 0, capped: false, counts: { likely: 0, worthAsking: 0, rights: 0, other: 0 } });
+  });
+});
+
+describe("finding text for the core rules", () => {
+  it("reads at an 8th-grade level or below for each rule", () => {
+    const byRule = new Map<string, string[]>();
+    for (const f of produced) byRule.set(f.ruleId, [...(byRule.get(f.ruleId) ?? []), `${f.title}.`, f.summary, f.why]);
+    expect(byRule.size).toBeGreaterThan(5);
+    for (const [rule, texts] of byRule) expect(fleschKincaidGrade([...new Set(texts)].join("\n")), rule).toBeLessThanOrEqual(8);
   });
 });

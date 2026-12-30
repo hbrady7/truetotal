@@ -1,5 +1,6 @@
 "use client";
 
+import { loadPdf } from "@/lib/letters/lazy";
 import { useId, useState } from "react";
 import { FIELDS, FLAGS, isFlagKey, isListKey, LISTS, type FieldKey } from "@/lib/letters/fields";
 import { LETTERS, letterById, MAILING_TIPS } from "@/lib/letters/library";
@@ -84,7 +85,7 @@ export function LetterBuilder({
   };
 
   const download = async () => {
-    const { letterPdf, downloadBytes } = await import("@/lib/letters/pdf");
+    const { letterPdf, downloadBytes } = await loadPdf();
     downloadBytes(await letterPdf(doc.title, text), `${doc.id}.pdf`, "application/pdf");
     setStatus("Downloaded the PDF.");
     onUsed?.("downloaded", doc.title);

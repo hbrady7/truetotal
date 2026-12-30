@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { fleschKincaidGrade } from "@/lib/letters/readability";
 import { loadHospitalList, loadRuleData, stateForZip, type Fetcher, type HospitalRow } from "@/lib/data/loader";
 import type { BillLine, CaseDocument, Eob } from "@/lib/model";
 import { agb01 } from "@/lib/rules/agb-01";
@@ -140,8 +141,13 @@ function data(p: Partial<RuleData> = {}): RuleData {
   return { versions: { states: "s1", poverty: "2026", hospitals: "2026-10", pfs: "2027a" }, ...p };
 }
 
-const run = (rule: Rule, docs: CaseDocument[], answers: Answers = {}, d: RuleData = data(), today = "2026-12-28"): Finding[] =>
-  rule.run({ case: { documents: docs, answers }, data: d, today });
+/** Every finding the tests produce, to check the reading level of what people see. */
+const produced: Finding[] = [];
+const run = (rule: Rule, docs: CaseDocument[], answers: Answers = {}, d: RuleData = data(), today = "2026-12-28"): Finding[] => {
+  const findings = rule.run({ case: { documents: docs, answers }, data: d, today });
+  produced.push(...findings);
+  return findings;
+};
 
 describe("case helpers", () => {
   it("reads what a bill asks for from the total, then from line balances", () => {
@@ -797,5 +803,15 @@ describe("state, hospital and poverty data", () => {
     expect(none.state).toEqual({ code: "WV", data: null });
     expect(none.hospital).toBeUndefined();
     expect(none.poverty).toBeUndefined();
+  });
+});
+
+describe("finding text", () => {
+  it("reads at an 8th-grade level or below for each rule", () => {
+    const byRule = new Map<string, string[]>();
+    for (const f of produced) byRule.set(f.ruleId, [...(byRule.get(f.ruleId) ?? []), `${f.title}.`, f.summary, f.why]);
+    expect(byRule.size).toBeGreaterThan(15);
+    const grades = [...byRule].map(([rule, texts]) => [rule, fleschKincaidGrade([...new Set(texts)].join("\n"))] as const);
+    for (const [rule, grade] of grades) expect(grade, rule).toBeLessThanOrEqual(8);
   });
 });

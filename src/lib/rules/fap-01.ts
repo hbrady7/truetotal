@@ -31,11 +31,11 @@ export const fap01: Rule = {
           ruleId: "FAP-01",
           ruleVersion: "1.0.0",
           dataVersions: [`poverty ${data.versions.poverty ?? ""}`.trim(), `hospitals ${data.versions.hospitals ?? ""}`.trim()],
-          title: "You may qualify for financial help from this hospital",
-          summary: `Your household income is about ${poverty.percent}% of the federal poverty level (${guidelineText(poverty)}). Medicare's hospital list shows ${data.hospital!.name} as a nonprofit hospital.`,
-          why: `Nonprofit hospitals must have a written financial assistance policy for emergency and other medically necessary care. Each hospital sets its own income limits, so ask for the policy and the application.${
+          title: "You may get financial help from this hospital",
+          summary: `Your household makes about ${poverty.percent}% of the federal poverty level (${guidelineText(poverty)}). Medicare's list of hospitals says ${data.hospital!.name} is a nonprofit.`,
+          why: `Nonprofit hospitals must have a written policy to help people pay for emergency and other needed care. Each one sets its own income limits. Ask for the policy and the form to apply.${
             medicaid
-              ? " You may also want to apply for Medicaid. If you qualify, Medicaid can pay for care from up to 3 months before the month you apply. For applications made on or after January 1, 2027, that's 1 month for adults covered by Medicaid expansion and 2 months for most others."
+              ? " You may also want to apply for Medicaid. If you qualify, it can pay for care from up to 3 months before the month you apply. If you apply on or after January 1, 2027, it's 1 month for adults in Medicaid expansion. It's 2 months for most others."
               : ""
           }`,
           confidence: "your_rights",

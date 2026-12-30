@@ -28,7 +28,9 @@ export type WorkerRequest =
   /** Photos of one document, one page each. `priorPages` are pages already read, when adding a page. */
   | { id: string; type: "photos"; name: string; photos: ArrayBuffer[]; priorPages?: PageText[] }
   /** Gets pages ready to send to the Claude reader (only after the person chose it). */
-  | { id: string; type: "prepare-claude"; source: "photos" | "pdf"; files: ArrayBuffer[] };
+  | { id: string; type: "prepare-claude"; source: "photos" | "pdf"; files: ArrayBuffer[] }
+  /** Starts the worker ahead of time, so its code is cached for offline use. */
+  | { id: string; type: "warm" };
 
 export type ReadErrorCode = "unreadable" | "encrypted" | "too_large" | "failed" | "unsupported_image";
 
@@ -37,6 +39,7 @@ export type WorkerResponse =
   | { id: string; type: "result"; document: CaseDocument; pagesWithoutText: number[]; photoPages?: PageText[] }
   | { id: string; type: "quality"; quality: PhotoQuality[] }
   | { id: string; type: "prepared"; pages: PageInput[]; pageCount: number }
+  | { id: string; type: "warmed"; pdfjsBase: string; urls: string[] }
   | { id: string; type: "error"; code: ReadErrorCode; message: string };
 
 // Absolute URLs: inside a worker there is no document to resolve relative paths against.
@@ -190,7 +193,14 @@ async function prepareForClaude(id: string, source: "photos" | "pdf", files: Arr
 scope.onmessage = async (event) => {
   const request = event.data;
   try {
-    if (request.type === "text") {
+    if (request.type === "warm") {
+      // The files this worker loaded (its own code), so the service worker can keep them for offline use.
+      const urls = [self.location.href, ...performance.getEntriesByType("resource").map((e) => e.name)].filter((u) => {
+        const url = new URL(u);
+        return url.origin === self.location.origin && url.pathname.startsWith("/_next/static/");
+      });
+      post({ id: request.id, type: "warmed", pdfjsBase: ASSET_BASE, urls: [...new Set(urls)] });
+    } else if (request.type === "text") {
       post({ id: request.id, type: "progress", message: "Reading the text you pasted" });
       const document = readPages(textToPages(request.text), { name: request.name, source: "paste" });
       post({ id: request.id, type: "result", document, pagesWithoutText: [] });

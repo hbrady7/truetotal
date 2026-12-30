@@ -38,7 +38,7 @@ function stopWorker() {
 let counter = 0;
 
 type WithoutId<T> = T extends unknown ? Omit<T, "id"> : never;
-type Finished = Extract<WorkerResponse, { type: "result" | "quality" | "prepared" }>;
+type Finished = Extract<WorkerResponse, { type: "result" | "quality" | "prepared" | "warmed" }>;
 type Job<T> = { promise: Promise<T>; cancel(): void };
 
 function run<T>(request: WithoutId<WorkerRequest>, transfer: Transferable[], onProgress: (message: string) => void, pick: (message: Finished) => T): Job<T> {
@@ -147,4 +147,48 @@ export function prepareForClaudeOnDevice(files: File[], source: "photos" | "pdf"
       return { pages: message.pages, pageCount: message.pageCount };
     }),
   );
+}
+
+/**
+ * Gets the checker ready to work offline: starts the reader worker (so its code
+ * is cached) and asks the service worker to keep pdf.js's worker and fonts.
+ * Nothing about a bill is involved.
+ */
+export async function prepareForOffline(): Promise<void> {
+  if (!("serviceWorker" in navigator)) return;
+  const registration = await navigator.serviceWorker.ready;
+  // On a first visit the service worker takes control a moment after it starts.
+  if (!navigator.serviceWorker.controller) {
+    await new Promise<void>((resolve) => {
+      navigator.serviceWorker.addEventListener("controllerchange", () => resolve(), { once: true });
+      window.setTimeout(resolve, 10_000);
+    });
+  }
+  const job = run({ type: "warm" }, [], () => {}, (message) => (message.type === "warmed" ? message : null));
+  const warmed = await job.promise.catch(() => null);
+  if (!warmed) return;
+  const files = (await fetch(`${warmed.pdfjsBase}files.json`)
+    .then((r) => (r.ok ? r.json() : []))
+    .catch(() => [])) as string[];
+  // Code this page has loaded so far (including the later steps it fetched ahead).
+  const pageCode = performance
+    .getEntriesByType("resource")
+    .map((e) => e.name)
+    .filter((u) => u.startsWith(`${location.origin}/_next/static/`))
+    .map((u) => u.slice(location.origin.length));
+  const workerCode = warmed.urls.map((u) => new URL(u).pathname);
+  // Text PDFs need the pdf.js worker and fonts; the image decoders are for scans, which need OCR anyway.
+  const urls = [...new Set([...pageCode, ...workerCode, ...files.filter((f) => !f.includes("/wasm/"))])];
+  const done = new Promise<void>((resolve) => {
+    const onMessage = (event: MessageEvent<{ type?: string }>) => {
+      if (event.data?.type !== "cached") return;
+      navigator.serviceWorker.removeEventListener("message", onMessage);
+      resolve();
+    };
+    navigator.serviceWorker.addEventListener("message", onMessage);
+  });
+  registration.active?.postMessage({ type: "cache-urls", urls });
+  await done;
+  // A marker the end-to-end test waits for; nothing else depends on it.
+  document.documentElement.dataset.offline = "ready";
 }

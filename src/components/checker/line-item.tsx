@@ -1,5 +1,6 @@
 "use client";
 
+import { describeCode, revenueCategory } from "@/lib/codes/describe";
 import { useEffect, useId, useRef, useState } from "react";
 import { uncertainFields } from "@/lib/checker/state";
 import { parseDate } from "@/lib/dates";
@@ -13,6 +14,36 @@ const ACTION =
   "inline-flex min-h-11 items-center rounded-md px-2 text-[0.95rem] font-semibold text-primary underline decoration-1 underline-offset-4 hover:bg-primary-faint hover:text-primary-strong";
 
 const KIND_LABELS: Record<LineKind, string> = { charge: "Charge", payment: "Payment", adjustment: "Adjustment or discount" };
+
+/** In plain words, what the code is and which department charged it (our own descriptions, never AMA text). */
+function Explanation({ line }: { line: BillLine }) {
+  if (line.kind !== "charge") return null;
+  const what = line.code ? describeCode(line.code) : null;
+  const department = line.revenueCode ? revenueCategory(line.revenueCode) : null;
+  if (!what && !department) return null;
+  return (
+    <div className="mt-1.5 space-y-0.5 text-sm text-ink-soft">
+      {what ? (
+        <p>
+          <span className="font-semibold">What this is:</span> {what}
+          {line.code ? (
+            <>
+              {". "}
+              <a href={`/tools/codes?code=${encodeURIComponent(line.code)}`} target="_blank" rel="noopener" className="whitespace-nowrap">
+                Medicare price<span className="sr-only"> for {line.code} (opens in a new tab)</span>
+              </a>
+            </>
+          ) : null}
+        </p>
+      ) : null}
+      {department ? (
+        <p>
+          <span className="font-semibold">Department:</span> {department}
+        </p>
+      ) : null}
+    </div>
+  );
+}
 
 export function LineItem({
   line,
@@ -64,6 +95,7 @@ export function LineItem({
               {credit ? <span className="font-normal text-ink-soft"> · {KIND_LABELS[line.kind]}</span> : null}
             </p>
           </div>
+          <Explanation line={line} />
           {uncertain.length > 0 ? (
             <p className="mt-2 inline-flex items-center gap-2 rounded-md bg-highlight-soft px-2.5 py-1 text-sm">
               <svg aria-hidden="true" viewBox="0 0 20 20" className="size-4 text-money">

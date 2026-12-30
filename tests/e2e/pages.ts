@@ -1,11 +1,23 @@
-/** Every page the site serves. Tests run axe and link checks on all of them. */
+import { GUIDES } from "../../src/lib/guides/library.generated";
+
+/** Every page the site serves (three sample state pages). Tests run axe and link checks on all of them. */
 export const PAGES = [
   "/",
   "/check",
   "/cases",
   "/letters",
   "/tools",
+  "/tools/surprise-bill",
+  "/tools/estimate-dispute",
+  "/tools/financial-help",
+  "/tools/eob",
+  "/tools/codes",
   "/guides",
+  ...GUIDES.map((g) => `/guides/${g.slug}`),
+  "/states",
+  "/states/oh",
+  "/states/ca",
+  "/states/tx",
   "/how-it-works",
   "/privacy",
   "/consumer-health-data",

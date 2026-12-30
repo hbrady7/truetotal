@@ -48,9 +48,9 @@ export const cr01: Rule = {
           dataVersions: law ? [`states ${data.versions.states ?? ""}`.trim()] : [],
           title: strong ? "This medical debt may not belong on your credit report" : "Medical debt on your credit report",
           summary: strong ? reasons.join(" ") : "You told us this bill is on your credit report.",
-          why: `The three national credit bureaus (Equifax, Experian and TransUnion) say they don't include paid medical debt, medical collections under $500, or medical debt less than a year old. You can dispute anything that's wrong with each bureau. A 2025 federal rule that would have removed more medical debt was struck down by a court.${
+          why: `The three big credit bureaus (Equifax, Experian and TransUnion) say they leave out medical debt that's been paid, medical debt in collections under $500, and medical debt less than a year old. You can dispute anything wrong with each bureau. A 2025 federal rule to remove more medical debt was struck down by a court.${
             stateLaw
-              ? " In October 2025 the federal Consumer Financial Protection Bureau said it believes federal law overrides state laws like this one. That view isn't binding and courts will decide, so mention the state law when you dispute."
+              ? " In October 2025 the Consumer Financial Protection Bureau said it believes federal law overrides state laws like this one. That view isn't binding, and courts will decide. So mention the state law when you dispute."
               : ""
           }`,
           confidence: strong ? "your_rights" : "good_to_know",

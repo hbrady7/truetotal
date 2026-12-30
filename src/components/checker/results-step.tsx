@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 import type { BillLine, CaseDocument } from "@/lib/model";
 import { formatUSD } from "@/lib/money";
 import { FAR_ABOVE_RATIO } from "@/lib/rules/price-01";
@@ -23,6 +23,18 @@ export function ResultsStep({
   onAct: (step?: NextStep) => void;
 }) {
   const { result, error } = useCheckResult(documents, answers);
+  const online = useSyncExternalStore(
+    (onChange) => {
+      window.addEventListener("online", onChange);
+      window.addEventListener("offline", onChange);
+      return () => {
+        window.removeEventListener("online", onChange);
+        window.removeEventListener("offline", onChange);
+      };
+    },
+    () => navigator.onLine,
+    () => true,
+  );
 
   const lines = useMemo(() => {
     const map = new Map<string, BillLine>();
@@ -53,6 +65,11 @@ export function ResultsStep({
 
   return (
     <div className="mt-8 space-y-10">
+      {online ? null : (
+        <p className="rounded-md border-l-4 border-primary bg-primary-faint px-4 py-3">
+          You&apos;re offline, so the checks that need Medicare&apos;s data (prices and coding limits) may have been skipped. Check again when you&apos;re back online.
+        </p>
+      )}
       <section aria-labelledby="results-heading" className="card overflow-hidden">
         <div className="p-6 sm:p-8">
           <h2 id="results-heading" className="text-2xl font-extrabold sm:text-3xl">

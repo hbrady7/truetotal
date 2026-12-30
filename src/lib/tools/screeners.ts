@@ -99,10 +99,10 @@ export function screenSurpriseBill(a: SurpriseAnswers, state?: StateData | null)
         points: [
           owe,
           ancillary
-            ? "For anesthesia, radiology, lab and pathology, emergency medicine, hospitalists, assistant surgeons, newborn and intensive care doctors, the protection applies even if you signed a form, because the law doesn't let these providers ask you to give it up."
+            ? "Some providers can never ask you to give up this protection. They include anesthesia, radiology, labs, emergency doctors, hospitalists and assistant surgeons. Newborn and intensive care doctors too. So it applies even if you signed a form."
             : consent
-              ? "Other providers can ask you to give up the protection, but only with a proper notice and consent form before your care that tells you the cost and that you can choose an in-network provider. If the form wasn't done right, the protection still applies. Ask for a copy of what you signed."
-              : "This covers care from an out-of-network provider at a hospital or surgery center that's in your network, unless you signed a notice and consent form beforehand that gave up the protection.",
+              ? "Other providers can ask you to give up the protection, but only with a proper form before your care. The form must tell you the cost, and that you can choose an in-network provider. If it wasn't done right, the protection still applies. Ask for a copy of what you signed."
+              : "This covers care from an out-of-network provider at a hospital or surgery center in your network. The one exception is if you signed a form before your care that gave up the protection.",
           planPoint,
         ],
         sources: [SOURCES.nsaNonEmergency, SOURCES.nsaRights, SOURCES.nsaHelpDesk],
@@ -129,7 +129,7 @@ export function screenSurpriseBill(a: SurpriseAnswers, state?: StateData | null)
         verdict: "unclear",
         headline: "The No Surprises Act may not cover this",
         points: [
-          "The law covers emergency care, care from out-of-network providers at in-network hospitals and surgery centers, and air ambulance rides. Other out-of-network care (for example, a planned visit to an out-of-network office) usually isn't covered.",
+          "The law covers three things: emergency care, out-of-network doctors at in-network hospitals and surgery centers, and air ambulance rides. Other out-of-network care usually isn't covered, like a planned visit to an out-of-network office.",
           `If you're not sure, call the No Surprises Help Desk at ${NSA_HELP_DESK}. It's free.`,
         ],
         sources: [SOURCES.nsaRights, SOURCES.nsaHelpDesk],
@@ -195,19 +195,19 @@ export function screenFinancialHelp(a: FinancialAnswers, poverty: PovertyGuideli
     const dollars = povertyGuideline(poverty, a.householdSize, a.state);
     guidelineCents = dollars === undefined ? undefined : dollars * 100;
     if (percent !== undefined && guidelineCents !== undefined) {
-      points.push(`Your household income is about ${percent}% of the ${poverty.year} federal poverty guideline (${formatUSD(guidelineCents).replace(/\.00$/, "")} a year for a household of ${a.householdSize}). Hospitals use this number to decide who qualifies.`);
+      points.push(`Your household income is about ${percent}% of the ${poverty.year} federal poverty guideline (${formatUSD(guidelineCents).replace(/\.00$/, "")} a year for a household of ${a.householdSize}). Hospitals use this to decide who gets help.`);
       sources.push(SOURCES.povertyGuidelines);
     }
   }
   const nonprofit = hospital ? hospital.ownership === "np" : undefined;
   if (hospital && nonprofit) {
-    points.push(`Medicare's hospital list shows ${hospital.name} as a nonprofit hospital. Nonprofit hospitals must have a written financial assistance policy for emergency and other medically necessary care, and must accept applications for at least 240 days after the first bill they send after your care.`);
+    points.push(`Medicare's list of hospitals shows ${hospital.name} as a nonprofit hospital. It must have a written policy to help people pay for emergency and other needed care. It must take applications for at least 240 days after the first bill it sends after your care.`);
   } else if (hospital) {
-    points.push(`Medicare's hospital list doesn't show ${hospital.name} as a nonprofit hospital, so the federal nonprofit rules may not apply. Many other hospitals still offer financial help: ask for their policy.`);
+    points.push(`Medicare's list of hospitals doesn't show ${hospital.name} as a nonprofit, so the federal rules for nonprofits may not apply. Other hospitals may still help people pay. Ask for their policy.`);
   } else {
-    points.push("Nonprofit hospitals must have a written financial assistance policy and must accept applications for at least 240 days after the first bill they send after your care. Pick your hospital to see if it's nonprofit.");
+    points.push("Nonprofit hospitals must have a written policy to help people pay. They must take applications for at least 240 days after the first bill they send after your care. Pick your hospital to see if it's a nonprofit hospital.");
   }
-  points.push("Applying pauses serious collection actions at a nonprofit hospital, like reporting you to credit bureaus or suing, until the hospital decides. Each hospital sets its own income limits, so ask for the policy and the application even if you're not sure you qualify.");
+  points.push("When you apply, a nonprofit hospital must stop serious steps to collect until it decides. These include credit reporting and lawsuits. Each hospital sets its own income limits. Ask for the policy and the form, even if you're not sure you qualify.");
   let stateLaw: FinancialResult["stateLaw"];
   const law = state?.charityCare;
   if (state && law && law.stateLaw === "yes") {
@@ -226,7 +226,7 @@ export function screenFinancialHelp(a: FinancialAnswers, poverty: PovertyGuideli
   if (percent !== undefined && percent <= 200) {
     // Same wording as FAP-01: the retroactive period shortens for applications from January 1, 2027.
     points.push(
-      "At this income you may also qualify for Medicaid. If you qualify, Medicaid can pay for care from up to 3 months before the month you apply. For applications made on or after January 1, 2027, that's 1 month for adults covered by Medicaid expansion and 2 months for most others. Ask the hospital's financial counselor or your state Medicaid office.",
+      "At this income you may also qualify for Medicaid. If you qualify, it can pay for care from up to 3 months before the month you apply. If you apply on or after January 1, 2027, it's 1 month for adults in Medicaid expansion. It's 2 months for most others. Ask the hospital's financial counselor or your state Medicaid office.",
     );
     sources.push(SOURCES.medicaidRetroactive, SOURCES.medicaidRetroactive2027);
   }
