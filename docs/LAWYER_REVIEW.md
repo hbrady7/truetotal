@@ -100,10 +100,17 @@ _Filled in during M1 and M12._
 
 - **Consent for the optional Claude reader** (the checker's "How should we read this file?" card, `src/components/checker/add-step.tsx`, and the privacy page's "If you choose Read with Claude" section). Nothing is sent unless the visitor presses "Read with Claude"; nothing is pre-selected. The text says what is sent (the pages, or a PDF's text), to whom (Anthropic's Claude), that we don't store it or log its content, and Anthropic's API policy as published on December 29, 2026: inputs and outputs deleted within 30 days unless flagged for a usage-policy review or required by law, and not used for training by default (privacy.claude.com). Please confirm a button press with this text next to it is adequate consent under the health privacy laws in section 9 (Washington's My Health My Data Act requires consent for sharing consumer health data).
 
+## 6b. Public content added in M9 (please skim)
+
+- **19 guides** (`content/guides/*.md`, live at /guides): each cites official sources from our verified list. Points most worth a lawyer's eye: the Medicaid "payment in full" and QMB statements (42 CFR 447.15; CMS QMB page), the Medicare limiting charge wording (42 CFR 414.48), the 501(r) summaries (26 CFR 1.501(r)-1, -4, -5, -6), and the debt collection guide (12 CFR 1006.26, 1006.34, 1006.38).
+- **Rights tools** (/tools): the surprise bill checker's verdicts ("Protects you", "Likely", "May", "Doesn't apply") and the consent-form wording for out-of-network providers at in-network facilities (45 CFR 149.420); the Good Faith Estimate checker ($400 per provider, 120 days, $25; 45 CFR 149.620).
+- **State pages** (/states/[state]): generated from the researched state data, with the judgment calls listed under Q3.
+
 ## 7. Code sets and copyrighted text
 
 - CPT codes and descriptors belong to the American Medical Association. We use code numbers and CMS prices only, and write our own plain-English descriptions.
 - Revenue code descriptions belong to the National Uniform Billing Committee. We write our own category descriptions.
+- The code lookup (/tools/codes) describes CPT codes only by family and level in our own words (`src/lib/codes/describe.ts`), and shows CMS's public descriptions for HCPCS Level II codes. Please confirm that describing CPT code ranges and visit levels in our own words, next to the code numbers, is fine (see Q1).
 
 ## 8. Hosting terms
 

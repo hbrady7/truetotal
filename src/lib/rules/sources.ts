@@ -242,6 +242,16 @@ export const SOURCES = {
     url: "https://www.ecfr.gov/current/title-12/section-1006.34",
     checked: CHECKED,
   },
+  creditReportDispute: {
+    title: "CFPB: How do I dispute an error on my credit report?",
+    url: "https://www.consumerfinance.gov/ask-cfpb/how-do-i-dispute-an-error-on-my-credit-report-en-314/",
+    checked: "2026-12-29",
+  },
+  insuranceRights: {
+    title: "CMS: Know your rights with insurance",
+    url: "https://www.cms.gov/medical-bill-rights/know-your-rights/using-insurance",
+    checked: CHECKED,
+  },
 } satisfies Record<string, Source>;
 
 /** Modifiers that can bypass an NCCI edit with modifier indicator 1 (NCCI technical guidance, 2026). */

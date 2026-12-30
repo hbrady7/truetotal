@@ -21,7 +21,7 @@
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
     "test:lighthouse": "node scripts/lighthouse-calibrate.mjs && lhci autorun",
-    "verify:light": "npm run letters:check && npm run typecheck && npm run lint && npm run test && npm run data:validate && npm run evals && npm run build && npm run check:secrets",
+    "verify:light": "npm run letters:check && npm run guides:check && npm run typecheck && npm run lint && npm run test && npm run data:validate && npm run evals && npm run build && npm run check:secrets",
     "eval:reader": "tsx evals/reader-text.ts --set tune && tsx evals/reader-text.ts --set holdout",
     "sample": "tsx tests/synth/sample.ts",
     "eval:rules": "tsx evals/rules.ts --set tune && tsx evals/rules.ts --set holdout",
@@ -31,7 +31,9 @@
     "data:validate": "node scripts/data/validate.mjs",
     "eval:eob": "tsx evals/reader-eob.ts --set tune && tsx evals/reader-eob.ts --set holdout",
     "letters": "node scripts/build-letters.mjs",
-    "letters:check": "node scripts/build-letters.mjs --check"
+    "letters:check": "node scripts/build-letters.mjs --check",
+    "guides": "node scripts/build-guides.mjs",
+    "guides:check": "node scripts/build-guides.mjs --check"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.25.0",

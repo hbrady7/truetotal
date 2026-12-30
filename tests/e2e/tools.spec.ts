@@ -85,3 +85,17 @@ test("state pages show each law with its sources and dates", async ({ page }) =>
   const missing = await page.goto("/states/zz");
   expect(missing?.status()).toBe(404);
 });
+
+test("guides have a summary, deadlines and dated sources", async ({ page }) => {
+  await page.goto("/guides");
+  await expect(page.getByRole("heading", { level: 1, name: "Guides to your rights" })).toBeVisible();
+  await page.getByRole("link", { name: /Good Faith Estimates if you're uninsured/ }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Good Faith Estimates if you're uninsured" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "The short version" })).toContainText("$400 or more");
+  await expect(page.getByRole("table")).toContainText("Within 120 calendar days of getting the first bill");
+  await expect(page.getByRole("region", { name: "Sources" })).toContainText("(checked December 28, 2026)");
+  await expect(page.getByText("Last reviewed December 29, 2026")).toBeVisible();
+  await expectNoSeriousA11yIssues(page);
+  const missing = await page.goto("/guides/not-a-guide");
+  expect(missing?.status()).toBe(404);
+});
