@@ -35,7 +35,8 @@ function restore(el: Field, value: string | boolean) {
     if (el.checked === value || (el.type === "radio" && !value)) return;
     el.checked = !value;
     el.click();
-  } else if (typeof value === "string" && el.value !== value) {
+  } else if (typeof value === "string") {
+    // Even if the field still shows it (Firefox keeps it), React may not have it yet.
     sendValue(el, value);
   }
 }

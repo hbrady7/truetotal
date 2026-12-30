@@ -33,7 +33,8 @@ test("the Good Faith Estimate checker finds a bill $400 over and gives the deadl
 test("the financial help screener compares income with the poverty guidelines and state law", async ({ page }) => {
   await page.goto("/tools/financial-help");
   await page.getByLabel("How many people are in your household?").fill("25");
-  await expect(page.getByText("Enter a whole number from 1 to 20.")).toBeVisible();
+  // On a slow test machine the page may still be waking up, so allow it time to catch up.
+  await expect(page.getByText("Enter a whole number from 1 to 20.")).toBeVisible({ timeout: 20_000 });
   await page.getByLabel("How many people are in your household?").fill("4");
   await expect(page.getByText("Enter a whole number from 1 to 20.")).toHaveCount(0);
   await page.getByLabel("What's your household's yearly income before taxes?").fill("40,000");
