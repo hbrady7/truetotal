@@ -212,7 +212,7 @@ function wrap(text: string, font: PDFFont, size: number, width: number): string[
   return out;
 }
 
-export async function renderEob(truth: EobTruth, scenario: Scenario): Promise<Uint8Array> {
+export async function renderEob(truth: EobTruth, scenario: Scenario, options: { banner?: string } = {}): Promise<Uint8Array> {
   const style = truth.style;
   const rng = new Rng(truth.seed * 17 + 3);
   const pdf = await PDFDocument.create();
@@ -236,8 +236,12 @@ export async function renderEob(truth: EobTruth, scenario: Scenario): Promise<Ui
     page.drawText(text, { x: opts.align === "right" ? x - w : x, y, size: s, font: f, color: ink });
   };
 
+  if (options.banner) {
+    page.drawRectangle({ x: 0, y: H - 22, width: W, height: 22, color: rgb(1, 0.85, 0.35) });
+    draw(options.banner, W / 2 - bold.widthOfTextAtSize(options.banner, 9) / 2, H - 15, { font: bold, size: 9 });
+  }
   // Heading: the plan's name is the biggest text; the title says it's not a bill.
-  let y = H - 44;
+  let y = H - 44 - (options.banner ? 8 : 0);
   draw(truth.insurerName, left, y, { font: bold, size: style.fontSize + 8 });
   draw("Explanation of Benefits", right, y, { font: bold, size: style.fontSize + 4, align: "right" });
   draw("THIS IS NOT A BILL", right, y - style.fontSize - 8, { font: bold, align: "right" });

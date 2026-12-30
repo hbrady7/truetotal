@@ -8,9 +8,9 @@
     "node": "24.x"
   },
   "scripts": {
-    "predev": "node scripts/copy-assets.mjs",
+    "predev": "node scripts/copy-assets.mjs && node scripts/build-search.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/copy-assets.mjs",
+    "prebuild": "node scripts/copy-assets.mjs && node scripts/build-search.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint --max-warnings=0",

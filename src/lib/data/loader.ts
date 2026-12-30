@@ -303,6 +303,14 @@ export async function loadRuleData(c: CheckCase, fetchJson: Fetcher = browserFet
   return { versions, mue, ncci, hcpcsValidOn, knownCode, medicarePrice, state, hospital, poverty };
 }
 
+/** The current HHS poverty guidelines, or null if we don't have them. */
+export async function loadPoverty(fetchJson: Fetcher = browserFetcher): Promise<PovertyGuidelines | null> {
+  const manifest = await readManifest(fetchJson);
+  const entry = manifest?.datasets.poverty;
+  if (!entry) return null;
+  return ((await shardFetcher(fetchJson, entry)("", entry.version)) as PovertyGuidelines | null) ?? null;
+}
+
 /** One state's researched rights (complaint contacts and laws), or null if we don't have it. */
 export async function loadStateRights(code: string, fetchJson: Fetcher = browserFetcher): Promise<StateData | null> {
   if (!/^[A-Z]{2}$/.test(code)) return null;

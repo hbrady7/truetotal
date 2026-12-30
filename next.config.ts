@@ -24,7 +24,7 @@ const nextConfig: NextConfig = {
       },
       {
         // Reader files live in folders named by version, so they never change once published.
-        source: "/:dir(pdfjs|ocr)/:path*",
+        source: "/:dir(pdfjs|ocr|search)/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
       {
