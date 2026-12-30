@@ -41,27 +41,42 @@ function restore(el: Field, value: string | boolean) {
   }
 }
 
+/** When to send a text value again after the first time (ms), in case React was still settling. */
+const RESENDS = [400, 1500, 4000];
+
 /**
  * Once the page is alive, gives React what was typed or picked before it was. Parts of a page come
- * alive at different moments, so each field waits until React has taken it over.
+ * alive at different moments, so each field waits (up to 30 seconds) until React has taken it over,
+ * then gets its value, and a text value is sent again a few times unless the person has changed it.
  */
 export function InputRescue() {
   useEffect(() => {
     const w = window as Window & { __ttEarly?: Early | null };
-    let pending = Object.entries(w.__ttEarly ?? {});
+    type Item = { id: string; value: string | boolean; sent: number; firstAt: number };
+    let pending: Item[] = Object.entries(w.__ttEarly ?? {}).map(([id, value]) => ({ id, value, sent: 0, firstAt: 0 }));
     w.__ttEarly = null;
-    let tries = 0;
+    const started = Date.now();
     let timer = 0;
     const tick = () => {
-      pending = pending.filter(([id, value]) => {
-        const el = document.getElementById(id) as Field | null;
+      const now = Date.now();
+      pending = pending.filter((item) => {
+        const el = document.getElementById(item.id) as Field | null;
         if (!el) return false;
-        if (!hydrated(el)) return true;
-        restore(el, value);
-        return false;
+        if (!hydrated(el)) return now - started < 30_000;
+        if (item.sent === 0) {
+          restore(el, item.value);
+          item.sent = 1;
+          item.firstAt = now;
+          return typeof item.value === "string";
+        }
+        // The person has typed something new since: leave it alone.
+        if (el.value !== item.value) return false;
+        if (now - item.firstAt < RESENDS[item.sent - 1]!) return true;
+        sendValue(el, item.value as string);
+        item.sent += 1;
+        return item.sent <= RESENDS.length;
       });
-      tries += 1;
-      if (pending.length > 0 && tries < 100) timer = window.setTimeout(tick, 100);
+      if (pending.length > 0) timer = window.setTimeout(tick, 100);
     };
     tick();
     return () => window.clearTimeout(timer);
