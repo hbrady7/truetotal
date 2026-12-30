@@ -6,6 +6,10 @@ This file collects everything a lawyer should review before launch. It is filled
 
 A free, private website. A person uploads a medical bill; the site points out possible billing errors and rights that may apply, and fills in letter templates the person can send. No account, no payments, no ads, no data stored on a server.
 
+## How to see the site
+
+The full site runs as a private preview of the `build` branch; only "Coming soon" is public. To show it to the lawyer, the owner can open the latest `build` deployment in Vercel (the project → Deployments → the newest Preview) and use **Share** to create a link that works without a Vercel account. Or ask Claude to "make a shareable preview link for the lawyer" (Claude can create a temporary one through Vercel). Anything they try on the preview stays in their own browser, as on the live site. The "Try a sample bill" button shows everything without a real bill.
+
 ## 2. Open questions for the lawyer
 
 ### Q1. Publishing CPT code numbers taken from CMS data files (high priority)
@@ -49,10 +53,11 @@ To meet our grade 8 reading target, every state summary in `data/states/*.json` 
 
 ## 3. Claims we could not verify (kept out of the product)
 
-- **State complaint pages that blocked automated access** (13) are marked `"confirmed": false` in the state files and must be opened by a person before launch (listed in OWNER_TODO.md).
+- **State complaint pages that blocked automated access** (12; Colorado's moved page was found and confirmed on December 30) are marked `"confirmed": false` in the state files and must be opened by a person before launch (listed in OWNER_TODO.md).
 - **Sources on hosts we couldn't confirm as official:** publications.tnsosfiles.com (Tennessee public chapters; the host blocked automated access, so we couldn't confirm it's the Secretary of State's) and attorneygenerallynnfitch.com (Mississippi). They stay flagged by the validator until a person confirms them.
 - **Marked unknown because the official source couldn't be opened:** Colorado ground ambulance rules (HB19-1174); the time limit to sue in Tennessee, Georgia, Mississippi and Alabama (their codes are published through a site that blocks automated access); Georgia charity care (Ga. Comp. R. & Regs. 111-3-6-.03, reported as free care under 125% FPL for hospitals receiving DSH funds, not confirmed); West Virginia ground ambulance before 2026 SB 645 takes effect for policies from January 1, 2027, and West Virginia charity care (Tax Department rule 110CSR3-24, scanned PDFs only).
 - **Florida Attorney General's site** (www.myfloridalegal.com) wasn't confirmed through a Florida .gov page; flagged for a spot-check.
+- **Nevada's consumer health data law (SB 370, 2023)** and **the text of the FTC Health Breach Notification Rule (16 CFR Part 318)**: the official sites blocked automated access on December 30, 2026 (see section 9). The site only names Nevada as one of the states with such laws.
 
 ## 4. Every legal claim with its citation
 
@@ -100,7 +105,15 @@ Question for the lawyer: does any template read as legal advice or as practicing
 
 ## 6. Policies and disclaimers
 
-_Filled in during M1 and M12._
+Please read each page in full on the preview (see "How to see the site" at the top):
+
+- **/privacy** (updated December 29, 2026): what stays on the device, what the analytics record, hosting, the optional Claude reader, children, rights, changes, contact.
+- **/consumer-health-data** (updated December 30, 2026): the consumer health data policy for Washington-style laws (see section 9). On December 30 it was reworded so it no longer says "we do not collect": when a visitor chooses "Read with Claude", our server receives the pages and passes them on without keeping them.
+- **/terms** (updated December 27, 2026): using TrueTotal, what it is and isn't, accuracy, no warranty, limit of liability, changes, contact. **Question:** does it need governing law, dispute terms or an age limit?
+- **/disclaimer** (updated December 27, 2026): possible issues, not conclusions; savings are estimates; not a law firm, doctor or government agency; codes and data.
+- **/accessibility**: our WCAG 2.2 AA target and how we test.
+- **In the product:** the footer on every page ("TrueTotal points out possible billing problems and shares general information about your rights. It is not legal or medical advice. We are not a law firm, and we are not part of any government agency, hospital or insurance company."), "These are possible issues, not legal or medical advice." on the results page, a confidence label on every finding ("Likely a mistake", "Worth asking about", "Your rights", "Good to know"), and "Possible savings" rather than promised savings.
+- **The operator's name and contact** are placeholders until the owner provides them (OWNER_TODO.md).
 
 - **Consent for the optional Claude reader** (the checker's "How should we read this file?" card, `src/components/checker/add-step.tsx`, and the privacy page's "If you choose Read with Claude" section). Nothing is sent unless the visitor presses "Read with Claude"; nothing is pre-selected. The text says what is sent (the pages, or a PDF's text), to whom (Anthropic's Claude), that we don't store it or log its content, and Anthropic's API policy as published on December 29, 2026: inputs and outputs deleted within 30 days unless flagged for a usage-policy review or required by law, and not used for training by default (privacy.claude.com). Please confirm a button press with this text next to it is adequate consent under the health privacy laws in section 9 (Washington's My Health My Data Act requires consent for sharing consumer health data).
 
@@ -116,14 +129,47 @@ _Filled in during M1 and M12._
 - Revenue code descriptions belong to the National Uniform Billing Committee. We write our own category descriptions.
 - The code lookup (/tools/codes) describes CPT codes only by family and level in our own words (`src/lib/codes/describe.ts`), and shows CMS's public descriptions for HCPCS Level II codes. Please confirm that describing CPT code ranges and visit levels in our own words, next to the code numbers, is fine (see Q1).
 
-## 8. Hosting terms
+## 8. Hosting terms (checked 2026-12-30)
 
-Vercel's Hobby plan is for non-commercial use. The site has no ads, no payments and no company behind it.
+The site runs on Vercel's free Hobby plan. It has no ads, no payments, no sign-ups and no company behind it.
 
-## 9. Health privacy laws to check
+- **Personal or non-commercial use.** Vercel Terms of Service §4 (https://vercel.com/legal/terms, last updated 2026-10-19): "You shall only use the Services under a Hobby plan for your personal or non-commercial use." The Terms, the Hobby plan page (https://vercel.com/docs/plans/hobby) and the Fair Use Guidelines (https://vercel.com/docs/limits/fair-use-guidelines) don't define commercial use. §4 also says Vercel "may shut down and terminate projects or deployments using the Hobby plan without notice for any reason or no reason". **Question:** is a free public service with no revenue "non-commercial" here? Would accepting donations or naming an operator that is a business change that?
+- **Protected Health Information.** Terms §10.3: "You shall not use the Services to host any Protected Health Information", unless Vercel approves in writing. Bills are read in the visitor's browser and never stored on Vercel. When a visitor chooses "Read with Claude", the pages pass through a Vercel function to Anthropic and are not stored or logged. We are not a HIPAA covered entity or business associate. **Question:** is a consumer's own bill, passing through without being stored, "hosting Protected Health Information" under these terms?
+- **AI training.** Terms §3: "if you are on a Hobby plan or trial Pro plan, you agree that we may use Your Content to train our artificial intelligence", with an opt-out in team settings. Vercel's changelog (https://vercel.com/changelog/updates-to-terms-of-service-march-2026, March 17, 2026) lists what's used ("Code and Vercel agent chats", "Build and deployment telemetry data and build errors", "Aggregate traffic stats") and the opt-out (Team Settings → Data Preferences). The owner's opt-out is in OWNER_TODO.md. **Question:** does anything about visitors (traffic stats, function logs) fall under this, and is the opt-out enough?
+- **Acceptable Use Policy** (https://vercel.com/legal/acceptable-use-policy, updated 2026-04-21) §3 bars using Vercel's AI Services for Protected Health Information and "Clinical practice, or as a substitute for regulated advice". We don't use Vercel's AI services (no AI Gateway); the optional reader calls Anthropic's API directly.
 
-The FTC Act, the FTC Health Breach Notification Rule, Washington's My Health My Data Act, Nevada's and Connecticut's consumer health data laws. Details in M12.
+## 9. Health privacy laws to check (checked 2026-12-30)
+
+**How data moves** (so the questions below can be answered):
+- Bills, answers, findings, letters and saved cases stay in the visitor's browser (IndexedDB), optionally sealed with a passcode. There are no accounts, and nothing about a bill is sent to our server by default.
+- Optional Claude reader (only if the owner adds an API key): when a visitor presses "Read with Claude" for a file, our server function receives the pages (or a PDF's text), sends them to Anthropic's API, returns the result, and keeps nothing. Logs hold counts and timings only. The optional summary sends only findings and totals.
+- Page-view analytics: Vercel Web Analytics, cookieless. It records the page path (query strings are removed in our code), time, referrer, rough location, browser, operating system and device type. Visits are grouped by a short-lived hash of the request that Vercel discards after 24 hours (as described on our privacy page).
+
+**Washington, My Health My Data Act (RCW 19.373).** Text read at https://app.leg.wa.gov/RCW/default.aspx?cite=19.373.010 and ...cite=19.373.030.
+- "Collect" (19.373.010(5)) means "to buy, rent, access, retain, receive, acquire, infer, derive, or otherwise process consumer health data in any manner". So the Claude reader's pass-through likely counts as collecting, even though nothing is kept. We reworded our policy page on 2026-12-30 so it no longer says "we do not collect".
+- "Consumer health data" (19.373.010(8)) is personal information "linked or reasonably linkable to a consumer" that "identifies the consumer's past, present, or future physical or mental health status". Its examples include "Data that identifies a consumer seeking health care services". A bill fits.
+- "Share" excludes "The disclosure of consumer health data by a regulated entity or a small business to a processor" (19.373.010(27)(b)(i)). "Processor" means "a person that processes consumer health data on behalf of a regulated entity or a small business" (19.373.010(21)).
+- Collection needs consent "for a specified purpose", or must be "necessary to provide a product or service" the consumer requested (19.373.030(1)(a)). Sharing needs separate consent or the same necessity (19.373.030(1)(b)). Under 19.373.030(1)(c), the consent request must disclose the categories collected or shared, the purpose, "the categories of entities with whom the consumer health data is shared", and how to withdraw consent.
+- What we do: the choice card asks every time before anything is sent. It names what's sent and why, names Anthropic, links to the privacy page, and says "You choose for each file." Nothing is pre-selected.
+- **Questions:** (1) Is the owner a "regulated entity" (or "small business") at all? (2) Does the choice card meet 19.373.030(1)(c)? (3) Is Anthropic, under its API terms, our "processor", or is sending to it "sharing" that needs separate consent? (4) Are page views of health-topic pages (for example a Medicaid guide) "consumer health data"? "Personal information" includes data tied to "an IP address" (19.373.010(18)(a)), and the analytics hash is built from the request. (5) Do we need the separate consumer health data privacy policy the Act requires, in a particular form? Ours is at /consumer-health-data.
+
+**Connecticut (Conn. Gen. Stat. ch. 743jj, as amended by P.A. 23-56 and P.A. 25-113).** Text read at https://www.cga.ct.gov/current/pub/chap_743jj.htm and the 2026 Supplement https://www.cga.ct.gov/2026/sup/chap_743jj.htm.
+- "Consumer health data" (§ 42-515(9)) is "any personal data that a controller uses to identify a consumer's physical or mental health condition or diagnosis". From July 1, 2026 the definition reads "condition, diagnosis or status".
+- § 42-526 applies with no size threshold to anyone doing business in Connecticut or targeting its residents. It bars giving "any processor" access to consumer health data unless the processor complies with § 42-521, and bars selling it without consent. From July 1, 2026, § 42-520(a)(1)(D) bars processing sensitive data (including consumer health data) unless "reasonably necessary" and with consent. § 42-516 now also covers anyone that controls or processes sensitive data. § 42-517(a)(3) exempts "nonprofit organization[s]".
+- **Questions:** (1) Does the Claude pass-through need a § 42-521 processor contract with Anthropic (are Anthropic's commercial terms or DPA enough)? (2) Does the per-file choice count as "consent" (§ 42-515(7))? (3) Does the owner count as a "controller" when the data stays in the visitor's browser?
+
+**Nevada (SB 370, 2023), NOT VERIFIED.** The Nevada Legislature's site blocked our automated access (HTTP 403) on 2026-12-30, so we couldn't read the NRS sections it created. Please confirm the citations and whether it applies, alongside the Washington questions above. It is listed here, and the site makes no claims about it beyond naming it on /consumer-health-data.
+
+**FTC Health Breach Notification Rule (16 CFR Part 318), PARTLY VERIFIED.** eCFR and the Federal Register blocked automated access. These quotes come from the FTC's guidance "Complying with FTC's Health Breach Notification Rule" (https://www.ftc.gov/business-guidance/resources/complying-ftcs-health-breach-notification-rule-0, July 2024): a business is a vendor of personal health records if it "offers or maintains a personal health record"; a personal health record is an electronic record of identifiable health information "that has the technical capacity to draw information from multiple sources" and "is managed, shared, and controlled by or primarily for the individual". Unauthorized disclosure counts as a breach. The amendments were published May 30, 2024 and took effect 60 days later (FTC press release, April 26, 2024). **Questions:** Is TrueTotal a vendor of personal health records? A saved case combines a bill and an EOB (multiple sources) and is controlled by the individual, but it lives only on their device. If we are, what would a "breach" look like for data we never hold, and does the Claude pass-through count as an authorized disclosure, given the consent card?
+
+**FTC Act §5.** Our privacy statements must be accurate. The ones most worth checking are "Your bill stays on your device unless you choose otherwise" (home), "Your bill is read on this device. It is not uploaded." (check page, shown only while the Claude reader is off), the consent card, /privacy and /consumer-health-data.
 
 ## 10. Risk that letters look like legal practice
 
-Discussed in M12.
+How the letters work: thirteen templates and four phone scripts, written in plain words in `content/letters` and `content/scripts`. The site fills in facts from the visitor's own bill and answers (amounts, dates, codes, account number, the findings they chose). The visitor types their own name and address, reviews and edits the letter, and sends it themselves. Each letter names its legal basis only where a rule clearly applies and links to official sources. Every page says TrueTotal "is not legal or medical advice", that "We are not a law firm", and that findings are "possible issues". No person at TrueTotal reviews a visitor's situation, and there is no fee.
+
+Questions:
+1. Could filling letters from a visitor's facts and our findings be treated as the unauthorized practice of law in some states? Is it closer to a self-help form or to personal legal advice?
+2. Are the disclaimers in the right places and strong enough (footer, results page, letter builder, /disclaimer, /terms)?
+3. Should any letter be softened, or should any be removed: the Good Faith Estimate dispute summary, the external review request, the debt validation letter, or the credit report dispute?
+4. Does saying which federal rule "applies" in a finding ("Protects you", "Likely a mistake") go too far for a free tool?

@@ -21,6 +21,11 @@ test("reads an uploaded PDF bill on the device and shows every line", async ({ p
   await expectNoSeriousA11yIssues(page);
 });
 
+test("with the Claude reader off, the add step says the bill isn't uploaded", async ({ page }) => {
+  await page.goto("/check");
+  await expect(page.getByText("Your bill is read on this device. It is not uploaded.")).toBeVisible();
+});
+
 test("the sample bill link loads the made-up bill", async ({ page }) => {
   await page.goto("/check?sample=1");
   await expect(page.getByRole("heading", { level: 1, name: "Check what we read" })).toBeVisible({ timeout: 30_000 });
@@ -105,7 +110,7 @@ test("the add step has no serious accessibility issues", async ({ page }) => {
   await expectNoSeriousA11yIssues(page);
 });
 
-test("the sample bill's results explain what to look at, with no errors", async ({ page }, testInfo) => {
+test("the sample bill's results explain what to look at, with no errors", async ({ page }) => {
   const consoleErrors: string[] = [];
   page.on("console", (message) => {
     if (message.type() === "error") consoleErrors.push(message.text());
@@ -119,7 +124,9 @@ test("the sample bill's results explain what to look at, with no errors", async 
   await expect(summary).toContainText("$542.00");
   await expect(page.getByRole("heading", { level: 3, name: "Listed twice: CBC W AUTO DIFF" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 3, name: "More than one day allows: IV PUSH INITIAL" })).toBeVisible();
-  const prices = page.getByRole(testInfo.project.name === "phone" ? "list" : "table", { name: "Your charges compared with what Medicare pays" });
+  // A list on narrow screens, a table on wide ones.
+  const narrow = (page.viewportSize()?.width ?? 1280) < 640;
+  const prices = page.getByRole(narrow ? "list" : "table", { name: "Your charges compared with what Medicare pays" });
   await expect(prices).toBeVisible();
   // Medicare's price covers every unit on the line, and the label says how many.
   await expect(prices).toContainText("Medicare drug payment limit per 1 MG, for 4 units");

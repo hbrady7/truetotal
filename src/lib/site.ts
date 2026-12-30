@@ -5,7 +5,7 @@ export const SITE = {
   name: "TrueTotal",
   url: "https://truetotal.vercel.app",
   description:
-    "Check a US medical bill for possible mistakes, free. See what looks wrong in plain English, learn your rights, and get letters to fix it. No account. Your bill stays on your device.",
+    "Check a US medical bill for possible mistakes, free. See what looks wrong in plain English, learn your rights, and get letters to fix it. No account. Your bill stays on your device unless you choose otherwise.",
   /** Pre-launch every page is noindex. Launch sets this to true. */
   indexingAllowed: false,
   /**

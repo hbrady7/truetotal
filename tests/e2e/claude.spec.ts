@@ -5,6 +5,9 @@ import { expectNoSeriousA11yIssues, fileInput, SAMPLE, SAMPLE_PHOTO } from "./he
 // These tests pretend the owner added an API key: the health check says the reader is on, and
 // /api/read and /api/summary answer with made-up results. Nothing reaches Anthropic.
 test.describe.configure({ timeout: 120_000 });
+// Playwright can't intercept requests from a page the service worker controls in Safari's engine,
+// so these tests run without it (the service worker never handles /api/ requests anyway).
+test.use({ serviceWorkers: "block" });
 
 const lines = (page: Page) => page.getByRole("list", { name: /^Lines from/ }).locator(":scope > li");
 
@@ -66,6 +69,8 @@ test("with the Claude reader on, the person chooses, and nothing is sent unless 
   const sent = countCalls(page, "/api/read");
   await page.goto("/check");
   await fileInput(page).setInputFiles(SAMPLE_PHOTO);
+  // With the reader on, the add step no longer promises the bill stays on the device.
+  await expect(page.getByText("Nothing is sent unless you pick Claude.")).toBeVisible();
   const choice = page.getByRole("group", { name: "How should we read this file?" });
   await expect(choice).toBeVisible();
   await expect(choice).toBeFocused();

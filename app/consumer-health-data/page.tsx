@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function ConsumerHealthDataPage() {
   return (
-    <PageShell eyebrow="Policies" title="Consumer health data policy" updated="December 27, 2026">
+    <PageShell eyebrow="Policies" title="Consumer health data policy" updated="December 30, 2026">
       <p className="lede">
         Some states, such as Washington, Nevada and Connecticut, have laws about &quot;consumer
         health data&quot;: information that could reveal something about a person&apos;s health. A
@@ -20,9 +20,10 @@ export default function ConsumerHealthDataPage() {
 
       <SummaryBox>
         <p>
-          We do not collect, keep, sell or share consumer health data. Your bill and everything
-          about it stay on your device. The only time health information leaves your device is when
-          you choose &quot;Read with Claude&quot;, and then only to be read.
+          Your bill and everything about it stay on your device. We don&apos;t keep, sell or share
+          your health data. The only time it leaves your device is when you choose &quot;Read with
+          Claude&quot;: then our server receives the pages you pick, passes them to Anthropic to be
+          read, and keeps nothing.
         </p>
       </SummaryBox>
 
@@ -30,7 +31,9 @@ export default function ConsumerHealthDataPage() {
       <p>
         A medical bill can show the care you received, the provider, dates of service, codes for
         services, amounts charged and paid, and insurance details. When you use TrueTotal, this
-        information is read and kept on your own device. We do not receive it.
+        information is read and kept on your own device. We don&apos;t receive it, except the pages
+        you send when you choose &quot;Read with Claude&quot;, which our server passes straight to
+        Anthropic and doesn&apos;t keep.
       </p>
 
       <h2>Why it is used</h2>

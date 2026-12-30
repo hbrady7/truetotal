@@ -171,7 +171,10 @@ export function CodeLookup() {
         className="card grid gap-4 p-5 sm:grid-cols-[1fr_10rem_auto] sm:items-end"
         onSubmit={(e) => {
           e.preventDefault();
-          void search(query);
+          // Read the box itself: on a slow phone, someone can type before the page's scripts load.
+          const typed = String(new FormData(e.currentTarget).get("q") ?? query);
+          setQuery(typed);
+          void search(typed);
         }}
       >
         <div>
@@ -180,6 +183,7 @@ export function CodeLookup() {
           </label>
           <input
             id={`${id}-q`}
+            name="q"
             aria-describedby={`${id}-q-hint`}
             className="mt-1 w-full rounded-md border border-rule-strong bg-card px-3 py-2 text-lg"
             value={query}

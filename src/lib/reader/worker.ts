@@ -45,6 +45,15 @@ export type WorkerResponse =
 // Absolute URLs: inside a worker there is no document to resolve relative paths against.
 const ASSET_BASE = new URL(`/pdfjs/${pdfjs.version}/`, self.location.origin).href;
 pdfjs.GlobalWorkerOptions.workerSrc = `${ASSET_BASE}pdf.worker.min.mjs`;
+// pdf.js decides whether its worker may fetch fonts itself by looking at `document`, which doesn't
+// exist in this worker, so say so. Without it, Safari (where pdf.js runs in this thread instead of
+// its own worker) can't load the standard fonts it needs to draw scanned pages for OCR.
+const PDF_PARAMS = {
+  standardFontDataUrl: `${ASSET_BASE}standard_fonts/`,
+  wasmUrl: `${ASSET_BASE}wasm/`,
+  useWorkerFetch: true,
+  enableXfa: false,
+};
 
 const scope = self as unknown as {
   postMessage(message: WorkerResponse): void;
@@ -69,11 +78,7 @@ async function readPdf(id: string, name: string, data: ArrayBuffer) {
   const ocrPages = new Map<number, PageText>();
   const skipped: number[] = [];
   const result = await extractPdfText(pdfjs as unknown as PdfJsLike, new Uint8Array(data), {
-    extraParams: {
-      standardFontDataUrl: `${ASSET_BASE}standard_fonts/`,
-      wasmUrl: `${ASSET_BASE}wasm/`,
-      enableXfa: false,
-    },
+    extraParams: PDF_PARAMS,
     onPageWithoutText: async (page, n) => {
       if (ocrPages.size >= MAX_OCR_PAGES || !page.render) {
         skipped.push(n);
@@ -156,7 +161,7 @@ async function prepareForClaude(id: string, source: "photos" | "pdf", files: Arr
     const data = files[0]!;
     const result = await extractPdfText(pdfjs as unknown as PdfJsLike, new Uint8Array(data.slice(0)), {
       maxPages: MAX_PAGES,
-      extraParams: { standardFontDataUrl: `${ASSET_BASE}standard_fonts/`, wasmUrl: `${ASSET_BASE}wasm/`, enableXfa: false },
+      extraParams: PDF_PARAMS,
     });
     if (result.pagesWithoutText.length === 0) {
       const pages: PageInput[] = textOfPages(result.pages).map((text) => ({ type: "text", text: text.slice(0, 60_000) }));
@@ -167,7 +172,7 @@ async function prepareForClaude(id: string, source: "photos" | "pdf", files: Arr
       const images: Uint8Array[] = [];
       await extractPdfText(pdfjs as unknown as PdfJsLike, new Uint8Array(data.slice(0)), {
         maxPages: MAX_PAGES,
-        extraParams: { standardFontDataUrl: `${ASSET_BASE}standard_fonts/`, wasmUrl: `${ASSET_BASE}wasm/`, enableXfa: false },
+        extraParams: PDF_PARAMS,
         onPage: async (page) => {
           images.push(await pdfPageJpeg(page as unknown as RenderablePage, longEdge, quality));
         },

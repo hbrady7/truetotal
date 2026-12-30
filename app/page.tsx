@@ -91,7 +91,7 @@ export default function HomePage() {
           </h1>
           <p className="mt-5 max-w-xl text-lg text-ink-soft">
             Add a photo or PDF. We point out anything that looks wrong, explain it in plain English,
-            and help you write letters to fix it. No account. Your bill stays on your device.
+            and help you write letters to fix it. No account. Your bill stays on your device unless you choose otherwise.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             {/* No prefetch: keeps the home page light; the checker loads on click. */}

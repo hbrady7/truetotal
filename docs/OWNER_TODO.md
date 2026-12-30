@@ -10,14 +10,19 @@ Each item has exact click steps. Nothing here needs code or a terminal. Items ma
 
 ## Before launch (collected as we go)
 
+- **Turn off Vercel's AI training on your data (about 2 minutes, recommended).** Vercel's terms say that on the free Hobby plan it "may use Your Content to train our artificial intelligence" unless you opt out (Vercel Terms of Service §3, checked December 30, 2026). For a site about medical bills, opt out:
+  1. In the Vercel dashboard, click **Team Settings** at the top left (not Account Settings).
+  2. Click **Data Preferences**.
+  3. Switch it from **Opt-In** to **Opt-Out**.
+  These steps are from Vercel's changelog post "Updates to Terms of Service" (March 17, 2026); if the menu has moved, search the dashboard for "Data Preferences". The change applies from then on.
+
 - Operator name and contact address for the About, Privacy and Terms pages (placeholders are in the site until you provide them).
 - Pick the final name, or keep the working name TrueTotal.
-- Open these 13 state complaint pages in a normal browser and tell Claude if any address is wrong or doesn't take consumer complaints. They block automated checks, so the site marks them unconfirmed until you do (each takes about a minute):
+- Open these 12 state complaint pages in a normal browser and tell Claude if any address is wrong or doesn't take consumer complaints. They block automated checks, so the site marks them unconfirmed until you do (each takes about a minute):
   - AK: Alaska Division of Insurance, Consumer Services — https://commerce.alaska.gov/web/ins/Consumers/Complaints
   - AK: Alaska Department of Law (Attorney General), Consumer Protection Unit — https://www.law.alaska.gov/consumer/cp_complaint.html
   - AR: Arkansas Insurance Department, Consumer Services Division — https://insurance.arkansas.gov/
   - AZ: Arizona Department of Insurance and Financial Institutions, Consumer Services — https://difi.az.gov/faq/where-can-consumers-turn-help-or-file-complaint
-  - CO: Colorado Division of Insurance, Consumer Services — https://doi.colorado.gov/for-consumers/ask-a-question-or-file-a-complaint
   - KS: Kansas Insurance Department, Consumer Assistance Division — https://insurance.kansas.gov/
   - KS: Kansas Attorney General, Consumer Protection Division — https://ag.ks.gov/
   - LA: Louisiana Department of Insurance — https://www.ldi.la.gov/OnlineServices/ConsumerComplaintForm/Complaints

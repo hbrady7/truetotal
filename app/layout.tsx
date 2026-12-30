@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { PageViewAnalytics } from "@/components/page-view-analytics";
+import { EARLY_INPUT_SCRIPT, InputRescue } from "@/components/input-rescue";
 import { ServiceWorkerRegistration } from "@/components/sw-register";
 import { SITE } from "@/lib/site";
 import "./globals.css";
@@ -57,6 +58,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable}`}>
       <body className="flex min-h-dvh flex-col antialiased">
+        {/* Remembers early typing until the page's scripts load (see InputRescue). */}
+        <script dangerouslySetInnerHTML={{ __html: EARLY_INPUT_SCRIPT }} />
         <a href="#main" className="skip-link">
           Skip to main content
         </a>
@@ -66,6 +69,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <SiteFooter />
         <ServiceWorkerRegistration />
+        <InputRescue />
         {/* Vercel serves the analytics script only on its own deployments. */}
         {process.env.VERCEL ? <PageViewAnalytics /> : null}
       </body>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type DragEvent } from "react";
+import { claudeStatus } from "@/lib/claude/status";
 import type { CaseDocument } from "@/lib/model";
 import { DOCUMENT_KIND_LABELS } from "@/lib/model/constants";
 import { plural } from "./format";
@@ -67,7 +68,7 @@ function ReadChoiceCard({ choice, onChoose, onCancel }: { choice: NonNullable<Ad
           <p className="mt-3 text-sm text-ink-soft">
             The pages are sent to Anthropic&apos;s Claude to be read, and what it reads comes straight back to you. We don&apos;t store the pages or keep a
             record of what they say. Anthropic deletes what it receives within 30 days, unless a safety review or the law requires keeping it, and by
-            default doesn&apos;t use it to train its models.{" "}
+            default doesn&apos;t use it to train its models. You choose for each file.{" "}
             <a href="/privacy#claude" className="font-semibold text-primary underline">
               More about privacy
             </a>
@@ -93,6 +94,15 @@ export function AddStep(props: AddStepProps) {
   const [pasted, setPasted] = useState("");
   const pasteId = useId();
   const busy = reading !== null || props.photoCheck !== null || props.choice !== null;
+  // With the optional Claude reader on, a file may leave the device, so the promise below changes.
+  const [readerOn, setReaderOn] = useState(false);
+  useEffect(() => {
+    let live = true;
+    void claudeStatus().then((s) => live && setReaderOn(s === "on"));
+    return () => {
+      live = false;
+    };
+  }, []);
 
   const openCamera = (target: string | null) => {
     cameraTarget.current = target;
@@ -180,7 +190,9 @@ export function AddStep(props: AddStepProps) {
               Take a photo
             </button>
           </div>
-          <p className="text-sm text-ink-soft">Your bill is read on this device. It is not uploaded.</p>
+          <p className="text-sm text-ink-soft">
+            {readerOn ? "You'll choose how it's read. Nothing is sent unless you pick Claude." : "Your bill is read on this device. It is not uploaded."}
+          </p>
         </div>
 
         <div ref={statusRef} aria-live="polite" role="status" className="mt-4 min-h-6 scroll-mb-4">

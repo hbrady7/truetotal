@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
+import { SITE } from "@/lib/site";
 
-// Pre-launch: crawlers may fetch pages (so they see the noindex tags) but nothing is listed.
+// Crawlers may fetch pages (so before launch they see the noindex tags). The sitemap is listed once
+// indexing is allowed at launch.
 export default function robots(): MetadataRoute.Robots {
-  return { rules: [{ userAgent: "*", allow: "/" }] };
+  return { rules: [{ userAgent: "*", allow: "/" }], ...(SITE.indexingAllowed ? { sitemap: `${SITE.url}/sitemap.xml` } : {}) };
 }

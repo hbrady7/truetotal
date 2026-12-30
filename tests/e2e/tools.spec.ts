@@ -99,3 +99,19 @@ test("guides have a summary, deadlines and dated sources", async ({ page }) => {
   const missing = await page.goto("/guides/not-a-guide");
   expect(missing?.status()).toBe(404);
 });
+
+test("what someone types before the page's scripts load still counts", async ({ page }) => {
+  // Hold the scripts back, like a slow phone, and type as soon as the fields appear.
+  let release!: () => void;
+  const scriptsMayLoad = new Promise<void>((resolve) => (release = resolve));
+  await page.route(/\/_next\/static\/chunks\/.*\.js/, async (route) => {
+    await scriptsMayLoad;
+    await route.continue();
+  });
+  await page.goto("/tools/financial-help", { waitUntil: "commit" });
+  await page.getByLabel("How many people are in your household?").fill("4");
+  await page.getByLabel("What's your household's yearly income before taxes?").fill("40,000");
+  release();
+  await expect(page.getByRole("region", { name: /help/ })).toContainText("about 121% of the 2026 federal poverty guideline", { timeout: 30_000 });
+  await expect(page.getByLabel("How many people are in your household?")).toHaveValue("4");
+});
