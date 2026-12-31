@@ -176,9 +176,24 @@ const finders = {
   },
 
   async poverty(source) {
-    const years = [...(await fetchText(source.page)).matchAll(/\b(20\d{2}) Poverty Guidelines\b/g)].map((m) => Number(m[1]));
-    if (years.length === 0) throw new Error("no poverty guideline year on the page");
-    const year = Math.max(...years);
+    let year;
+    try {
+      const years = [...(await fetchText(source.page)).matchAll(/\b(20\d{2}) Poverty Guidelines\b/g)].map((m) => Number(m[1]));
+      if (years.length === 0) throw new Error("no poverty guideline year on the page");
+      year = Math.max(...years);
+    } catch {
+      // ASPE sometimes refuses automated requests; HHS also publishes each update in the Federal Register.
+      const next = Number(source.year) + 1;
+      const query = new URLSearchParams({
+        "conditions[term]": '"Annual Update of the HHS Poverty Guidelines"',
+        "conditions[agencies][]": "health-and-human-services-department",
+        "conditions[publication_date][gte]": `${next}-01-01`,
+        per_page: "5",
+      });
+      query.append("fields[]", "title");
+      const list = JSON.parse(await fetchText(`https://www.federalregister.gov/api/v1/documents.json?${query}`));
+      year = (list.results ?? []).some((r) => r.title === "Annual Update of the HHS Poverty Guidelines") ? next : Number(source.year);
+    }
     return { latest: String(year), changes: year > Number(source.year) ? { year, version: String(year) } : null };
   },
 
