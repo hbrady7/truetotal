@@ -94,6 +94,12 @@ Choices a future session needs to know, newest at the bottom of each section. Da
 - **2026-12-30 — `upgrade-insecure-requests` only on Vercel.** Safari applies it to `http://127.0.0.1`, so every page's scripts failed to load in the WebKit tests (Chrome exempts local addresses). The directive is now sent only in Vercel builds (`VERCEL=1`), which are always HTTPS with HSTS; local HTTP builds leave it out. Everything the site loads is same-origin, so on HTTPS it changes nothing.
 - **2026-12-29 — Line explanations in the review step.** Each charge shows "What this is" (our own description of the code), "Department" (our revenue code category) and a link to the code's Medicare price in the code lookup. Revenue codes and CPT descriptions stay in our own words.
 
+## Launch (2026-12-31)
+
+- **Speed check: the standard test (the owner's decision).** Lighthouse runs with its standard phone settings (no per-machine CPU calibration). Performance 90+, accessibility 100, best practices and SEO 95+, LCP under 2 s, CLS under 0.05 and the home page's 150 KiB script budget stay hard gates; Total Blocking Time is reported as a warning. The spec's real responsiveness budget, Interaction to Next Paint under 200 ms, is tested directly (`tests/e2e/responsiveness.spec.ts`): Chrome's Event Timing API through the whole checker and the tools on a phone-sized screen with a 4x slower CPU (slowest tap 48 ms at launch).
+- **Contact through GitHub issues on a public repository (the owner's decision).** The operator is Hollis Brady. The repository was made public so visitors can open issues; the issue form says everything is public and asks people not to include anything from their bill, their name or their health. The secret scan covers the whole history on every push.
+- **Indexing on.** `SITE.indexingAllowed` is true: no `noindex`, robots.txt lists the sitemap, and `/sitemap.xml` lists every public page, guide and state (not Saved cases or the offline page). SEO is now measured with the crawlability audit included.
+
 ## Automation (M11)
 
 - **2026-12-30 — Scheduled jobs live in site.yml, keyed by their cron line** (`github.event.schedule`), so each schedule runs only its own jobs. Every job can also run by hand ("Run every scheduled job now") or be rehearsed with `[jobs]` in a push's commit message. Rehearsals check a local build, because schedules run from `main` and the live site is only "Coming soon" until launch, and they never open issues.

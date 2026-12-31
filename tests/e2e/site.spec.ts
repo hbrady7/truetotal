@@ -9,15 +9,24 @@ test("home page shows the headline and the main actions", async ({ page }) => {
   await expect(page.getByRole("table")).toContainText("Amount due");
 });
 
-test("every page has one h1, a title and noindex before launch", async ({ page }) => {
+test("every page has one h1, a title, and can be indexed", async ({ page }) => {
   test.setTimeout(120_000);
   for (const path of PAGES) {
     const response = await page.goto(path);
     expect(response?.status(), path).toBe(200);
     await expect(page.locator("h1"), path).toHaveCount(1);
     expect(await page.title(), path).toMatch(/TrueTotal/);
-    expect(response?.headers()["x-robots-tag"], path).toBe("noindex, nofollow");
+    expect(response?.headers()["x-robots-tag"], path).toBeUndefined();
+    await expect(page.locator('meta[name="robots"][content*="noindex"]'), path).toHaveCount(0);
   }
+});
+
+test("robots.txt lists the sitemap, and the sitemap lists every guide and state", async ({ request }) => {
+  expect(await (await request.get("/robots.txt")).text()).toContain("Sitemap: https://truetotal.vercel.app/sitemap.xml");
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  expect(sitemap).toContain("<loc>https://truetotal.vercel.app/check</loc>");
+  expect(sitemap).toContain("<loc>https://truetotal.vercel.app/guides/surprise-bills</loc>");
+  expect((sitemap.match(/\/states\/[a-z]{2}</g) ?? []).length).toBe(51);
 });
 
 test("security headers allow only this site", async ({ request }) => {

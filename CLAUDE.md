@@ -14,7 +14,7 @@ TrueTotal is a free, private, no-account US medical bill checker. The full spec 
 - **$0.** Only GitHub (free), Vercel (Hobby) and Claude. No other services, trials, cards, CDNs, font services, analytics vendors or databases. The Claude API is used only through `ANTHROPIC_API_KEY` if the owner adds it, never through Vercel AI Gateway.
 - **Private.** Bills, answers, findings and letters live in the browser. Server routes keep nothing and never log bodies, images, extracted text or model output.
 - **Works without AI.** Every feature must work with no API key.
-- **Never merge to `main`** before the owner says "launch". Work on the `build` branch. Keep the "Launch: full site" PR open.
+- **Launched 2026-12-31.** Work on the `build` branch; changes reach `main` (production) only through a pull request with every check green, merged as the owner (`Hollis Brady`), never with failing checks.
 - **Honest.** No "HIPAA compliant", no "AI lawyer", no promised savings, no invented statistics. Say "possible", "likely", "worth asking about".
 - **No AMA CPT descriptor text** and no NUBC revenue code descriptions. Write our own plain-English explanations.
 - **Verify every legal rule, deadline, dollar threshold and URL** against an official source and record the citation and date checked (B.9). If you can't confirm it, mark it `unverified`, keep it out of the product, and list it in `docs/LAWYER_REVIEW.md`.

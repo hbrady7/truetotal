@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell, SummaryBox } from "@/components/page-shell";
-import { SITE } from "@/lib/site";
+import { ContactLine } from "@/components/contact";
 
 export const metadata: Metadata = {
   title: "Privacy",
@@ -119,7 +119,7 @@ export default function PrivacyPage() {
 
       <h2>Contact</h2>
       <p>
-        {SITE.operator.name}. {SITE.operator.contact}.
+        <ContactLine />
       </p>
     </PageShell>
   );

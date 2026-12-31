@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell } from "@/components/page-shell";
 import { SITE } from "@/lib/site";
+import { ContactLine } from "@/components/contact";
 
 export const metadata: Metadata = {
   title: "Who made this",
@@ -52,7 +53,9 @@ export default function AboutPage() {
       </ul>
 
       <h2>Contact</h2>
-      <p>{SITE.operator.contact}.</p>
+      <p>
+        <ContactLine withName={false} />
+      </p>
     </PageShell>
   );
 }

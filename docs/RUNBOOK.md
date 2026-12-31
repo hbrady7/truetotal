@@ -4,8 +4,8 @@ How the site runs and how to fix common problems.
 
 ## Branches and deploys
 
-- `main` is production (`truetotal.vercel.app`). Until launch it only shows "Coming soon".
-- `build` holds the full site. Every push to `build` makes a private Vercel preview (you must be logged in to Vercel to see it).
+- `main` is production (`truetotal.vercel.app`), live since the launch on 2026-12-31.
+- `build` is where changes are made. Every push to `build` makes a private Vercel preview (you must be logged in to Vercel to see it). Changes reach production through a pull request from `build` into `main` with every check green; merge commits must be authored by the owner, or Vercel's Hobby plan won't deploy them.
 - Pushes that only change `docs/`, `README.md`, `CLAUDE.md`, `AGENTS.md`, `.github/` or `evals/reports/` skip the Vercel build (`scripts/vercel-ignore.sh`).
 
 ## CI
@@ -19,7 +19,7 @@ All jobs are in `.github/workflows/site.yml`:
 
 - `npm run verify` — everything (needs Google Chrome installed).
 - `npm run test:e2e` — Playwright only (builds must exist: run `npm run build` first).
-- `npm run test:lighthouse` — Lighthouse CI on the local production build.
+- `npm run test:lighthouse` — Lighthouse CI on the local production build, with Lighthouse's standard phone settings. Total Blocking Time is a warning; taps are tested directly in `tests/e2e/responsiveness.spec.ts` (under 200 ms with a 4x slower CPU).
 
 ## Scheduled jobs
 

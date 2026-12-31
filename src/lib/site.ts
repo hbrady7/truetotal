@@ -1,20 +1,17 @@
 /**
- * Site-wide settings. Launch flips `indexingAllowed` to true (see docs/RUNBOOK.md).
+ * Site-wide settings. `indexingAllowed` turned on at launch (2026-12-31).
  */
 export const SITE = {
   name: "TrueTotal",
   url: "https://truetotal.vercel.app",
   description:
     "Check a US medical bill for possible mistakes, free. See what looks wrong in plain English, learn your rights, and get letters to fix it. No account. Your bill stays on your device unless you choose otherwise.",
-  /** Pre-launch every page is noindex. Launch sets this to true. */
-  indexingAllowed: false,
-  /**
-   * Operator details shown on the About, Privacy and Terms pages.
-   * Placeholders until the owner provides them (docs/OWNER_TODO.md).
-   */
+  /** Search engines may index the site (false before launch: noindex everywhere, empty sitemap). */
+  indexingAllowed: true,
+  /** Who runs the site, and where to reach them (GitHub issues are public). */
   operator: {
-    name: "[Operator name — to be added before launch]",
-    contact: "[Contact address — to be added before launch]",
+    name: "Hollis Brady",
+    contactUrl: "https://github.com/hbrady7/truetotal/issues/new/choose",
   },
 } as const;
 

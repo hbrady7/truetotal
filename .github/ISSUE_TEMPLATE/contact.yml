@@ -1,0 +1,20 @@
+name: Question, problem or idea
+description: Tell us what happened or what you'd like TrueTotal to do.
+labels: ["contact"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Everything you write here is public.** Please don't include anything from your bill, your name, your insurance details, or anything about your health. Describe the problem in general terms instead, for example "a line with two codes was read as one".
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, or what would help?
+      description: Which page you were on, what you did, and what you expected.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Phone or computer, and browser (optional)
+      placeholder: For example, iPhone with Safari

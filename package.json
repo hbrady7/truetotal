@@ -20,7 +20,7 @@
     "test": "vitest run --coverage",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
-    "test:lighthouse": "node scripts/lighthouse-calibrate.mjs && lhci autorun",
+    "test:lighthouse": "lhci autorun",
     "verify:light": "npm run letters:check && npm run guides:check && npm run typecheck && npm run lint && npm run test && npm run data:validate && npm run evals && npm run build && npm run check:secrets && npm run audit",
     "eval:reader": "tsx evals/reader-text.ts --set tune && tsx evals/reader-text.ts --set holdout",
     "sample": "tsx tests/synth/sample.ts",

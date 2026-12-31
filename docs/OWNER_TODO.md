@@ -4,11 +4,8 @@ Each item has exact click steps. Nothing here needs code or a terminal. Items ma
 
 ## Open
 
-- **Decide how the speed check should work (one reply is enough).** The launch PR's automated checks run Lighthouse, Google's page-speed test. One check I added myself, "Total Blocking Time ≤ 200 ms", fails on GitHub's test machines even though every page scores well. The spec itself asks for a performance score of 90+ and for taps to respond in under 200 ms. I tried adjusting the test to each machine, but that made the check much stricter on GitHub instead of fairer. I won't loosen a check without your OK. Reply with one of:
-  - **"Keep it strict"**: I'll keep the check as it is and keep working to make pages lighter. Automated checks on the PR stay red until that works, which may take a while, since most of the cost is the framework itself.
-  - **"Use the standard test"** (recommended): go back to Lighthouse's standard phone settings, keep the 90+ score and every other check as hard gates, keep Total Blocking Time visible in the report but not blocking, and add a direct test that taps on key pages respond within 200 ms (the spec's real budget).
-
-## Before launch (collected as we go)
+- **Watch the repository so its issues reach your email** (about 1 minute). The repository is public and the site's contact link sends people to its issues; the scheduled jobs open issues there too. On GitHub, open hbrady7/truetotal, click **Watch**, then **All Activity** (or **Custom** → **Issues**).
+- **Set up the monthly check-up** (about 5 minutes, free with your Claude plan): see "Monthly check-up" in docs/RUNBOOK.md for where to paste the prompt.
 
 - **Turn off Vercel's AI training on your data (about 2 minutes, recommended).** Vercel's terms say that on the free Hobby plan it "may use Your Content to train our artificial intelligence" unless you opt out (Vercel Terms of Service §3, checked December 30, 2026). For a site about medical bills, opt out:
   1. In the Vercel dashboard, click **Team Settings** at the top left (not Account Settings).
@@ -16,8 +13,6 @@ Each item has exact click steps. Nothing here needs code or a terminal. Items ma
   3. Switch it from **Opt-In** to **Opt-Out**.
   These steps are from Vercel's changelog post "Updates to Terms of Service" (March 17, 2026); if the menu has moved, search the dashboard for "Data Preferences". The change applies from then on.
 
-- Operator name and contact address for the About, Privacy and Terms pages (placeholders are in the site until you provide them).
-- Pick the final name, or keep the working name TrueTotal.
 - Open these 12 state complaint pages in a normal browser and tell Claude if any address is wrong or doesn't take consumer complaints. They block automated checks, so the site marks them unconfirmed until you do (each takes about a minute):
   - AK: Alaska Division of Insurance, Consumer Services — https://commerce.alaska.gov/web/ins/Consumers/Complaints
   - AK: Alaska Department of Law (Attorney General), Consumer Protection Unit — https://www.law.alaska.gov/consumer/cp_complaint.html
@@ -38,8 +33,10 @@ Each item has exact click steps. Nothing here needs code or a terminal. Items ma
   3. In Vercel, open the **truetotal** project, then **Settings**, then **Environment Variables**. Add the name `ANTHROPIC_API_KEY`, paste the key as the value, leave all environments checked, and click **Save**.
   4. In GitHub, open the repository, then **Settings**, then **Secrets and variables**, then **Actions**. Click **New repository secret**, name it `ANTHROPIC_API_KEY`, paste the same key, and click **Add secret**. This lets the twice-weekly quality test check Claude's reading (about $3–4 a run from the same credits).
   5. Tell Claude "API key added". Never paste the key into a chat with anyone, Claude included.
-- Look at the preview, get the lawyer review done, then say "launch".
 
 ## Done
 
-_Nothing yet._
+- 2026-12-31: **Launch.** You said "launch - it is ready" (lawyer review and preview done).
+- 2026-12-31: **Speed check:** use the standard test (Lighthouse's standard phone settings; Total Blocking Time reported but not blocking; a direct test that taps respond within 200 ms).
+- 2026-12-31: **Operator and contact:** Hollis Brady; people reach you by opening an issue on the (now public) GitHub repository, with a form that warns them not to post bill or health details.
+- 2026-12-31: **Name:** TrueTotal.

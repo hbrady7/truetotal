@@ -1,17 +1,8 @@
-// Lighthouse CI on the local production build (Part G, gate 6).
-// `is-crawlable` is skipped so SEO is measured as if indexing were allowed:
-// pre-launch pages are deliberately noindex.
-const fs = process.getBuiltinModule("node:fs");
-const path = process.getBuiltinModule("node:path");
-
-// The CPU slowdown that emulates a mid-tier phone on this machine, measured by
-// scripts/lighthouse-calibrate.mjs just before the run (`npm run test:lighthouse`).
-let calibration = null;
-try {
-  calibration = JSON.parse(fs.readFileSync(path.join("node_modules", ".cache", "lighthouse-calibration.json"), "utf8"));
-} catch {
-  console.warn("No Lighthouse CPU calibration found; using Lighthouse's default 4x slowdown. Run `npm run test:lighthouse`.");
-}
+// Lighthouse CI on the local production build (Part G, gate 6), with Lighthouse's standard
+// phone settings (a mid-range phone on a slow connection, 4x CPU slowdown).
+// Total Blocking Time is reported but doesn't block (the owner's decision, 2026-12-31): it
+// depends heavily on the test machine. The spec's responsiveness budget, Interaction to Next
+// Paint under 200 ms, is tested directly in tests/e2e/responsiveness.spec.ts.
 
 const PORT = 3200;
 // LIGHTHOUSE_URL checks a running site (the weekly check of the live site) instead of a local build.
@@ -28,7 +19,7 @@ const categoryAssertions = {
   "categories:seo": ["error", { minScore: 0.95, ...median }],
   "largest-contentful-paint": ["error", { maxNumericValue: 2000, ...median }],
   "cumulative-layout-shift": ["error", { maxNumericValue: 0.05, ...median }],
-  "total-blocking-time": ["error", { maxNumericValue: 200, ...median }],
+  "total-blocking-time": ["warn", { maxNumericValue: 200, ...median }],
 };
 
 module.exports = {
@@ -40,9 +31,7 @@ module.exports = {
       url: [`${base}/?warmup`, ...pages.map((p) => base + p)],
       numberOfRuns: 3,
       settings: {
-        skipAudits: ["is-crawlable"],
         chromeFlags: "--no-sandbox --headless=new",
-        ...(calibration ? { throttling: { cpuSlowdownMultiplier: calibration.multiplier } } : {}),
       },
     },
     assert: {

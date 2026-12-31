@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageShell } from "@/components/page-shell";
-import { SITE } from "@/lib/site";
+import { ContactLine } from "@/components/contact";
 
 export const metadata: Metadata = {
   title: "Accessibility",
@@ -48,7 +48,7 @@ export default function AccessibilityPage() {
       <p>
         If something doesn&apos;t work for you, please tell us what page you were on and what happened.
         {" "}
-        {SITE.operator.contact}.
+        <ContactLine withName={false} />
       </p>
     </PageShell>
   );
