@@ -1,0 +1,38 @@
+{
+  "dataset": "hcpcs",
+  "title": "HCPCS Level II codes (quarterly update)",
+  "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+  "page": "https://www.cms.gov/medicare/coding-billing/healthcare-common-procedure-system/quarterly-update",
+  "version": "2027q1",
+  "effectiveFrom": "2027-01-01",
+  "url": "https://www.cms.gov/files/zip/january-2027-alpha-numeric-hcpcs-file.zip",
+  "expectedRows": {
+    "codes": [
+      6000,
+      12000
+    ]
+  },
+  "license": "HCPCS Level II codes and descriptions are public (maintained by CMS). Dental (D) codes are copyrighted by the American Dental Association and are not published. CPT (Level I) codes are not in this file.",
+  "notes": "A code is valid from its added date through its termination date, which CMS defines as the last date the code may be used. Codes terminated long ago drop out of the file, so a code we can't find is 'worth asking about', not proof of a mistake.",
+  "lastRun": {
+    "title": "HCPCS Level II codes (quarterly update)",
+    "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+    "page": "https://www.cms.gov/medicare/coding-billing/healthcare-common-procedure-system/quarterly-update",
+    "version": "2027q1",
+    "effectiveFrom": "2027-01-01",
+    "retrieved": "2026-12-28",
+    "rows": {
+      "codes": 8929
+    },
+    "files": [
+      {
+        "url": "https://www.cms.gov/files/zip/january-2027-alpha-numeric-hcpcs-file.zip",
+        "bytes": 2579021,
+        "sha256": "3431c598c98c8a0821c15e1eb558f4db5dc6adbb9a4382e7a5d1e389bf2106dd"
+      }
+    ],
+    "path": "/data/hcpcs/2027q1/",
+    "license": "HCPCS Level II codes and descriptions are public (maintained by CMS). Dental (D) codes are copyrighted by the American Dental Association and are not published. CPT (Level I) codes are not in this file.",
+    "notes": "A code is valid from its added date through its termination date, which CMS defines as the last date the code may be used. Codes terminated long ago drop out of the file, so a code we can't find is 'worth asking about', not proof of a mistake."
+  }
+}

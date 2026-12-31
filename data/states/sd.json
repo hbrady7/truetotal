@@ -1,0 +1,93 @@
+{
+  "state": "SD",
+  "name": "South Dakota",
+  "lastVerified": "2026-12-28",
+  "surpriseBilling": {
+    "stateLaw": "none",
+    "summary": "South Dakota has no surprise billing law of its own. State insurance law limits your copay and coinsurance for out-of-network emergency care, but it says the provider may still bill you the rest. The federal No Surprises Act is what protects you from most surprise bills.",
+    "citations": [
+      { "title": "SDCL 58-17H-7 (cost sharing for out-of-network emergency services)", "url": "https://sdlegislature.gov/Statutes/58-17H-7", "checked": "2026-12-28" },
+      { "title": "SDCL 58-17H-8 (covered person may be billed the excess over the carrier's payment)", "url": "https://sdlegislature.gov/Statutes/58-17H-8", "checked": "2026-12-28" }
+    ],
+    "groundAmbulance": {
+      "protected": "no",
+      "summary": "South Dakota has no law protecting patients from ground ambulance balance bills. A 2026 bill to ban these bills failed in the state Senate, 17 to 16.",
+      "citations": [
+        { "title": "South Dakota Legislature: SB 211 (2026), Ambulance Balance Billing Protection Act, failed", "url": "https://sdlegislature.gov/Session/Bill/27221", "checked": "2026-12-28" }
+      ]
+    }
+  },
+  "charityCare": {
+    "stateLaw": "no",
+    "summary": "We found no South Dakota law requiring hospitals to give free or discounted care. Ask the hospital whether it has a financial assistance policy.",
+    "freeCareUpToFplPercent": null,
+    "discountUpToFplPercent": null,
+    "appliesTo": null,
+    "citations": []
+  },
+  "medicalDebt": {
+    "creditReporting": {
+      "status": "none",
+      "summary": "South Dakota has no law of its own that limits reporting medical debt to credit bureaus. A 2025 bill to ban this failed in the House.",
+      "citations": [
+        { "title": "South Dakota Legislature: HB 1058 (2025), medical debt credit reporting, failed", "url": "https://sdlegislature.gov/Session/Bill/25526", "checked": "2026-12-28" }
+      ]
+    },
+    "interestCap": {
+      "status": "none",
+      "summary": "South Dakota has no special interest cap for medical debt. Court judgments, including those for medical bills, earn 10% interest a year. If you agreed to pay interest but no rate was set, the most allowed is 12% a year.",
+      "maxAnnualPercent": null,
+      "citations": [
+        { "title": "SDCL 54-3-5.1 (interest on judgments at the Category B rate)", "url": "https://sdlegislature.gov/Statutes/54-3-5.1", "checked": "2026-12-28" },
+        { "title": "SDCL 54-3-16 (official state interest rates)", "url": "https://sdlegislature.gov/Statutes/54-3-16", "checked": "2026-12-28" },
+        { "title": "SDCL 54-3-4 (maximum rate where no rate specified)", "url": "https://sdlegislature.gov/Statutes/54-3-4", "checked": "2026-12-28" }
+      ]
+    },
+    "statuteOfLimitations": {
+      "years": 6,
+      "basis": "contracts and obligations, written or not (SDCL 15-2-13)",
+      "summary": "A creditor generally has 6 years to sue you over a contract or debt, whether or not it was in writing.",
+      "citations": [
+        { "title": "SDCL 15-2-13 (six-year limit for contract obligations)", "url": "https://sdlegislature.gov/Statutes/15-2-13", "checked": "2026-12-28" }
+      ]
+    },
+    "otherProtections": [
+      {
+        "title": "Limits on wage garnishment",
+        "summary": "A creditor can take no more than 20% of your take-home pay, and less if you earn little or have dependents living with you.",
+        "citations": [
+          { "title": "SDCL 21-18-51 (maximum amount subject to garnishment)", "url": "https://sdlegislature.gov/Statutes/21-18-51", "checked": "2026-12-28" }
+        ]
+      },
+      {
+        "title": "Your home is protected",
+        "summary": "The home you live in is generally protected from forced sale and judgment liens to pay debts like medical bills. Some limits apply.",
+        "citations": [
+          { "title": "SDCL 43-31-1 (homestead exempt from judicial sale and judgment lien)", "url": "https://sdlegislature.gov/Statutes/43-31-1", "checked": "2026-12-28" },
+          { "title": "SDCL 43-45-3 (homestead absolutely exempt)", "url": "https://sdlegislature.gov/Statutes/43-45-3", "checked": "2026-12-28" }
+        ]
+      }
+    ]
+  },
+  "facilityFees": {
+    "status": "none",
+    "summary": "We found no South Dakota law that limits or bans hospital facility fees for clinic or telehealth visits.",
+    "citations": []
+  },
+  "complaints": {
+    "insuranceDepartment": {
+      "name": "South Dakota Division of Insurance",
+      "url": "https://dlr.sd.gov/insurance/doi_complaint.aspx",
+      "phone": "605-773-3563"
+    },
+    "attorneyGeneral": {
+      "name": "South Dakota Attorney General, Consumer Protection",
+      "url": "https://consumer.sd.gov/complaintform.aspx",
+      "phone": "1-800-300-1986"
+    },
+    "citations": [
+      { "title": "South Dakota Division of Insurance: File a Complaint", "url": "https://dlr.sd.gov/insurance/doi_complaint.aspx", "checked": "2026-12-28" },
+      { "title": "South Dakota Consumer Protection: Complaint Form", "url": "https://consumer.sd.gov/complaintform.aspx", "checked": "2026-12-28" }
+    ]
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "eval": "reader-photo",
+  "set": "holdout",
+  "quick": false,
+  "documents": {
+    "clean": 80,
+    "hard": 40
+  },
+  "clean": {
+    "lines": 715,
+    "exactLineRecall": 0.9776,
+    "exactLinePrecision": 0.9887
+  },
+  "hard": {
+    "lines": 275,
+    "exactLineRecall": 0.6764,
+    "wrongLines": 77,
+    "wrongLinesFlaggedForReview": 0.8182
+  },
+  "target": {
+    "cleanExactLineRecall": 0.9,
+    "hardWrongLinesFlagged": 0.8
+  },
+  "pass": true,
+  "worst": [
+    {
+      "id": "photo-clean-930014",
+      "problems": [
+        "flagged: desc \"FENTANYL CITRATE INJ 0.1MG\" vs \"FENTANYL CITRATE INJ 0.1IMG\""
+      ]
+    },
+    {
+      "id": "photo-clean-930019",
+      "problems": [
+        "missed: DEBRIDE SUBQ TISSUE 28700",
+        "missed: SUBSQ HOSP CARE LEVEL 2 34000",
+        "missed: INIT HOSP CARE LEVEL 3 43247"
+      ]
+    },
+    {
+      "id": "photo-clean-930021",
+      "problems": [
+        "missed: ECG REPORT ONLY 3830"
+      ]
+    },
+    {
+      "id": "photo-clean-930026",
+      "problems": [
+        "flagged: code J2250 vs 12250"
+      ]
+    },
+    {
+      "id": "photo-clean-930030",
+      "problems": [
+        "extra (flagged): \"| Discounts\" -52639"
+      ]
+    },
+    {
+      "id": "photo-clean-930041",
+      "problems": [
+        "UNFLAGGED: units 4 vs 1"
+      ]
+    },
+    {
+      "id": "photo-clean-930043",
+      "problems": [
+        "missed: OFFICE/OUTPT VISIT EST MOD 31700",
+        "missed: OFFICE VISIT EST LEVEL 3 18800"
+      ]
+    },
+    {
+      "id": "photo-clean-930056",
+      "problems": [
+        "flagged: code J2250 vs 12250"
+      ]
+    },
+    {
+      "id": "photo-clean-930068",
+      "problems": [
+        "missed: EKG INTERPRETATION ONLY 5900",
+        "missed: INIT HOSP CARE LEVEL 3 39575",
+        "missed: EKG INTERPRETATION ONLY 4200"
+      ]
+    },
+    {
+      "id": "photo-clean-930071",
+      "problems": [
+        "flagged: desc \"THER/DIAG IV PUSH INIT\" vs \"THERI/DIAG IV PUSH INIT\""
+      ]
+    },
+    {
+      "id": "photo-clean-930072",
+      "problems": [
+        "flagged: amount 27750 vs 27150",
+        "flagged: desc \"TORADOL INJ PER 15MG\" vs \"TORADOL INJ PER 15 MG\""
+      ]
+    },
+    {
+      "id": "photo-hard-935004",
+      "problems": [
+        "flagged: code 36415 vs undefined",
+        "flagged: code 82803 vs undefined",
+        "flagged: code 87635 vs undefined",
+        "flagged: date 2026-03-05 vs undefined; code 70450 vs undefined",
+        "flagged: code 76700 vs undefined",
+        "flagged: date 2026-03-05 vs undefined; code 99282 vs undefined"
+      ]
+    },
+    {
+      "id": "photo-hard-935009",
+      "problems": [
+        "missed: BASIC METABOLIC PANEL 14155",
+        "flagged: desc \"GLUCOSE QUANT BLOOD\" vs \"3 GLUCOSE QUANT BLOOD\""
+      ]
+    },
+    {
+      "id": "photo-hard-935010",
+      "problems": [
+        "flagged: code J0131 vs undefined"
+      ]
+    },
+    {
+      "id": "photo-hard-935011",
+      "problems": [
+        "missed: Office visit, established, level 4 37900",
+        "missed: ECG REPORT ONLY 8700"
+      ]
+    }
+  ]
+}

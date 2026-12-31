@@ -1,0 +1,37 @@
+{
+  "dataset": "hospitals",
+  "title": "Hospital General Information (name, location, type and ownership)",
+  "publisher": "Centers for Medicare & Medicaid Services (CMS), Provider Data Catalog",
+  "page": "https://data.cms.gov/provider-data/dataset/xubh-q36u",
+  "metadataUrl": "https://data.cms.gov/provider-data/api/1/metastore/schemas/dataset/items/xubh-q36u",
+  "version": "2026-10",
+  "expectedRows": {
+    "hospitals": [
+      4500,
+      6500
+    ]
+  },
+  "license": "CMS public data.",
+  "notes": "Ownership comes from CMS's Hospital General Information file. \"Voluntary non-profit\" hospitals are usually tax-exempt charities that must follow the IRS financial assistance rules (26 CFR 1.501(r)), but the file doesn't confirm tax status, so we say \"likely\".",
+  "lastRun": {
+    "title": "Hospital General Information (name, location, type and ownership)",
+    "publisher": "Centers for Medicare & Medicaid Services (CMS), Provider Data Catalog",
+    "page": "https://data.cms.gov/provider-data/dataset/xubh-q36u",
+    "version": "2026-10",
+    "retrieved": "2026-12-28",
+    "modified": "2026-10-26",
+    "rows": {
+      "hospitals": 5435
+    },
+    "files": [
+      {
+        "url": "https://data.cms.gov/provider-data/sites/default/files/resources/d3bf87c5505155f549d603688414f3c6_1793059553/Hospital_General_Information_2.csv",
+        "bytes": 1461350,
+        "sha256": "ff2a82a7149975fb86348e7f901aa3bcd9f3701e8b0ecd0ab34702df193ff559"
+      }
+    ],
+    "path": "/data/hospitals/2026-10/",
+    "license": "CMS public data.",
+    "notes": "Ownership comes from CMS's Hospital General Information file. \"Voluntary non-profit\" hospitals are usually tax-exempt charities that must follow the IRS financial assistance rules (26 CFR 1.501(r)), but the file doesn't confirm tax status, so we say \"likely\"."
+  }
+}

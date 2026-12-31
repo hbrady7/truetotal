@@ -1,0 +1,136 @@
+{
+  "eval": "reader-photo",
+  "set": "layouts",
+  "quick": false,
+  "documents": {
+    "clean": 0,
+    "hard": 40
+  },
+  "clean": {
+    "lines": 0,
+    "exactLineRecall": 0,
+    "exactLinePrecision": 0
+  },
+  "hard": {
+    "lines": 156,
+    "exactLineRecall": 0.6282,
+    "wrongLines": 31,
+    "wrongLinesFlaggedForReview": 0.9677
+  },
+  "target": {
+    "cleanExactLineRecall": 0.9,
+    "hardWrongLinesFlagged": 0.8
+  },
+  "pass": true,
+  "worst": [
+    {
+      "id": "photo-hard-75013",
+      "problems": [
+        "missed: OFFICE VISIT, ESTABLISHED, LEVEL 3 25374"
+      ]
+    },
+    {
+      "id": "photo-hard-75018",
+      "problems": [
+        "missed: EKG INTERPRETATION ONLY 7900",
+        "missed: DEBRIDE SUBQ TISSUE 47800",
+        "missed: ARTHROCENTESIS MAJOR JOINT 31522",
+        "missed: INITIAL HOSPITAL CARE HIGH 59700"
+      ]
+    },
+    {
+      "id": "photo-hard-75020",
+      "problems": [
+        "flagged: date 2026-10-15 vs undefined; code 99213 vs undefined",
+        "missed: OFFICE/OUTPT VISIT EST MOD 32900"
+      ]
+    },
+    {
+      "id": "photo-hard-75021",
+      "problems": [
+        "missed: ARTHROCENTESIS MAJOR JOINT 35385",
+        "missed: OFFICE VISIT NEW LEVEL 4 37600",
+        "missed: OFFICE/OUTPT VISIT EST LOW 21606"
+      ]
+    },
+    {
+      "id": "photo-hard-75034",
+      "problems": [
+        "missed: SARS-COV-2 AMP PROBE 14970"
+      ]
+    },
+    {
+      "id": "photo-hard-75036",
+      "problems": [
+        "missed: EKG INTERPRETATION ONLY 3411"
+      ]
+    },
+    {
+      "id": "photo-hard-75045",
+      "problems": [
+        "flagged: desc \"Routine blood draw\" vs \"3 Routine blood draw\"",
+        "flagged: desc \"CBC AUTOMATED\" vs \"2 CBC AUTOMATED\""
+      ]
+    },
+    {
+      "id": "photo-hard-75059",
+      "problems": [
+        "missed: BLOOD DRAW ROUTINE 1850",
+        "flagged: date 2026-05-23 vs undefined; desc \"BASIC METABOLIC PANEL\" vs \"052326 BASIC METABOLIC PANEL\""
+      ]
+    },
+    {
+      "id": "photo-hard-75062",
+      "problems": [
+        "flagged: units 1 vs 3; desc \"OFFICE VISIT EST LEVEL 3\" vs \"OFFICE VISIT EST LEVEL\"",
+        "flagged: code 99214 vs 13455; desc \"OFFICE/OUTPT VISIT EST MOD\" vs \"9214 OFFICE/OUTPT VISIT EST MOD\"",
+        "flagged: code 99214 vs 13728; units 1 vs 4; desc \"Office visit, established, level 4\" vs \"9214 Office visit, established, level\"",
+        "flagged: code 99238 vs undefined; desc \"DISCHARGE DAY MGMT 30 MIN OR LESS\" vs \"9238 DISCHARGE DAY MGMT 30 MIN OR\""
+      ]
+    },
+    {
+      "id": "photo-hard-75063",
+      "problems": [
+        "missed: Office visit, new patient, level 4 26100"
+      ]
+    },
+    {
+      "id": "photo-hard-75071",
+      "problems": [
+        "flagged: amount 5975 vs 5075",
+        "flagged: desc \"UA WITH MICRO\" vs \"os122025 UA WITH MICRO\"",
+        "flagged: date 2025-05-12 vs 2025-08-12; code 82947 vs 82047; amount 5908 vs 5008",
+        "missed: TROPONIN I 24405"
+      ]
+    },
+    {
+      "id": "photo-hard-75088",
+      "problems": [
+        "flagged: desc \"BLOOD DRAW ROUTINE\" vs \"\"",
+        "flagged: desc \"UA WITH MICRO\" vs \"\"",
+        "flagged: desc \"THROMBOPLASTIN TIME PARTIAL\" vs \"\"",
+        "flagged: desc \"SARS-COV-2 AMP PROBE\" vs \"\""
+      ]
+    },
+    {
+      "id": "photo-hard-75090",
+      "problems": [
+        "missed: OFFICE VISIT, ESTABLISHED, LEVEL 3 24300",
+        "missed: OFFICE VISIT, ESTABLISHED, LEVEL 4 22875"
+      ]
+    },
+    {
+      "id": "photo-hard-75104",
+      "problems": [
+        "flagged: desc \"PT/INR\" vs \"PTANR\"",
+        "flagged: amount 7950 vs 7050"
+      ]
+    },
+    {
+      "id": "photo-hard-75113",
+      "problems": [
+        "flagged: date 2025-05-25 vs 1928-05-25"
+      ]
+    }
+  ]
+}

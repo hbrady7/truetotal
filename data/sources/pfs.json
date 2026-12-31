@@ -1,0 +1,77 @@
+{
+  "dataset": "pfs",
+  "title": "Medicare Physician Fee Schedule relative value units, GPCIs and ZIP code localities",
+  "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+  "page": "https://www.cms.gov/medicare/payment/fee-schedules/physician/pfs-relative-value-files",
+  "version": "2027a",
+  "years": {
+    "2026": {
+      "url": "https://www.cms.gov/files/zip/rvu26d-updated-08-26-2026.zip",
+      "release": "RVU26D"
+    },
+    "2027": {
+      "url": "https://www.cms.gov/files/zip/rvu27a-updated-12-17-2026.zip",
+      "release": "RVU27A"
+    }
+  },
+  "zipLocality": {
+    "page": "https://www.cms.gov/medicare/payment/fee-schedules",
+    "url": "https://www.cms.gov/files/zip/zip-code-carrier-locality-file-updated-11-19-2026.zip",
+    "release": "ZIP5_JAN2027"
+  },
+  "expectedRows": {
+    "2026": [
+      14000,
+      22000
+    ],
+    "2027": [
+      14000,
+      22000
+    ],
+    "zips": [
+      40000,
+      46000
+    ],
+    "localities": [
+      100,
+      120
+    ]
+  },
+  "license": "CMS public data. CPT codes are copyright the American Medical Association; these files contain code numbers and relative values only, under the CMS end-user license (see docs/LAWYER_REVIEW.md Q1). CMS's short CPT descriptions in the source file are dropped and never published. Dental (D) codes are not published.",
+  "notes": "Medicare price = (work RVU x work GPCI + practice expense RVU x PE GPCI + malpractice RVU x MP GPCI) x conversion factor. We use the non-qualifying-APM conversion factor and the work GPCI with the 1.0 floor when CMS publishes it (to be confirmed each year). Prices are context for negotiating, never counted as savings.",
+  "lastRun": {
+    "title": "Medicare Physician Fee Schedule relative value units, GPCIs and ZIP code localities",
+    "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+    "page": "https://www.cms.gov/medicare/payment/fee-schedules/physician/pfs-relative-value-files",
+    "version": "2027a",
+    "retrieved": "2026-12-28",
+    "rows": {
+      "2026": 16344,
+      "2027": 16551,
+      "zips": 42957,
+      "localities": 109
+    },
+    "files": [
+      {
+        "year": "2026",
+        "url": "https://www.cms.gov/files/zip/rvu26d-updated-08-26-2026.zip",
+        "bytes": 6181360,
+        "sha256": "521ff0f4ecbf13b5d99dc1dc04d9f82e5361e55c6b4b6b3033043598bf8406e6"
+      },
+      {
+        "year": "2027",
+        "url": "https://www.cms.gov/files/zip/rvu27a-updated-12-17-2026.zip",
+        "bytes": 4091108,
+        "sha256": "7e6f24001f3c96e71db07073796121f74be303a4b8abad227313d7f8a70c87bb"
+      },
+      {
+        "url": "https://www.cms.gov/files/zip/zip-code-carrier-locality-file-updated-11-19-2026.zip",
+        "bytes": 4803564,
+        "sha256": "a972d9802799fdf344c28cb9eb24109702ff22ce727932d873751cccd45014b9"
+      }
+    ],
+    "path": "/data/pfs/2027a/",
+    "license": "CMS public data. CPT codes are copyright the American Medical Association; these files contain code numbers and relative values only, under the CMS end-user license (see docs/LAWYER_REVIEW.md Q1). CMS's short CPT descriptions in the source file are dropped and never published. Dental (D) codes are not published.",
+    "notes": "Medicare price = (work RVU x work GPCI + practice expense RVU x PE GPCI + malpractice RVU x MP GPCI) x conversion factor. We use the non-qualifying-APM conversion factor and the work GPCI with the 1.0 floor when CMS publishes it (to be confirmed each year). Prices are context for negotiating, never counted as savings."
+  }
+}

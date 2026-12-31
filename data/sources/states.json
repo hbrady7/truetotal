@@ -1,0 +1,30 @@
+{
+  "dataset": "states",
+  "title": "State rights: surprise billing, charity care, medical debt, facility fees and complaint contacts",
+  "publisher": "State legislatures and state agencies (researched by TrueTotal; each claim cites its official source)",
+  "page": "https://www.usa.gov/state-consumer",
+  "version": "researched",
+  "expectedRows": {
+    "jurisdictions": [
+      51,
+      51
+    ]
+  },
+  "license": "State laws and government information are public. Summaries are our own plain-English wording.",
+  "notes": "Each state file in data/states cites the state statute or agency page for every claim, with the date it was checked. Anything we couldn't confirm is marked unknown and left out of the checks.",
+  "lastRun": {
+    "title": "State rights: surprise billing, charity care, medical debt, facility fees and complaint contacts",
+    "publisher": "State legislatures and state agencies (researched by TrueTotal; each claim cites its official source)",
+    "page": "https://www.usa.gov/state-consumer",
+    "version": "2026-12-29-bf52a6",
+    "retrieved": "2026-12-29",
+    "rows": {
+      "jurisdictions": 51
+    },
+    "files": [],
+    "sourceHash": "bf52a60e51a9c7ab379dbd4800876feb4e2b05047674e9589744f39c1dfa6e20",
+    "path": "/data/states/2026-12-29-bf52a6/",
+    "license": "State laws and government information are public. Summaries are our own plain-English wording.",
+    "notes": "Each state file in data/states cites the state statute or agency page for every claim, with the date it was checked. Anything we couldn't confirm is marked unknown and left out of the checks."
+  }
+}

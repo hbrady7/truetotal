@@ -1,0 +1,106 @@
+{
+  "dataset": "ncci-ptp",
+  "title": "Medicare NCCI procedure-to-procedure (PTP) edits",
+  "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+  "page": "https://www.cms.gov/medicare/coding-billing/national-correct-coding-initiative-ncci-edits/medicare-ncci-procedure-procedure-ptp-edits",
+  "version": "2027q1",
+  "release": "v330r0",
+  "effectiveFrom": "2027-01-01",
+  "cutoff": "20230101",
+  "files": {
+    "hospital": [
+      "https://www.cms.gov/files/zip/medicare-ncci-q1-2027-hospital-ptp-edits-ccioph-v330r0-f1.zip",
+      "https://www.cms.gov/files/zip/medicare-ncci-q1-2027-hospital-ptp-edits-ccioph-v330r0-f2.zip",
+      "https://www.cms.gov/files/zip/medicare-ncci-q1-2027-hospital-ptp-edits-ccioph-v330r0-f3.zip",
+      "https://www.cms.gov/files/zip/medicare-ncci-q1-2027-hospital-ptp-edits-ccioph-v330r0-f4.zip"
+    ],
+    "practitioner": [
+      "https://www.cms.gov/files/zip/medicare-ncci-q1-2027-practitioner-ptp-edits-ccipra-v330r0-f1.zip",
+      "https://www.cms.gov/files/zip/medicare-ncci-q1-2027-practitioner-ptp-edits-ccipra-v330r0-f2.zip",
+      "https://www.cms.gov/files/zip/medicare-ncci-q1-2027-practitioner-ptp-edits-ccipra-v330r0-f3.zip",
+      "https://www.cms.gov/files/zip/medicare-ncci-q1-2027-practitioner-ptp-edits-ccipra-v330r0-f4.zip"
+    ]
+  },
+  "expectedRows": {
+    "hospital": [
+      800000,
+      3000000
+    ],
+    "practitioner": [
+      800000,
+      3500000
+    ]
+  },
+  "license": "CMS public data. CPT codes are copyright the American Medical Association; these files contain code numbers only, under the CMS end-user license (see docs/LAWYER_REVIEW.md Q1). No CPT descriptions are published.",
+  "notes": "We keep edits in effect on or after January 1, 2023, with their effective and deletion dates, so each charge is checked against the edits in force on its date of service. Edits with modifier indicator 9 (not applicable) are dropped.",
+  "lastRun": {
+    "title": "Medicare NCCI procedure-to-procedure (PTP) edits",
+    "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+    "page": "https://www.cms.gov/medicare/coding-billing/national-correct-coding-initiative-ncci-edits/medicare-ncci-procedure-procedure-ptp-edits",
+    "version": "2027q1",
+    "release": "v330r0",
+    "effectiveFrom": "2027-01-01",
+    "retrieved": "2026-12-28",
+    "rows": {
+      "hospital": 1438095,
+      "practitioner": 1772027
+    },
+    "shards": {
+      "hospital": 750,
+      "practitioner": 771
+    },
+    "files": [
+      {
+        "table": "hospital",
+        "url": "https://www.cms.gov/files/zip/medicare-ncci-q1-2027-hospital-ptp-edits-ccioph-v330r0-f1.zip",
+        "bytes": 13915677,
+        "sha256": "fe917b48b47d8b1254e132fc7cd9cafc9c32fe7fe7ada9a0c51e0f09698f2473"
+      },
+      {
+        "table": "hospital",
+        "url": "https://www.cms.gov/files/zip/medicare-ncci-q1-2027-hospital-ptp-edits-ccioph-v330r0-f2.zip",
+        "bytes": 13786095,
+        "sha256": "ee5292c2f4bafec0e170f09529b678ef656e5b4eec6652adf2f9fb735033abca"
+      },
+      {
+        "table": "hospital",
+        "url": "https://www.cms.gov/files/zip/medicare-ncci-q1-2027-hospital-ptp-edits-ccioph-v330r0-f3.zip",
+        "bytes": 13810172,
+        "sha256": "1b824e24925787ca8c477da850b9d4ba839bb21c66a803ad4aa5119f7260b3ff"
+      },
+      {
+        "table": "hospital",
+        "url": "https://www.cms.gov/files/zip/medicare-ncci-q1-2027-hospital-ptp-edits-ccioph-v330r0-f4.zip",
+        "bytes": 13092940,
+        "sha256": "7e563fe2d7ce2c702d6103daafd77daa4f71a73f52e1598cf34d81b977e36039"
+      },
+      {
+        "table": "practitioner",
+        "url": "https://www.cms.gov/files/zip/medicare-ncci-q1-2027-practitioner-ptp-edits-ccipra-v330r0-f1.zip",
+        "bytes": 20203826,
+        "sha256": "87e0e6af5deff55cd7b6eb54d4c1e8e0c9a21d381d0d2eb66bfcb6813e41ffe3"
+      },
+      {
+        "table": "practitioner",
+        "url": "https://www.cms.gov/files/zip/medicare-ncci-q1-2027-practitioner-ptp-edits-ccipra-v330r0-f2.zip",
+        "bytes": 19183815,
+        "sha256": "a1f660174121ac659b0418f572fd14034f5f656e4e2451dec011bf970a688566"
+      },
+      {
+        "table": "practitioner",
+        "url": "https://www.cms.gov/files/zip/medicare-ncci-q1-2027-practitioner-ptp-edits-ccipra-v330r0-f3.zip",
+        "bytes": 19222531,
+        "sha256": "e0710c82170c28d363987216a8716fafef008b262b741b4df8fb4bfe005d538e"
+      },
+      {
+        "table": "practitioner",
+        "url": "https://www.cms.gov/files/zip/medicare-ncci-q1-2027-practitioner-ptp-edits-ccipra-v330r0-f4.zip",
+        "bytes": 17907618,
+        "sha256": "5d4740595fb731b26c1aea3ff921ee940396c8a4858df04e40faf44110454e62"
+      }
+    ],
+    "path": "/data/ncci/2027q1/",
+    "license": "CMS public data. CPT codes are copyright the American Medical Association; these files contain code numbers only, under the CMS end-user license (see docs/LAWYER_REVIEW.md Q1). No CPT descriptions are published.",
+    "notes": "We keep edits in effect on or after January 1, 2023, with their effective and deletion dates, so each charge is checked against the edits in force on its date of service. Edits with modifier indicator 9 (not applicable) are dropped."
+  }
+}

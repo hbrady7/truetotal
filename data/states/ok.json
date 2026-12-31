@@ -1,0 +1,110 @@
+{
+  "state": "OK",
+  "name": "Oklahoma",
+  "lastVerified": "2026-12-28",
+  "surpriseBilling": {
+    "stateLaw": "none",
+    "summary": "Oklahoma has no surprise billing law of its own for emergency care or for out-of-network doctors at in-network hospitals. The Oklahoma Insurance Department says the state hasn't passed these protections, so the federal No Surprises Act is what protects you. State law does cover ground ambulance bills (see below).",
+    "citations": [
+      { "title": "Oklahoma Insurance Department: Ending Surprise Medical Bills (No Surprises Act FAQ)", "url": "https://www.oid.ok.gov/nsa/", "checked": "2026-12-28" }
+    ],
+    "groundAmbulance": {
+      "protected": "yes",
+      "summary": "Since January 1, 2025, if your health plan is regulated by Oklahoma (or is a government self-funded plan), an out-of-network ground ambulance can't bill you more than your in-network copay, coinsurance and deductible. Your plan must pay the rate set by the local government, or if none was sent to the state, up to 325% of Medicare. Lawmakers must revisit these payment rates by the end of 2027.",
+      "citations": [
+        { "title": "36 O.S. § 6050.3 (Out-of-Network Ambulance Service Provider Act)", "url": "https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=538263", "checked": "2026-12-28" },
+        { "title": "Enrolled House Bill 2872 (2024), creating the Out-of-Network Ambulance Service Provider Act", "url": "https://www.oklegislature.gov/cf_pdf/2023-24%20ENR/hB/HB2872%20ENR.PDF", "checked": "2026-12-28" },
+        { "title": "Oklahoma Insurance Department: Annual Ambulance Service Rates Submission (SB 1067)", "url": "https://www.oid.ok.gov/consumers/insurance-basics/health-insurance/ambulance-rate-reporting/", "checked": "2026-12-28" }
+      ]
+    }
+  },
+  "charityCare": {
+    "stateLaw": "yes",
+    "summary": "Every Oklahoma hospital must offer a discount to uninsured, self-pay patients with household income up to 300% of the federal poverty level, for medically necessary care. After the discount, the bill can't be more than what Medicare would pay or the hospital's cost, whichever is higher. You have to show you qualify, and you can raise this if the hospital sues you. The law doesn't require free care.",
+    "freeCareUpToFplPercent": null,
+    "discountUpToFplPercent": 300,
+    "appliesTo": "All hospitals in Oklahoma (uninsured, self-pay patients)",
+    "citations": [
+      { "title": "63 O.S. § 1-723.2 (discount program for hospital charges for qualified self-pay patients)", "url": "https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=446820", "checked": "2026-12-28" }
+    ]
+  },
+  "medicalDebt": {
+    "creditReporting": {
+      "status": "none",
+      "summary": "Oklahoma has no general law that keeps medical debt off your credit report. Bills to do this were filed in 2025 but did not pass. One narrow rule: if a court finds a hospital broke the state's price-transparency law, the hospital must remove the debt from your credit report.",
+      "citations": [
+        { "title": "63 O.S. § 1-725.17 (patient protection from collections)", "url": "https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=549890", "checked": "2026-12-28" }
+      ]
+    },
+    "interestCap": {
+      "status": "none",
+      "summary": "Oklahoma has no special interest cap for medical debt. If you never agreed to an interest rate, the legal rate is 6% a year. Court judgments earn interest at the prime rate plus 2%, set each January.",
+      "maxAnnualPercent": null,
+      "citations": [
+        { "title": "15 O.S. § 266 (legal and contract rates of interest)", "url": "https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=66082", "checked": "2026-12-28" },
+        { "title": "12 O.S. § 727.1 (post-judgment interest)", "url": "https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=440618", "checked": "2026-12-28" }
+      ]
+    },
+    "statuteOfLimitations": {
+      "years": 5,
+      "basis": "written contracts (12 O.S. § 95); 3 years if nothing was in writing",
+      "summary": "A creditor generally has 5 years to sue on a written agreement, such as a signed financial form. If there was no written agreement, the limit is 3 years.",
+      "citations": [
+        { "title": "12 O.S. § 95 (limitation of other actions)", "url": "https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=439150", "checked": "2026-12-28" }
+      ]
+    },
+    "otherProtections": [
+      {
+        "title": "Proof required to sue over medical debt",
+        "summary": "A creditor or debt collector that sues you over medical debt must attach an itemized list of the charges and proof the hospital followed price-transparency laws. Before a court can enter a default judgment, it must also file proof of the account and the amount owed.",
+        "citations": [
+          { "title": "12 O.S. § 193 (medical debt; requirements)", "url": "https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=538364", "checked": "2026-12-28" }
+        ]
+      },
+      {
+        "title": "Hospitals that don't post prices can't collect",
+        "summary": "For care on or after November 1, 2025, a hospital that wasn't following Oklahoma's price-transparency law on the day of your care can't send you to collections or sue you for it. If a court finds the hospital broke the law, it must refund what you paid, pay you a penalty equal to the debt, drop any lawsuit and clear your credit report.",
+        "citations": [
+          { "title": "63 O.S. § 1-725.17 (patient protection from collections)", "url": "https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=549890", "checked": "2026-12-28" }
+        ]
+      },
+      {
+        "title": "Limits on wage garnishment",
+        "summary": "At least 75% of the wages you earned in the last 90 days are protected from creditors. If garnishment would leave your family unable to meet basic needs, you can ask the court to protect more.",
+        "citations": [
+          { "title": "31 O.S. § 1(A)(18) (wages exempt from forced sale)", "url": "https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=71487", "checked": "2026-12-28" },
+          { "title": "31 O.S. § 1.1 (undue hardship exemption for earnings)", "url": "https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=71488", "checked": "2026-12-28" }
+        ]
+      },
+      {
+        "title": "Your home is protected",
+        "summary": "Your main home is generally protected from being taken and sold to pay debts like medical bills. Some limits on size apply.",
+        "citations": [
+          { "title": "31 O.S. § 1(A)(1) (home exempt from forced sale)", "url": "https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=71487", "checked": "2026-12-28" }
+        ]
+      }
+    ]
+  },
+  "facilityFees": {
+    "status": "none",
+    "summary": "We found no Oklahoma law that limits or bans hospital facility fees for clinic or telehealth visits.",
+    "citations": []
+  },
+  "complaints": {
+    "insuranceDepartment": {
+      "name": "Oklahoma Insurance Department",
+      "url": "https://www.oid.ok.gov/consumers/file-an-online-complaint/",
+      "phone": "1-800-522-0071"
+    },
+    "attorneyGeneral": {
+      "name": "Oklahoma Attorney General, Consumer Protection Unit",
+      "url": "https://oklahoma.gov/oag/complaints-tiplines/complaints/consumer.html",
+      "phone": "405-521-2029"
+    },
+    "citations": [
+      { "title": "Oklahoma Insurance Department: File a Complaint", "url": "https://www.oid.ok.gov/consumers/file-an-online-complaint/", "checked": "2026-12-28" },
+      { "title": "Oklahoma Attorney General: Consumer Complaint Form", "url": "https://oklahoma.gov/oag/complaints-tiplines/complaints/consumer.html", "checked": "2026-12-28" },
+      { "title": "Oklahoma Attorney General: Consumer Protection Unit", "url": "https://oklahoma.gov/oag/about/divisions/cpu.html", "checked": "2026-12-28" }
+    ]
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "state": "KS",
+  "name": "Kansas",
+  "lastVerified": "2026-12-28",
+  "surpriseBilling": {
+    "stateLaw": "none",
+    "summary": "Kansas has no surprise billing law of its own. A 2021 bill to create one died in committee. The federal No Surprises Act still protects you for emergency care and for out-of-network doctors at in-network hospitals.",
+    "citations": [
+      {
+        "title": "Kansas Legislature: HB 2325 (2021-22), End Surprise Medical Bills Act, died in committee",
+        "url": "https://www.kslegislature.gov/li_2022/b2021_22/measures/hb2325/",
+        "checked": "2026-12-28"
+      }
+    ],
+    "groundAmbulance": {
+      "protected": "no",
+      "summary": "We found no Kansas law that protects patients from ground ambulance balance bills, and the federal No Surprises Act doesn't cover ground ambulances. An out-of-network ground ambulance may be able to bill you for more than your plan pays.",
+      "citations": []
+    }
+  },
+  "charityCare": {
+    "stateLaw": "no",
+    "summary": "Kansas has no state law requiring hospitals to give free or discounted care. A 2026 bill to make hospitals screen every patient for charity care failed in the House. Ask the hospital whether it has a financial assistance policy.",
+    "freeCareUpToFplPercent": null,
+    "discountUpToFplPercent": null,
+    "appliesTo": null,
+    "citations": [
+      {
+        "title": "Kansas Legislature: HB 2736 (2026), hospital charity care screening, not passed",
+        "url": "https://www.kslegislature.gov/li/b2025_26/measures/hb2736/",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "medicalDebt": {
+    "creditReporting": {
+      "status": "none",
+      "summary": "Kansas has no law of its own that limits reporting medical debt to credit bureaus. A 2026 bill that would have barred hospitals from reporting until they checked for charity care eligibility did not pass.",
+      "citations": [
+        {
+          "title": "Kansas Legislature: HB 2736 (2026), not passed",
+          "url": "https://www.kslegislature.gov/li/b2025_26/measures/hb2736/",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    "interestCap": {
+      "status": "none",
+      "summary": "Kansas has no special interest cap for medical debt. If you never agreed to a rate, a creditor can charge up to 10% a year on money past due. Court judgments earn interest at 4 points above the federal discount rate, reset each July 1.",
+      "maxAnnualPercent": null,
+      "citations": [
+        {
+          "title": "K.S.A. 16-201 (legal rate of interest)",
+          "url": "https://ksrevisor.gov/statutes/chapters/ch16/016_002_0001.html",
+          "checked": "2026-12-28"
+        },
+        {
+          "title": "K.S.A. 16-204 (interest on judgments)",
+          "url": "https://ksrevisor.gov/statutes/chapters/ch16/016_002_0004.html",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    "statuteOfLimitations": {
+      "years": 5,
+      "basis": "written contracts (K.S.A. 60-511); 3 years if nothing was in writing (K.S.A. 60-512)",
+      "summary": "A creditor generally has 5 years to sue on a written agreement, such as a signed financial form. If there was no written agreement, the limit is 3 years.",
+      "citations": [
+        {
+          "title": "K.S.A. 60-511 (actions limited to five years)",
+          "url": "https://ksrevisor.gov/statutes/chapters/ch60/060_005_0011.html",
+          "checked": "2026-12-28"
+        },
+        {
+          "title": "K.S.A. 60-512 (actions limited to three years)",
+          "url": "https://ksrevisor.gov/statutes/chapters/ch60/060_005_0012.html",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    "otherProtections": [
+      {
+        "title": "Debt buyers and collection agencies can't garnish wages",
+        "summary": "If a hospital or other provider sells or assigns your account to a collection agency or another company, that company can't use wage garnishment to collect it.",
+        "citations": [
+          {
+            "title": "K.S.A. 60-2310(d) (assignment of account)",
+            "url": "https://ksrevisor.gov/statutes/chapters/ch60/060_023_0010.html",
+            "checked": "2026-12-28"
+          }
+        ]
+      },
+      {
+        "title": "Limits on wage garnishment, with a pause for illness",
+        "summary": "A creditor can take no more than 25% of your take-home pay. If you or a family member is too sick for you to work for more than 2 weeks, you can file a sworn statement and garnishment must wait until 2 months after you recover.",
+        "citations": [
+          {
+            "title": "K.S.A. 60-2310(b), (c) (wage garnishment limits; sickness preventing work)",
+            "url": "https://ksrevisor.gov/statutes/chapters/ch60/060_023_0010.html",
+            "checked": "2026-12-28"
+          }
+        ]
+      },
+      {
+        "title": "Your home is protected",
+        "summary": "The home you live in (up to 1 acre in a town or 160 acres of farmland) is protected from being sold to pay debts like medical bills. Taxes and your mortgage are exceptions.",
+        "citations": [
+          {
+            "title": "K.S.A. 60-2301 (homestead exemption)",
+            "url": "https://ksrevisor.gov/statutes/chapters/ch60/060_023_0001.html",
+            "checked": "2026-12-28"
+          }
+        ]
+      }
+    ]
+  },
+  "facilityFees": {
+    "status": "none",
+    "summary": "We found no Kansas law that limits or bans hospital facility fees for clinic or telehealth visits.",
+    "citations": []
+  },
+  "complaints": {
+    "insuranceDepartment": {
+      "name": "Kansas Insurance Department, Consumer Assistance Division",
+      "url": "https://insurance.kansas.gov/",
+      "phone": "1-800-432-2484",
+      "confirmed": false
+    },
+    "attorneyGeneral": {
+      "name": "Kansas Attorney General, Consumer Protection Division",
+      "url": "https://ag.ks.gov/",
+      "phone": null,
+      "confirmed": false
+    },
+    "citations": [
+      {
+        "title": "Kansas Insurance Department: Complaint Index 2024 Report (File a Consumer Complaint, hotline)",
+        "url": "https://insurance.ks.gov/documents/department/publications/complaint-index-report-2024.pdf",
+        "checked": "2026-12-28"
+      },
+      {
+        "title": "Kansas Insurance Department: Consumer Complaint Form",
+        "url": "https://insurance.ks.gov/documents/department/complaint_form.pdf",
+        "checked": "2026-12-28"
+      },
+      {
+        "title": "Kansas.gov: State Agency List (Attorney General and Insurance Department websites)",
+        "url": "https://portal.kansas.gov/government/agency-list/",
+        "checked": "2026-12-28"
+      }
+    ]
+  }
+}

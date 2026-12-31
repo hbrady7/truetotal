@@ -12,6 +12,15 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Generated or copied files
+    "public/pdfjs/**",
+    "public/ocr/**",
+    "public/data/**",
+    "tests/fixtures/generated/**",
+    ".lighthouseci/**",
+    "coverage/**",
+    "test-results/**",
+    "playwright-report/**",
   ]),
 ]);
 

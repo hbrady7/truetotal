@@ -1,0 +1,26 @@
+# Dependency updates (Part F.2). Dependabot reads this file from the default branch, so it starts at
+# launch. Patch and minor updates are grouped into one weekly pull request, and the "deps" job in
+# site.yml merges it when the full verify passes. Major updates stay open for the monthly check-up.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "Deps"
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: "Deps"
+    groups:
+      actions:
+        patterns: ["*"]

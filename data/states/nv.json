@@ -1,0 +1,172 @@
+{
+  "state": "NV",
+  "name": "Nevada",
+  "lastVerified": "2026-12-28",
+  "surpriseBilling": {
+    "stateLaw": "partial",
+    "summary": "Nevada law covers emergency care. If you have state-regulated coverage, an out-of-network hospital or provider can't collect more than your in-network copay, coinsurance or deductible. This applies to medically necessary emergency care. Nevada law doesn't cover other care at in-network facilities, but the federal No Surprises Act does.",
+    "citations": [
+      {
+        "title": "NRS 439B.745 (limit on amount out-of-network provider may collect for emergency services)",
+        "url": "https://www.leg.state.nv.us/NRS/NRS-439B.html#NRS439BSec745",
+        "checked": "2026-12-28"
+      },
+      {
+        "title": "Nevada Division of Insurance: Balance Billing FAQs",
+        "url": "https://doi.nv.gov/Consumers/Health_and_Accident_Insurance/Balance_Billing_FAQs",
+        "checked": "2026-12-28"
+      }
+    ],
+    "groundAmbulance": {
+      "protected": "no",
+      "summary": "We found no Nevada law that protects you from balance bills for ground ambulance rides. The Nevada Division of Insurance says you may be responsible for these charges.",
+      "citations": [
+        {
+          "title": "Nevada Division of Insurance: Balance Billing FAQs (ground ambulance)",
+          "url": "https://doi.nv.gov/Consumers/Health_and_Accident_Insurance/Balance_Billing_FAQs",
+          "checked": "2026-12-28"
+        }
+      ]
+    }
+  },
+  "charityCare": {
+    "stateLaw": "yes",
+    "summary": "Large private hospitals (200 or more beds) must cut the bill by at least 30% for some uninsured inpatients. It's for those who don't qualify for public coverage and who set up payment plans within 30 days of the notice. The first bill after you leave must tell you about this discount. Hospitals must also give a set amount of free inpatient care each year to very-low-income uninsured people under a county program.",
+    "freeCareUpToFplPercent": null,
+    "discountUpToFplPercent": null,
+    "appliesTo": "30% discount: privately run hospitals with 200 or more beds (or affiliated groups); free indigent care share: hospitals",
+    "citations": [
+      {
+        "title": "NRS 439B.260 (reduction of billed charges for certain patients)",
+        "url": "https://www.leg.state.nv.us/NRS/NRS-439B.html#NRS439BSec260",
+        "checked": "2026-12-28"
+      },
+      {
+        "title": "NRS 439B.320 (hospital care for indigent inpatients)",
+        "url": "https://www.leg.state.nv.us/NRS/NRS-439B.html#NRS439BSec320",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "medicalDebt": {
+    "creditReporting": {
+      "status": "limited",
+      "summary": "Nevada has no full ban on medical debt in credit reports. But a collection agency must mail you a notice and wait 60 days before trying to collect a medical debt. It can't report the debt to credit bureaus during that time. Since 2026, a hospital that isn't following state price-posting rules can't report your medical debt or send it to collections.",
+      "citations": [
+        {
+          "title": "NRS 649.366 and 649.367 (60-day notice before collecting medical debt)",
+          "url": "https://www.leg.state.nv.us/NRS/NRS-649.html#NRS649Sec366",
+          "checked": "2026-12-28"
+        },
+        {
+          "title": "NRS 439B.2831 (noncompliant hospital barred from collecting or reporting medical debt)",
+          "url": "https://www.leg.state.nv.us/NRS/NRS-439B.html#NRS439BSec2831",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    "interestCap": {
+      "status": "none",
+      "maxAnnualPercent": null,
+      "summary": "We found no Nevada law that sets a special interest cap for medical debt.",
+      "citations": []
+    },
+    "statuteOfLimitations": {
+      "years": 6,
+      "basis": "written contract (NRS 11.190(1)(b)); 4 years with no written contract or on an open account (NRS 11.190(2))",
+      "summary": "A creditor generally has 6 years to sue over a debt based on a written contract. If there was no written contract, or it's an open account, the limit is 4 years.",
+      "citations": [
+        {
+          "title": "NRS 11.190 (periods of limitation)",
+          "url": "https://www.leg.state.nv.us/NRS/NRS-011.html#NRS011Sec190",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    "otherProtections": [
+      {
+        "title": "Itemized bill required before collection",
+        "summary": "For medical debt from January 1, 2026 on, a provider must give you an easy-to-read itemized statement before it or a collector tries to collect. It must include billing codes and a contact who can fix or reduce the bill. It must also send a receipt within 30 days of each payment. If it breaks these rules, you can file a claim with the Attorney General, and the debt can be canceled.",
+        "citations": [
+          {
+            "title": "NRS 439B.2841 (information required before collecting medical debt)",
+            "url": "https://www.leg.state.nv.us/NRS/NRS-439B.html#NRS439BSec2841",
+            "checked": "2026-12-28"
+          },
+          {
+            "title": "Nevada AB 343 (2025), enrolled text, sections 26 and 28 (effective dates)",
+            "url": "https://archive.leg.state.nv.us/Session/83rd2025/Bills/AB/AB343_EN.pdf",
+            "checked": "2026-12-28"
+          }
+        ]
+      },
+      {
+        "title": "No collecting by hospitals that hide their prices",
+        "summary": "Since 2026, some hospitals can't send medical debt to collections, sue, or report it to credit bureaus. This applies to a hospital that isn't posting its prices as state and federal rules require. If the Attorney General's Bureau of Consumer Protection finds a violation, the hospital must cancel the debt and refund what you paid.",
+        "citations": [
+          {
+            "title": "NRS 439B.2831 (noncompliant hospital; cancellation and refund of medical debt)",
+            "url": "https://www.leg.state.nv.us/NRS/NRS-439B.html#NRS439BSec2831",
+            "checked": "2026-12-28"
+          }
+        ]
+      },
+      {
+        "title": "Limits on medical debt lawsuits and fees",
+        "summary": "A collection agency can't sue you in regular court over a medical debt under $10,000, though it can use small claims court. It can't charge more than 5% of the debt as a collection or lawyer fee. It can't make you sign a confession of judgment. You can't waive these protections.",
+        "citations": [
+          {
+            "title": "NRS 649.368 and 649.369 (medical debt collection: prohibited practices)",
+            "url": "https://www.leg.state.nv.us/NRS/NRS-649.html#NRS649Sec368",
+            "checked": "2026-12-28"
+          },
+          {
+            "title": "NRS 73.010 (small claims limit of $10,000)",
+            "url": "https://www.leg.state.nv.us/NRS/NRS-073.html",
+            "checked": "2026-12-28"
+          }
+        ]
+      }
+    ]
+  },
+  "facilityFees": {
+    "status": "none",
+    "summary": "Nevada doesn't limit hospital facility fees. Since 2026, hospitals must report to the state each year the facility fees they charge at off-campus locations, and the state posts these reports online.",
+    "citations": [
+      {
+        "title": "NRS 439B.2829 (hospital report on facility fees)",
+        "url": "https://www.leg.state.nv.us/NRS/NRS-439B.html#NRS439BSec2829",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "complaints": {
+    "insuranceDepartment": {
+      "name": "Nevada Division of Insurance, Consumer Services and Investigations",
+      "url": "https://doi.nv.gov/Consumers/File_A_Complaint/",
+      "phone": "(888) 872-3234"
+    },
+    "attorneyGeneral": {
+      "name": "Nevada Attorney General, Complaints",
+      "url": "https://ag.nv.gov/complaints-faqs/",
+      "phone": "(702) 486-3420"
+    },
+    "citations": [
+      {
+        "title": "Nevada Division of Insurance: File a Complaint",
+        "url": "https://doi.nv.gov/Consumers/File_A_Complaint/",
+        "checked": "2026-12-28"
+      },
+      {
+        "title": "Nevada Division of Insurance: Contact Us (toll-free number)",
+        "url": "https://doi.nv.gov/Contact-Us",
+        "checked": "2026-12-28"
+      },
+      {
+        "title": "Nevada Attorney General: Complaints & FAQs",
+        "url": "https://ag.nv.gov/complaints-faqs/",
+        "checked": "2026-12-28"
+      }
+    ]
+  }
+}

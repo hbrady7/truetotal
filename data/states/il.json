@@ -1,0 +1,105 @@
+{
+  "state": "IL",
+  "name": "Illinois",
+  "lastVerified": "2026-12-29",
+  "surpriseBilling": {
+    "stateLaw": "comprehensive",
+    "summary": "For plans regulated by Illinois, out-of-network providers can't bill you more than your in-network cost sharing for emergency care. The same goes for anesthesia, radiology, lab work and other \"ancillary\" care at an in-network hospital or facility. The plan and the provider settle payment disputes between themselves, not with you.",
+    "citations": [
+      { "title": "215 ILCS 5/356z.3a (billing; emergency services; nonparticipating providers)", "url": "https://www.ilga.gov/legislation/ilcs/documents/021500050K356z.3a.htm", "checked": "2026-12-29" }
+    ],
+    "groundAmbulance": {
+      "protected": "partial",
+      "summary": "Today, if you're in an Illinois HMO, an ambulance that accepts the HMO's payment for an emergency ride can't bill you more. Starting January 1, 2027, all plans regulated by Illinois must cover emergency and urgent ground ambulance rides at in-network cost sharing. An out-of-network ambulance that accepts the plan's payment can bill you only your deductible, copay or coinsurance.",
+      "citations": [
+        { "title": "215 ILCS 125/4-15 (HMO coverage of emergency ambulance; provider may not seek payment from enrollee)", "url": "https://ilga.gov/legislation/ilcs/documents/021501250K4-15.htm", "checked": "2026-12-29" },
+        { "title": "215 ILCS 5/356z.3a(b-10) (ground ambulance services, beginning January 1, 2027)", "url": "https://www.ilga.gov/legislation/ilcs/documents/021500050K356z.3a.htm", "checked": "2026-12-29" },
+        { "title": "Public Act 104-0248 (HB 2785), approved August 15, 2025", "url": "https://ilga.gov/ftp/Public%20Acts/104/104-0248.htm", "checked": "2026-12-29" },
+        { "title": "Public Act 104-0732, effective January 1, 2027", "url": "https://ilga.gov/Legislation/PublicActs/View/104-0732", "checked": "2026-12-29" }
+      ]
+    }
+  },
+  "charityCare": {
+    "stateLaw": "yes",
+    "summary": "Illinois hospitals must give uninsured Illinois residents free medically necessary care if family income is up to 200% of the federal poverty level. They must give a large discount up to 600%. Rural and critical access hospitals must give free care up to 125% and discounts up to 300%. If you qualify, the hospital can't collect more than 20% of your family income in a year. You need to apply.",
+    "freeCareUpToFplPercent": 200,
+    "discountUpToFplPercent": 600,
+    "appliesTo": "Licensed hospitals, for uninsured Illinois residents. Rural and critical access hospitals: free care up to 125% and discounts up to 300% of the poverty level.",
+    "citations": [
+      { "title": "210 ILCS 89/10 (Hospital Uninsured Patient Discount Act: uninsured patient discounts)", "url": "https://ilga.gov/legislation/ilcs/documents/021000890K10.htm", "checked": "2026-12-29" },
+      { "title": "210 ILCS 89/5 (Hospital Uninsured Patient Discount Act: definitions)", "url": "https://ilga.gov/legislation/ilcs/documents/021000890K5.htm", "checked": "2026-12-29" }
+    ]
+  },
+  "medicalDebt": {
+    "creditReporting": {
+      "status": "banned",
+      "summary": "Since January 1, 2025, credit bureaus can't put medical debt or medical collections on your credit report, or keep them in your file. Medical bills charged to a regular credit card aren't covered.",
+      "citations": [
+        { "title": "815 ILCS 505/2EEEE (credit reporting; medical debt)", "url": "https://ilga.gov/legislation/ilcs/documents/081505050K2EEEE.htm", "checked": "2026-12-29" }
+      ]
+    },
+    "interestCap": {
+      "status": "none",
+      "summary": "Illinois has no interest cap written just for medical debt. But a court judgment on a consumer debt of $25,000 or less, like most medical bills, earns at most 5% a year; other judgments earn 9%.",
+      "maxAnnualPercent": null,
+      "citations": [
+        { "title": "735 ILCS 5/2-1303 (interest on judgment; consumer debt judgments)", "url": "https://ilga.gov/legislation/ilcs/documents/073500050K2-1303.htm", "checked": "2026-12-29" }
+      ]
+    },
+    "statuteOfLimitations": {
+      "years": 10,
+      "basis": "written contracts (735 ILCS 5/13-206); 5 years if nothing was in writing (13-205)",
+      "summary": "A creditor generally has 10 years to sue on a written agreement, such as a signed financial form. If there was no written agreement, the limit is 5 years.",
+      "citations": [
+        { "title": "735 ILCS 5/13-206 (ten year limitation)", "url": "https://ilga.gov/legislation/ilcs/documents/073500050K13-206.htm", "checked": "2026-12-29" },
+        { "title": "735 ILCS 5/13-205 (five year limitation)", "url": "https://ilga.gov/legislation/ilcs/documents/073500050K13-205.htm", "checked": "2026-12-29" }
+      ]
+    },
+    "otherProtections": [
+      {
+        "title": "Rules before a hospital sends you to collections",
+        "summary": "Before collecting from an uninsured patient, a hospital must screen you for financial help and apply any discount you qualify for. It must give you at least 90 days to apply for financial help, and offer a reasonable payment plan. Insured patients get 90 days to ask for a payment plan before a bill goes to collections. A collector needs the hospital's written approval to sue.",
+        "citations": [
+          { "title": "210 ILCS 88/30 (Fair Patient Billing Act: pursuing collection action)", "url": "https://www.ilga.gov/legislation/ilcs/ilcs3.asp?ActID=2798&ChapterID=21", "checked": "2026-12-29" }
+        ]
+      },
+      {
+        "title": "No lawsuits or bills in some cases",
+        "summary": "A hospital can't sue an uninsured patient who has clearly shown they don't have the income or assets to pay. It also can't bill an uninsured patient at all if its screening shows the patient qualifies for free care.",
+        "citations": [
+          { "title": "210 ILCS 88/35 (Fair Patient Billing Act: collection limitations)", "url": "https://www.ilga.gov/legislation/ilcs/ilcs3.asp?ActID=2798&ChapterID=21", "checked": "2026-12-29" }
+        ]
+      },
+      {
+        "title": "No liens on your home starting in 2027",
+        "summary": "Starting January 1, 2027, a court judgment for unpaid medical debt can't create a lien on the home you live in. A hospital suing you can't get a lien on it either.",
+        "citations": [
+          { "title": "Public Act 104-0490 (amending 210 ILCS 88/30 and 735 ILCS 5/12-101), effective January 1, 2027", "url": "https://ilga.gov/Legislation/PublicActs/View/104-0490", "checked": "2026-12-29" }
+        ]
+      }
+    ]
+  },
+  "facilityFees": {
+    "status": "none",
+    "summary": "Illinois doesn't limit or ban hospital facility fees. Since January 1, 2026, a hospital that charges a separate facility fee for outpatient care must have a policy to warn patients. It must tell them as soon as reasonably possible that they may be charged one.",
+    "citations": [
+      { "title": "210 ILCS 88/12 (Fair Patient Billing Act: facility fee disclosure)", "url": "https://www.ilga.gov/legislation/ilcs/ilcs3.asp?ActID=2798&ChapterID=21", "checked": "2026-12-29" }
+    ]
+  },
+  "complaints": {
+    "insuranceDepartment": {
+      "name": "Illinois Department of Insurance",
+      "url": "https://idoi.illinois.gov/consumers/understanding-complaint-process.html",
+      "phone": "1-866-445-5364"
+    },
+    "attorneyGeneral": {
+      "name": "Illinois Attorney General (Health Care Helpline for medical billing problems)",
+      "url": "https://www.illinoisattorneygeneral.gov/File-A-Complaint/",
+      "phone": "1-877-305-5145"
+    },
+    "citations": [
+      { "title": "Illinois Department of Insurance: Understanding the Consumer Complaint Process", "url": "https://idoi.illinois.gov/consumers/understanding-complaint-process.html", "checked": "2026-12-29" },
+      { "title": "Illinois Attorney General: File a Complaint (helplines)", "url": "https://www.illinoisattorneygeneral.gov/File-A-Complaint/", "checked": "2026-12-29" }
+    ]
+  }
+}

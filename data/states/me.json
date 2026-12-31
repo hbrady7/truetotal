@@ -1,0 +1,98 @@
+{
+  "state": "ME",
+  "name": "Maine",
+  "lastVerified": "2026-12-29",
+  "surpriseBilling": {
+    "stateLaw": "comprehensive",
+    "summary": "If your plan is regulated by Maine, you only owe your in-network cost sharing for covered out-of-network emergency care. The same goes for a surprise bill, such as care from an out-of-network provider at an in-network facility that you didn't knowingly choose. The out-of-network provider can't bill you for more. Payment fights go to an independent dispute process.",
+    "citations": [
+      { "title": "24-A M.R.S. § 4303-C (protection from surprise bills and out-of-network emergency bills)", "url": "https://legislature.maine.gov/statutes/24-A/title24-Asec4303-C.html", "checked": "2026-12-29" },
+      { "title": "22 M.R.S. § 1718-D (prohibition on balance billing)", "url": "https://legislature.maine.gov/statutes/22/title22sec1718-D-1.html", "checked": "2026-12-29" }
+    ],
+    "groundAmbulance": {
+      "protected": "partial",
+      "summary": "If your plan is regulated by Maine, an out-of-network ambulance service can't bill you more than your in-network cost sharing for covered emergency ambulance services. Your plan must pay it a rate set by law. We found no similar ban on balance bills for rides that aren't emergencies.",
+      "citations": [
+        { "title": "24-A M.R.S. § 4303-C(2)(D-1) and (F)", "url": "https://legislature.maine.gov/statutes/24-A/title24-Asec4303-C.html", "checked": "2026-12-29" },
+        { "title": "22 M.R.S. § 1718-D(2)", "url": "https://legislature.maine.gov/statutes/22/title22sec1718-D-1.html", "checked": "2026-12-29" },
+        { "title": "24-A M.R.S. § 4303-F (reimbursement for ambulance services)", "url": "https://legislature.maine.gov/statutes/24-A/title24-Asec4303-F.html", "checked": "2026-12-29" }
+      ]
+    }
+  },
+  "charityCare": {
+    "stateLaw": "yes",
+    "summary": "Since July 1, 2026, Maine hospitals must give free medically necessary care to Maine residents with family income at or below 200% of the federal poverty level. If your income is at or below 400%, the hospital must offer a payment plan. It can't cost more than 4% of your monthly family income. Hospitals can't require notarized forms. They must explain any denial in writing.",
+    "freeCareUpToFplPercent": 200,
+    "discountUpToFplPercent": null,
+    "appliesTo": "All Maine hospitals, for Maine residents",
+    "citations": [
+      { "title": "22 M.R.S. § 1716-A (charity care and financial assistance programs provided by hospitals)", "url": "https://legislature.maine.gov/statutes/22/title22sec1716-A.html", "checked": "2026-12-29" },
+      { "title": "Maine Public Law 2025, ch. 488 (effective July 1, 2026)", "url": "https://lldc.mainelegislature.org/Open/Laws/2025/2025_PL_c488.pdf", "checked": "2026-12-29" }
+    ]
+  },
+  "medicalDebt": {
+    "creditReporting": {
+      "status": "banned",
+      "summary": "Since September 2025, credit bureaus can't put medical debt on your credit report in Maine. Medical providers, debt collectors and debt buyers can't report it to them.",
+      "citations": [
+        { "title": "10 M.R.S. § 1310-H(4) (reporting of medical debt)", "url": "https://legislature.maine.gov/statutes/10/title10sec1310-H.html", "checked": "2026-12-29" },
+        { "title": "Maine Public Law 2025, ch. 201 (LD 558)", "url": "https://lldc.mainelegislature.org/Open/Laws/2025/2025_PL_c201.pdf", "checked": "2026-12-29" }
+      ]
+    },
+    "interestCap": {
+      "status": "capped",
+      "maxAnnualPercent": null,
+      "summary": "In Maine, a debt collector can't charge any interest or fees on a debt it knows is medical debt. We found no general cap on interest charged by hospitals or other providers collecting their own bills.",
+      "citations": [
+        { "title": "32 M.R.S. § 11013(3)(O)-(P)", "url": "https://legislature.maine.gov/statutes/32/title32sec11013.html", "checked": "2026-12-29" }
+      ]
+    },
+    "statuteOfLimitations": {
+      "years": 6,
+      "basis": "civil actions generally (14 M.R.S. § 752)",
+      "summary": "In Maine, a creditor generally has 6 years to sue over an unpaid bill.",
+      "citations": [
+        { "title": "14 M.R.S. § 752", "url": "https://legislature.maine.gov/statutes/14/title14sec752.html", "checked": "2026-12-29" }
+      ]
+    },
+    "otherProtections": [
+      {
+        "title": "No home liens or wage garnishment for medical debt",
+        "summary": "Since July 29, 2026, your main home is protected if a court rules you owe a medical debt. It can't be seized or sold to pay the judgment. Your wages also can't be garnished to pay a medical debt.",
+        "citations": [
+          { "title": "Maine Public Law 2025, ch. 649 (LD 2129)", "url": "https://lldc.mainelegislature.org/Open/Laws/2025/2025_PL_c649.pdf", "checked": "2026-12-29" },
+          { "title": "32 M.R.S. § 11013(12)-(13)", "url": "https://legislature.maine.gov/statutes/32/title32sec11013.html", "checked": "2026-12-29" }
+        ]
+      },
+      {
+        "title": "Limits on debt collector lawsuits",
+        "summary": "A debt collector can't sue you over medical debt if your household income is at or below 300% of the federal poverty level. Before suing, it must send you a written notice and give you at least 30 days to show your income.",
+        "citations": [
+          { "title": "32 M.R.S. § 11013(3)(Q)", "url": "https://legislature.maine.gov/statutes/32/title32sec11013.html", "checked": "2026-12-29" }
+        ]
+      },
+      {
+        "title": "Collections stop if you may qualify for charity care",
+        "summary": "Once a debt collector is told you may qualify for hospital charity care, it must stop collecting until the hospital decides. It can't collect from you at all if you qualify.",
+        "citations": [
+          { "title": "32 M.R.S. § 11013(11)", "url": "https://legislature.maine.gov/statutes/32/title32sec11013.html", "checked": "2026-12-29" }
+        ]
+      }
+    ]
+  },
+  "facilityFees": {
+    "status": "none",
+    "summary": "We found no Maine law that limits or bans hospital facility fees. Hospital-owned offices must post whether they charge a facility fee.",
+    "citations": [
+      { "title": "22 M.R.S. § 1718-B (facility fee disclosure)", "url": "https://legislature.maine.gov/statutes/22/title22sec1718-B.html", "checked": "2026-12-29" }
+    ]
+  },
+  "complaints": {
+    "insuranceDepartment": { "name": "Maine Bureau of Insurance", "url": "https://www.maine.gov/pfr/insurance/consumers/file-a-complaint-dispute", "phone": "1-800-300-5000" },
+    "attorneyGeneral": { "name": "Maine Attorney General, Consumer Mediation Service", "url": "https://www.maine.gov/ag/online-services/complaint-form", "phone": "1-800-436-2131" },
+    "citations": [
+      { "title": "Maine Bureau of Insurance: File a complaint/dispute", "url": "https://www.maine.gov/pfr/insurance/consumers/file-a-complaint-dispute", "checked": "2026-12-29" },
+      { "title": "Maine Attorney General: Consumer Mediation Service", "url": "https://www.maine.gov/ag/consumer-protection/consumer-help-topics/consumer-complaints/consumer-mediation-service", "checked": "2026-12-29" }
+    ]
+  }
+}

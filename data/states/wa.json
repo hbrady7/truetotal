@@ -1,0 +1,179 @@
+{
+  "state": "WA",
+  "name": "Washington",
+  "lastVerified": "2026-12-28",
+  "surpriseBilling": {
+    "stateLaw": "comprehensive",
+    "summary": "Washington's Balance Billing Protection Act protects people in state-regulated plans, and in self-funded job plans that opt in. Out-of-network providers can't balance bill you for emergency care, for other care at in-network facilities, or for air ambulance rides. You can't be asked to sign away these rights. If you paid more than your in-network share, you must get a refund within 30 business days.",
+    "citations": [
+      {
+        "title": "RCW 48.49.020 (balance billing; when prohibited)",
+        "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=48.49.020",
+        "checked": "2026-12-28"
+      }
+    ],
+    "groundAmbulance": {
+      "protected": "yes",
+      "summary": "This covers state-regulated health plans issued or renewed on or after January 1, 2025. An out-of-network ground ambulance can't balance bill you. You owe only your in-network cost share. If you paid more, the ambulance must refund you within 30 business days.",
+      "citations": [
+        {
+          "title": "RCW 48.49.200 (ground ambulance services; no balance billing)",
+          "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=48.49.200",
+          "checked": "2026-12-28"
+        }
+      ]
+    }
+  },
+  "charityCare": {
+    "stateLaw": "yes",
+    "summary": "Every Washington hospital must give charity care. At most hospitals, care is free if your income is up to 200% of the federal poverty level, with discounts up to 300%. Hospitals in larger systems (and certain large hospitals) must give free care up to 300% and discounts up to 400%. Bills must tell you that you may qualify for free or discounted care, even with insurance.",
+    "freeCareUpToFplPercent": 200,
+    "discountUpToFplPercent": 300,
+    "appliesTo": "All hospitals. Systems with 3 or more acute care hospitals, and certain large hospitals, must give free care up to 300% and discounts up to 400% of the poverty level.",
+    "citations": [
+      {
+        "title": "RCW 70.170.060 (charity care; required hospital policies)",
+        "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=70.170.060",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "medicalDebt": {
+    "creditReporting": {
+      "status": "banned",
+      "summary": "Since July 27, 2025, hospitals, providers and collection agencies can't report medical debt to credit bureaus. Credit bureaus can't include it in reports. If anyone reports a medical debt, the debt becomes void and can't be collected.",
+      "citations": [
+        {
+          "title": "RCW 70.54.475 (medical debt void if furnished to a credit reporting agency)",
+          "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=70.54.475",
+          "checked": "2026-12-28"
+        },
+        {
+          "title": "ESSB 5480, Chapter 145, Laws of 2025 (session law; effective July 27, 2025)",
+          "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5480-S.SL.pdf",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    "interestCap": {
+      "status": "capped",
+      "maxAnnualPercent": 9,
+      "summary": "Before a court judgment, interest on medical debt can't be more than 9% a year. After a judgment, consumer debts generally carry 9% interest, unless a written contract set a different rate.",
+      "citations": [
+        {
+          "title": "RCW 19.52.010(2) (prejudgment interest on medical debt)",
+          "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=19.52.010",
+          "checked": "2026-12-28"
+        },
+        {
+          "title": "RCW 4.56.110 (interest on judgments; consumer debt)",
+          "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=4.56.110",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    "statuteOfLimitations": {
+      "years": 6,
+      "basis": "written contract or account receivable (RCW 4.16.040); 3 years for an oral contract (RCW 4.16.080)",
+      "summary": "A creditor generally has 6 years to sue over a written contract or a business's unpaid account. That usually covers medical bills. For a spoken agreement that isn't a business account, the limit is 3 years.",
+      "citations": [
+        {
+          "title": "RCW 4.16.040 (actions limited to six years)",
+          "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=4.16.040",
+          "checked": "2026-12-28"
+        },
+        {
+          "title": "RCW 4.16.080 (actions limited to three years)",
+          "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=4.16.080",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    "otherProtections": [
+      {
+        "title": "120-day wait before debt goes to collections",
+        "summary": "A health care provider or facility must wait at least 120 days after it sent you the first bill. Only then can it sell or transfer your medical debt to a collection agency.",
+        "citations": [
+          {
+            "title": "RCW 70.54.470 (medical debt; limits on sale or assignment)",
+            "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=70.54.470",
+            "checked": "2026-12-28"
+          }
+        ]
+      },
+      {
+        "title": "Free itemized statement from collectors",
+        "summary": "A collection agency must tell you that you can ask for an itemized statement of a medical debt. If you ask, it must send one for free. It must show services, adjustments, payments, interest and any charity care. It must stop collecting until it does.",
+        "citations": [
+          {
+            "title": "RCW 19.16.250(28) (collection agencies; medical debt)",
+            "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=19.16.250",
+            "checked": "2026-12-28"
+          }
+        ]
+      },
+      {
+        "title": "Collections pause during charity care application",
+        "summary": "For hospital debt, a collection agency's first notice must say you may qualify for charity care. If the agency knows you've applied for charity care or appealed a denial, it must stop collecting until that is decided.",
+        "citations": [
+          {
+            "title": "RCW 19.16.250(29) (collection agencies; hospital debt)",
+            "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=19.16.250",
+            "checked": "2026-12-28"
+          }
+        ]
+      },
+      {
+        "title": "Coverage and charity care check before collections",
+        "summary": "Hospitals must make every reasonable effort to find out if you have coverage and if you qualify for charity care. They must check for coverage before trying to collect from you. Every hospital bill must say you may qualify for free or discounted care.",
+        "citations": [
+          {
+            "title": "RCW 70.170.060(10) (hospital determination before collection)",
+            "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=70.170.060",
+            "checked": "2026-12-28"
+          }
+        ]
+      }
+    ]
+  },
+  "facilityFees": {
+    "status": "limited",
+    "summary": "Hospitals can't charge a facility fee for audio-only telemedicine visits, like phone visits. Off-campus clinics owned by a hospital that charge facility fees must warn you before care that isn't an emergency. They must say you may get a separate facility bill. They must also post that notice in the clinic and online.",
+    "citations": [
+      {
+        "title": "RCW 70.41.530 (audio-only telemedicine; no facility fees)",
+        "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=70.41.530",
+        "checked": "2026-12-28"
+      },
+      {
+        "title": "RCW 70.01.040 (provider-based clinics that charge a facility fee; notice)",
+        "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=70.01.040",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "complaints": {
+    "insuranceDepartment": {
+      "name": "Washington Office of the Insurance Commissioner, Consumer Advocacy",
+      "url": "https://www.insurance.wa.gov/file-complaint-or-check-your-complaint-status",
+      "phone": "1-800-562-6900"
+    },
+    "attorneyGeneral": {
+      "name": "Washington Attorney General, Consumer Protection",
+      "url": "https://www.atg.wa.gov/file-complaint",
+      "phone": "1-800-551-4636"
+    },
+    "citations": [
+      {
+        "title": "Washington OIC: File a complaint or check your complaint status",
+        "url": "https://www.insurance.wa.gov/file-complaint-or-check-your-complaint-status",
+        "checked": "2026-12-28"
+      },
+      {
+        "title": "Washington Attorney General: File a complaint",
+        "url": "https://www.atg.wa.gov/file-complaint",
+        "checked": "2026-12-28"
+      }
+    ]
+  }
+}

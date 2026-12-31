@@ -1,0 +1,93 @@
+{
+  "state": "AK",
+  "name": "Alaska",
+  "lastVerified": "2026-12-28",
+  "surpriseBilling": {
+    "stateLaw": "none",
+    "summary": "Beyond the federal No Surprises Act, we found no Alaska law that stops out-of-network providers from balance billing you. A state rule does apply to plans with both in- and out-of-network benefits. They must pay at least the in-network benefit for emergency care. The same goes for out-of-network providers you didn't get to choose during a covered stay at an in-network facility.",
+    "citations": [
+      {
+        "title": "3 AAC 26.110(f) (minimum in-network benefit level for certain out-of-network care)",
+        "url": "https://www.akleg.gov/basis/aac.asp?media=print&secStart=3.26.110&secEnd=3.26.110",
+        "checked": "2026-12-28"
+      }
+    ],
+    "groundAmbulance": {
+      "protected": "no",
+      "summary": "We found no Alaska law that protects you from balance bills for ground ambulance rides. The federal No Surprises Act doesn't cover them either.",
+      "citations": []
+    }
+  },
+  "charityCare": {
+    "stateLaw": "no",
+    "summary": "We found no Alaska law that requires hospitals to give free or discounted care based on income. A hospital may still have its own financial help program, so ask for its policy and an application.",
+    "freeCareUpToFplPercent": null,
+    "discountUpToFplPercent": null,
+    "appliesTo": null,
+    "citations": []
+  },
+  "medicalDebt": {
+    "creditReporting": {
+      "status": "none",
+      "summary": "We found no Alaska law that limits reporting medical debt to credit bureaus.",
+      "citations": []
+    },
+    "interestCap": {
+      "status": "none",
+      "maxAnnualPercent": null,
+      "summary": "We found no Alaska law that sets a special interest cap for medical debt.",
+      "citations": []
+    },
+    "statuteOfLimitations": {
+      "years": 3,
+      "basis": "contract or liability, express or implied (AS 09.10.053)",
+      "summary": "A creditor generally has 3 years to sue over a contract debt, whether the agreement was written or implied.",
+      "citations": [
+        {
+          "title": "AS 09.10.053 (contract actions to be brought in three years)",
+          "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=09.10.053&secEnd=09.10.053",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    "otherProtections": [
+      {
+        "title": "Right to a good faith cost estimate",
+        "summary": "For care that isn't an emergency, you can ask a provider, facility or insurer for an estimate of the expected charges. It must give you a good faith estimate before the care, within 10 business days of your request. It can be in writing, by phone or electronically, whichever you choose.",
+        "citations": [
+          {
+            "title": "AS 18.23.400(g) (good faith estimate on request)",
+            "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=18.23.400&secEnd=18.23.400",
+            "checked": "2026-12-28"
+          }
+        ]
+      }
+    ]
+  },
+  "facilityFees": {
+    "status": "none",
+    "summary": "Alaska doesn't limit facility fees. But providers and facilities must post yearly lists of their most common services. The lists must show the undiscounted price and any facility fees. They must be posted in waiting areas and online.",
+    "citations": [
+      {
+        "title": "AS 18.23.400 (disclosure of health care services, prices and facility fees)",
+        "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=18.23.400&secEnd=18.23.400",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "complaints": {
+    "insuranceDepartment": {
+      "name": "Alaska Division of Insurance, Consumer Services",
+      "url": "https://commerce.alaska.gov/web/ins/Consumers/Complaints",
+      "phone": null,
+      "confirmed": false
+    },
+    "attorneyGeneral": {
+      "name": "Alaska Department of Law (Attorney General), Consumer Protection Unit",
+      "url": "https://www.law.alaska.gov/consumer/cp_complaint.html",
+      "phone": null,
+      "confirmed": false
+    },
+    "citations": []
+  }
+}

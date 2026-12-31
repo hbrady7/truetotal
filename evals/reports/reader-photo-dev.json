@@ -1,0 +1,184 @@
+{
+  "eval": "reader-photo",
+  "set": "dev",
+  "quick": false,
+  "documents": {
+    "clean": 0,
+    "hard": 80
+  },
+  "clean": {
+    "lines": 0,
+    "exactLineRecall": 0,
+    "exactLinePrecision": 0
+  },
+  "hard": {
+    "lines": 777,
+    "exactLineRecall": 0.6229,
+    "wrongLines": 249,
+    "wrongLinesFlaggedForReview": 0.9558
+  },
+  "target": {
+    "cleanExactLineRecall": 0.9,
+    "hardWrongLinesFlagged": 0.8
+  },
+  "pass": true,
+  "worst": [
+    {
+      "id": "photo-hard-65001",
+      "problems": [
+        "flagged: date 2025-01-21 vs 2025-01-02",
+        "flagged: date 2025-01-21 vs 2025-01-02",
+        "flagged: date 2025-01-21 vs 2025-01-02",
+        "flagged: date 2025-01-21 vs 2025-01-02",
+        "flagged: date 2025-01-21 vs 2025-01-02"
+      ]
+    },
+    {
+      "id": "photo-hard-65002",
+      "problems": [
+        "flagged: date 2025-05-11 vs 2025-08-11; rev 0300 vs undefined; code 36415 vs 86415",
+        "flagged: code J1885 vs undefined"
+      ]
+    },
+    {
+      "id": "photo-hard-65004",
+      "problems": [
+        "flagged: rev 0270 vs undefined",
+        "flagged: rev 0272 vs undefined",
+        "flagged: rev 0300 vs undefined; desc \"Routine blood draw\" vs \"20260709 Routine blood draw\"",
+        "flagged: rev 0300 vs undefined; desc \"URINALYSIS AUTO W SCOPE\" vs \"2026-0709 URINALYSIS AUTO W SCOPE\"",
+        "flagged: rev 0301 vs undefined; desc \"TROPONIN I\" vs \"20260709 TROPONIN I\"",
+        "flagged: rev 0301 vs undefined",
+        "flagged: rev 0305 vs undefined",
+        "missed: CT ABD & PELVIS W/O CONTRAST 599495"
+      ]
+    },
+    {
+      "id": "photo-hard-65005",
+      "problems": [
+        "flagged: amount 51700 vs 1700",
+        "missed: PT/INR 3175",
+        "flagged: code J0131 vs undefined",
+        "flagged: code J1100 vs undefined",
+        "flagged: rev 0258 vs undefined",
+        "flagged: rev 0305 vs 0308",
+        "flagged: code 70553 vs 70853",
+        "flagged: code J2270 vs undefined; units 2 vs 1; amount 14050 vs 18050"
+      ]
+    },
+    {
+      "id": "photo-hard-65006",
+      "problems": [
+        "flagged: units 6 vs 1",
+        "flagged: desc \"PT/INR\" vs \"PTANR\"",
+        "flagged: date 2026-05-14 vs 2026-05-04",
+        "flagged: date 2026-05-14 vs 2026-05-04",
+        "flagged: units 60 vs 1"
+      ]
+    },
+    {
+      "id": "photo-hard-65007",
+      "problems": [
+        "flagged: desc \"SURGICAL PATHOLOGY LEVEL IV\" vs \"SURGICAL PATHOLOGY v\"",
+        "flagged: desc \"RECOVERY EACH ADDL 30 MIN\" vs \"RECOVERY EACH ADDL 30\""
+      ]
+    },
+    {
+      "id": "photo-hard-65009",
+      "problems": [
+        "flagged: rev 0110 vs undefined",
+        "flagged: rev 0301 vs undefined",
+        "flagged: rev 0301 vs undefined",
+        "flagged: rev 0636 vs undefined; code J0696 vs undefined; desc \"ROCEPHIN PER 250MG\" vs \"JO696 ROCEPHIN PER 250MG\"",
+        "flagged: rev 0301 vs undefined",
+        "flagged: rev 0636 vs undefined",
+        "flagged: rev 0636 vs undefined",
+        "flagged: rev 0636 vs undefined"
+      ]
+    },
+    {
+      "id": "photo-hard-65010",
+      "problems": [
+        "flagged: date 2025-04-17 vs 2025-04-07",
+        "flagged: date 2025-04-17 vs 2025-04-07",
+        "flagged: desc \"MORPHINE SULFATE INJ 10MG\" vs \"MORPHINESULFATEINIIOMG\"",
+        "flagged: desc \"ECG 12 LEAD TRACING\" vs \"—owIT2025 ECG 12 LEAD TRACING\"",
+        "flagged: amount -263413 vs -5263413",
+        "flagged: amount -147511 vs -5147511"
+      ]
+    },
+    {
+      "id": "photo-hard-65011",
+      "problems": [
+        "flagged: code J7030 vs 37030",
+        "missed: MIDAZOLAM INJ 1MG 4100",
+        "missed: HYDROMORPHONE INJ 4MG 5075",
+        "missed: ECG 12 LEAD TRACING 23700"
+      ]
+    },
+    {
+      "id": "photo-hard-65013",
+      "problems": [
+        "flagged: date 2025-12-18 vs undefined",
+        "flagged: date 2025-12-18 vs undefined; units 3 vs 1; amount 35100 vs 15100; desc \"GLOVES STERILE PR\" vs \"To Iwas GLOVES STERILE PR\"",
+        "flagged: date 2025-12-18 vs 2028-12-18; code 85025 vs undefined; amount 18425 vs 1828",
+        "missed: SURGICAL PATHOLOGY LEVEL IV 41300",
+        "missed: KNEE ARTHROSCOPY W MENISCECTOMY 1369500",
+        "missed: OPERATING ROOM SVCS LEVEL 3 364600",
+        "flagged: date 2025-12-18 vs undefined; amount 827784 vs 8277",
+        "missed: MORPHINE INJ UP TO 10MG 5800"
+      ]
+    },
+    {
+      "id": "photo-hard-65016",
+      "problems": [
+        "flagged: rev 0200 vs undefined",
+        "flagged: rev 0250 vs undefined",
+        "flagged: rev 0270 vs undefined",
+        "flagged: rev 0301 vs undefined",
+        "flagged: rev 0636 vs undefined; code J0696 vs 20696; units 4 vs 1; desc \"CEFTRIAXONE INJ 250MG\" vs \"CEFTRIAXONE IN) 250MG a\"",
+        "flagged: rev 0258 vs undefined",
+        "flagged: rev 0301 vs undefined",
+        "flagged: rev 0305 vs undefined"
+      ]
+    },
+    {
+      "id": "photo-hard-65017",
+      "problems": [
+        "flagged: desc \"EMERGENCY DEPT VISIT LVL 5\" vs \"EMERGENCY DEPT VISIT LVL §\"",
+        "flagged: units 6 vs 1"
+      ]
+    },
+    {
+      "id": "photo-hard-65018",
+      "problems": [
+        "flagged: desc \"BNP\" vs \"ane\"",
+        "flagged: rev 0302 vs undefined",
+        "UNFLAGGED: desc \"EMERGENCY ROOM VISIT, LEVEL 4\" vs \"EMERGENCY ROOM VISIT,\"",
+        "flagged: code J0131 vs undefined; desc \"ACETAMINOPHEN INJ 10MG\" vs \"ACETAMINOPHEN INJ\"",
+        "flagged: desc \"INSURANCE PAYMENT - MEDICARE\" vs \"INSURANCE PAYMENT -\""
+      ]
+    },
+    {
+      "id": "photo-hard-65020",
+      "problems": [
+        "missed: TELEMETRY ELECTRODES 544",
+        "missed: SURGICAL PACK GENERAL 22395",
+        "flagged: date 2025-09-07 vs undefined",
+        "flagged: date 2025-09-07 vs undefined",
+        "flagged: date 2025-09-07 vs undefined",
+        "flagged: date 2025-09-07 vs undefined",
+        "flagged: date 2025-09-07 vs undefined",
+        "flagged: date 2025-09-07 vs undefined"
+      ]
+    },
+    {
+      "id": "photo-hard-65021",
+      "problems": [
+        "flagged: code 99223 vs undefined",
+        "flagged: desc \"OFFICE VISIT, NEW PATIENT, LEVEL 4\" vs \"OFFICE VISIT, NEW PATIENT, LEVEL\"",
+        "flagged: desc \"OFFICE VISIT, NEW PATIENT, LEVEL 4\" vs \"OFFICE VISIT, NEW PATIENT, LEVEL\""
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "eval": "reader-text-pdf",
+  "set": "tune",
+  "documents": 100,
+  "lines": 892,
+  "exactLineRecall": 0.9989,
+  "exactLinePrecision": 0.9989,
+  "kindAccuracy": 1,
+  "headerAccuracy": {
+    "statementDate": 1,
+    "accountNumber": 1,
+    "charges": 1,
+    "amountDue": 1,
+    "provider": 1,
+    "admission": 1,
+    "discharge": 1
+  },
+  "byLayout": {
+    "hospital_grouped": {
+      "lines": 278,
+      "recall": 0.9964,
+      "precision": 0.9964
+    },
+    "hospital_itemized": {
+      "lines": 379,
+      "recall": 1,
+      "precision": 1
+    },
+    "lab_bill": {
+      "lines": 47,
+      "recall": 1,
+      "precision": 1
+    },
+    "monospace": {
+      "lines": 176,
+      "recall": 1,
+      "precision": 1
+    },
+    "summary_bill": {
+      "lines": 0,
+      "recall": 0,
+      "precision": 0
+    },
+    "physician_statement": {
+      "lines": 12,
+      "recall": 1,
+      "precision": 1
+    }
+  },
+  "target": {
+    "exactLineRecall": 0.97,
+    "exactLinePrecision": 0.97
+  },
+  "pass": true,
+  "worst": [
+    {
+      "id": "synth-60",
+      "layout": "hospital_grouped",
+      "problems": [
+        "line: rev 0636 vs undefined"
+      ]
+    }
+  ]
+}

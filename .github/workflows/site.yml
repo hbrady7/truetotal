@@ -1,5 +1,17 @@
 # All automation for this repository lives in this one file.
 # Jobs are chosen by event. See docs/RUNBOOK.md for what runs when.
+#
+#   push to main/build  -> light verify (types, lint, unit tests, build, secret check) + gitleaks
+#   pull request / manual run -> full verify (adds end-to-end, accessibility and Lighthouse) + gitleaks
+#   Monday and Thursday (or a push with [browsers] in the message) -> the main flows on Safari's
+#     engine (iPhone) and Firefox; Monday and Thursday also run the
+#     Claude reader eval, only if the ANTHROPIC_API_KEY secret exists
+#   Daily -> health check of the live site (the sample bill end to end)
+#   Weekly (Tuesday) -> link check, and Lighthouse + axe on the live site
+#   Monthly (the 3rd) -> new data releases, content freshness, and the Claude check-up if a key exists
+#   A push with [jobs] in the message runs every scheduled job once against a local build.
+#   Schedules run from the default branch, so they start at launch; most can also be run by hand.
+#   Scheduled jobs open or update a GitHub issue when they fail (GitHub emails the owner).
 name: Site
 
 on:
@@ -13,20 +25,46 @@ on:
       - "evals/reports/**"
   pull_request:
     branches: [main]
+  schedule:
+    - cron: "17 9 * * 1,4" # other browsers, Claude reader eval
+    - cron: "23 10 * * *" # health check
+    - cron: "41 11 * * 2" # links, Lighthouse and axe on the live site
+    - cron: "7 12 3 * *" # data releases, content freshness, Claude check-up
   workflow_dispatch:
+    inputs:
+      refresh_data:
+        description: "Rebuild every dataset from its official source"
+        type: boolean
+        default: false
+      claude_evals:
+        description: "Run the Claude reader eval (needs the ANTHROPIC_API_KEY secret; costs a few dollars)"
+        type: boolean
+        default: false
+      browsers:
+        description: "Run the main flows on Safari's engine (iPhone) and Firefox"
+        type: boolean
+        default: false
+      jobs:
+        description: "Run every scheduled job now (health, links, live quality, data releases, freshness)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.schedule || '' }}-${{ github.ref }}
   cancel-in-progress: true
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
 
 jobs:
   verify:
     name: Verify
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -34,10 +72,449 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npm run verify
+      - name: Restore the Next.js build cache
+        uses: actions/cache@v6
+        with:
+          path: .next/cache
+          key: nextjs-${{ hashFiles('package-lock.json') }}-${{ github.sha }}
+          restore-keys: nextjs-${{ hashFiles('package-lock.json') }}-
+      - name: Light verify
+        if: github.event_name == 'push'
+        run: npm run verify:light
+      - name: Full verify
+        if: github.event_name != 'push'
+        run: npm run verify
+      - name: Keep test reports when something fails
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-reports
+          path: |
+            test-results/
+            playwright-report/
+            .lighthouseci/
+          include-hidden-files: true
+          retention-days: 7
+          if-no-files-found: ignore
+
+  data:
+    name: Refresh data
+    # Before launch, data jobs run when data/sources/ changes on the build branch (or on request).
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/build') || (github.event_name == 'workflow_dispatch' && inputs.refresh_data)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Which datasets changed?
+        id: changed
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            list=$(ls data/sources/*.json | xargs -n1 basename | sed 's/\.json$//' | tr '\n' ' ')
+          else
+            list=$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" -- data/sources/ 2>/dev/null | grep '\.json$' | xargs -r -n1 basename | sed 's/\.json$//' | tr '\n' ' ')
+          fi
+          echo "datasets=${list}" >> "$GITHUB_OUTPUT"
+          echo "Datasets to refresh: ${list:-none}"
+      - uses: actions/setup-node@v7
+        if: steps.changed.outputs.datasets != ''
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - if: steps.changed.outputs.datasets != ''
+        run: npm ci
+      - name: Download, transform and validate
+        if: steps.changed.outputs.datasets != ''
+        run: |
+          for d in ${{ steps.changed.outputs.datasets }}; do
+            echo "::group::$d"
+            node "scripts/data/$d.mjs"
+            echo "::endgroup::"
+          done
+          node scripts/data/validate.mjs
+      - name: Commit the refreshed data
+        if: steps.changed.outputs.datasets != ''
+        run: |
+          # Commit as the owner so Vercel's Hobby plan will deploy it.
+          git config user.name "Hollis Brady"
+          git config user.email "hollisbrady2004@gmail.com"
+          git add public/data data/sources
+          if git diff --cached --quiet; then echo "No data changes."; exit 0; fi
+          git commit -m "Data: refresh ${{ steps.changed.outputs.datasets }}"
+          git push origin HEAD:${{ github.ref_name }}
+
+  browsers:
+    name: Other browsers
+    # Also runs on a push whose commit message contains [browsers], since manual runs before launch
+    # use the workflow file on main, which doesn't have the browsers input yet.
+    if: github.event.schedule == '17 9 * * 1,4' || (github.event_name == 'workflow_dispatch' && inputs.browsers) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[browsers]'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Install WebKit and Firefox
+        run: npx playwright install --with-deps webkit firefox
+      - run: npm run build
+      - name: Main flows on an iPhone (WebKit) and Firefox
+        env:
+          CROSS_BROWSER: "1"
+        run: npx playwright test --project=iphone --project=firefox
+      - name: Keep test reports when something fails
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: browser-test-reports
+          path: |
+            test-results/
+            playwright-report/
+          include-hidden-files: true
+          retention-days: 7
+          if-no-files-found: ignore
+
+  # ---- Scheduled jobs. Each one runs on its schedule, by hand ("Run every scheduled job now"),
+  # or on a push with [jobs] in the message, which checks a local build instead of the live site
+  # and doesn't open issues (the site isn't live before launch).
+
+  health:
+    name: Health check
+    if: github.event.schedule == '23 10 * * *' || (github.event_name == 'workflow_dispatch' && inputs.jobs) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[jobs]'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      issues: write
+    env:
+      LIVE_URL: ${{ vars.SITE_URL || 'https://truetotal.vercel.app' }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Rehearsal - check a local build instead of the live site
+        if: github.event_name == 'push'
+        run: |
+          npm run build
+          (npx next start -H 127.0.0.1 -p 3000 > /dev/null 2>&1 &)
+          for i in $(seq 60); do curl -sf -o /dev/null http://127.0.0.1:3000/api/health && break; sleep 1; done
+          echo "LIVE_URL=http://127.0.0.1:3000" >> "$GITHUB_ENV"
+      - name: Mondays, also read a sample photo with Claude (only if the site has the reader on)
+        run: if [ "$(date -u +%u)" = 1 ]; then echo "CLAUDE_CHECK=1" >> "$GITHUB_ENV"; fi
+      - name: Run the sample bill through the site
+        run: npx playwright test --config playwright.live.config.ts
+      - name: Open or update the health issue
+        if: failure() && github.event_name != 'push'
+        run: |
+          printf 'The daily health check failed on %s: the sample bill did not go through the site from start to finish, or /api/health did not answer.\n\nOpen the run below for the failing step and the trace. docs/RUNBOOK.md has common fixes.\n' "$LIVE_URL" > issue.md
+          scripts/jobs/issue.sh open health-check "Health check failed: the live site isn't working right" issue.md
+      - name: Close the health issue once it passes
+        if: success() && github.event_name != 'push'
+        run: scripts/jobs/issue.sh close health-check "The health check passes again"
+      - name: Keep test reports when something fails
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: health-check-reports
+          path: test-results/
+          retention-days: 14
+          if-no-files-found: ignore
+
+  links:
+    name: Link check
+    if: github.event.schedule == '41 11 * * 2' || (github.event_name == 'workflow_dispatch' && inputs.jobs) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[jobs]'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Check every source and outbound link
+        id: check
+        run: |
+          node --import tsx scripts/jobs/check-links.mjs links.md | tee check.log
+          cat links.md >> "$GITHUB_STEP_SUMMARY"
+          grep -E '^(broken|blocked)=' check.log >> "$GITHUB_OUTPUT"
+      - name: Open or update the links issue
+        if: steps.check.outputs.broken != '0' && github.event_name != 'push'
+        run: scripts/jobs/issue.sh open links "Broken links to fix" links.md
+      - name: Close the links issue when nothing is broken
+        if: steps.check.outputs.broken == '0' && github.event_name != 'push'
+        run: scripts/jobs/issue.sh close links "No broken links this week"
+      - name: Fail the rehearsal if a link is broken
+        if: steps.check.outputs.broken != '0' && github.event_name == 'push'
+        run: exit 1
+
+  live-quality:
+    name: Lighthouse and accessibility (live site)
+    if: github.event.schedule == '41 11 * * 2' || (github.event_name == 'workflow_dispatch' && inputs.jobs) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[jobs]'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: write
+    env:
+      LIVE_URL: ${{ vars.SITE_URL || 'https://truetotal.vercel.app' }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Rehearsal - build locally (Lighthouse starts its own server, axe uses this one)
+        if: github.event_name == 'push'
+        run: |
+          npm run build
+          (npx next start -H 127.0.0.1 -p 3000 > /dev/null 2>&1 &)
+          for i in $(seq 60); do curl -sf -o /dev/null http://127.0.0.1:3000/api/health && break; sleep 1; done
+          echo "LIVE_URL=http://127.0.0.1:3000" >> "$GITHUB_ENV"
+      - name: Accessibility (axe) on every page
+        run: LIVE_TESTS=a11y npx playwright test --config playwright.live.config.ts
+      - name: Lighthouse budgets
+        if: success() || failure()
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then npm run test:lighthouse; else LIGHTHOUSE_URL="$LIVE_URL" npm run test:lighthouse; fi
+      - name: Open or update the site quality issue
+        if: failure() && github.event_name != 'push'
+        run: |
+          printf 'The weekly check of %s failed: an accessibility problem (axe) or a Lighthouse budget (speed, accessibility, best practices, SEO).\n\nOpen the run below to see which page and which check. The Lighthouse reports are attached to the run.\n' "$LIVE_URL" > issue.md
+          scripts/jobs/issue.sh open site-quality "Weekly site check failed (Lighthouse or accessibility)" issue.md
+      - name: Close the site quality issue once it passes
+        if: success() && github.event_name != 'push'
+        run: scripts/jobs/issue.sh close site-quality "The weekly site check passes again"
+      - name: Keep reports when something fails
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: live-quality-reports
+          path: |
+            test-results/
+            .lighthouseci/
+          include-hidden-files: true
+          retention-days: 14
+          if-no-files-found: ignore
+
+  freshness:
+    name: Content freshness
+    if: github.event.schedule == '7 12 3 * *' || (github.event_name == 'workflow_dispatch' && inputs.jobs) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[jobs]'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: List guides, state pages and sources due for review
+        id: check
+        run: |
+          node --import tsx scripts/jobs/freshness.mjs freshness.md | tee check.log
+          cat freshness.md >> "$GITHUB_STEP_SUMMARY"
+          grep -E '^stale=' check.log >> "$GITHUB_OUTPUT"
+      - name: Open or update the freshness issue
+        if: steps.check.outputs.stale != '0' && github.event_name != 'push'
+        run: scripts/jobs/issue.sh open content-freshness "Guides, state pages or sources due for review" freshness.md
+      - name: Close the freshness issue when everything is current
+        if: steps.check.outputs.stale == '0' && github.event_name != 'push'
+        run: scripts/jobs/issue.sh close content-freshness "Everything has been reviewed recently"
+
+  data-releases:
+    name: New data releases
+    if: github.event.schedule == '7 12 3 * *' || (github.event_name == 'workflow_dispatch' && inputs.jobs) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[jobs]'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Look for newer releases on each dataset's official page
+        id: check
+        run: |
+          node scripts/jobs/data-releases.mjs releases.md --update | tee check.log
+          cat releases.md >> "$GITHUB_STEP_SUMMARY"
+          grep -E '^(updated|unchecked)=' check.log >> "$GITHUB_OUTPUT"
+      - name: Download, transform and validate the new releases
+        if: steps.check.outputs.updated != ''
+        run: |
+          for d in ${{ steps.check.outputs.updated }}; do
+            echo "::group::$d"
+            node "scripts/data/$d.mjs"
+            echo "::endgroup::"
+          done
+          node scripts/data/validate.mjs
+      - name: Run the checks with the new data
+        if: steps.check.outputs.updated != ''
+        run: npm run verify:light
+      - name: Commit the new data
+        if: steps.check.outputs.updated != ''
+        run: |
+          # A pull request opened with this token wouldn't trigger CI, and Vercel's Hobby plan won't
+          # deploy a bot's merge commit, so the job commits as the owner after every check passes.
+          git config user.name "Hollis Brady"
+          git config user.email "hollisbrady2004@gmail.com"
+          git add public/data data/sources
+          if git diff --cached --quiet; then echo "No data changes."; exit 0; fi
+          git commit -m "Data: new releases (${{ steps.check.outputs.updated }})"
+          git push origin HEAD:${{ github.ref_name }}
+      - name: Open or update the data issue
+        if: (failure() || steps.check.outputs.unchecked != '0') && github.event_name != 'push'
+        run: |
+          { cat releases.md 2>/dev/null || echo "The data release check didn't finish."; printf '\nIf a step failed, open the run below to see which dataset and why. Nothing was committed.\n'; } > issue.md
+          scripts/jobs/issue.sh open data-refresh "New data releases need attention" issue.md
+      - name: Close the data issue when everything is current
+        if: success() && steps.check.outputs.unchecked == '0' && github.event_name != 'push'
+        run: scripts/jobs/issue.sh close data-refresh "Every dataset is current"
+      - name: Fail if a dataset couldn't be checked
+        if: steps.check.outputs.unchecked != '0'
+        run: exit 1
+
+  deps:
+    name: Merge dependency updates
+    # Dependabot's patch and minor updates, once the full verify passes on the pull request.
+    needs: verify
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - id: meta
+        uses: dependabot/fetch-metadata@v2
+      - uses: actions/checkout@v7
+        if: steps.meta.outputs.update-type != 'version-update:semver-major'
+        with:
+          ref: ${{ github.event.pull_request.base.ref }}
+          fetch-depth: 0
+      - name: Squash the update onto the base branch as the owner
+        if: steps.meta.outputs.update-type != 'version-update:semver-major'
+        run: |
+          # Vercel's Hobby plan won't deploy a commit authored by a bot, so the update is committed
+          # as the owner. Dependabot then closes its pull request because the update has landed.
+          git fetch origin "pull/${{ github.event.pull_request.number }}/head:deps-update"
+          git merge --squash deps-update
+          git config user.name "Hollis Brady"
+          git config user.email "hollisbrady2004@gmail.com"
+          git commit -m "Deps: ${{ github.event.pull_request.title }}"
+          git push origin "HEAD:${{ github.event.pull_request.base.ref }}"
+
+  checkup:
+    name: Monthly Claude check-up
+    # Part F.3. Only when the ANTHROPIC_API_KEY secret exists; otherwise the owner runs the same
+    # prompt as a scheduled task at claude.ai/code (docs/RUNBOOK.md, "Monthly check-up").
+    if: github.event.schedule == '7 12 3 * *' || (github.event_name == 'workflow_dispatch' && inputs.jobs)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+      id-token: write
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - name: Is there a key?
+        id: key
+        run: if [ -z "$ANTHROPIC_API_KEY" ]; then echo "No ANTHROPIC_API_KEY secret, so the check-up runs at claude.ai/code instead."; echo "present=false" >> "$GITHUB_OUTPUT"; else echo "present=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v7
+        if: steps.key.outputs.present == 'true'
+        with:
+          fetch-depth: 0
+      - uses: anthropics/claude-code-action@v1
+        if: steps.key.outputs.present == 'true'
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            REPO: ${{ github.repository }}
+            Do TrueTotal's monthly check-up, following docs/RUNBOOK.md ("Monthly check-up") and CLAUDE.md.
+            1. Read the open issues, the failed workflow runs of the last month, and evals/reports/.
+            2. Check for changes to the federal rules and state laws the site relies on (src/lib/rules/sources.ts,
+               data/states/), new poverty guidelines, and data releases the data job couldn't handle.
+               Use official sources only and record what you checked and when.
+            3. Look at open major dependency updates.
+            4. Fix what you safely can, each fix in its own pull request into main with npm run verify passing.
+               Never merge anything yourself, never weaken a test or check, and never put a secret anywhere.
+            5. Finish with one issue labeled "check-up" summarizing what you checked, what you fixed, and what
+               needs the owner, in plain words.
+          claude_args: |
+            --model claude-sonnet-5-5
+            --max-turns 60
+            --permission-mode default
+            --allowedTools "Read,Glob,Grep,Edit,Write,WebFetch,WebSearch,Bash(npm run:*),Bash(npm ci),Bash(node:*),Bash(git:*),Bash(gh issue:*),Bash(gh pr:*),Bash(gh run:*),Bash(gh label:*)"
+
+  claude-evals:
+    name: Claude reader eval
+    if: github.event.schedule == '17 9 * * 1,4' || (github.event_name == 'workflow_dispatch' && inputs.claude_evals)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - name: Is there a key?
+        id: key
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then echo "No ANTHROPIC_API_KEY secret, so there's nothing to test."; echo "present=false" >> "$GITHUB_OUTPUT"; else echo "present=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v7
+        if: steps.key.outputs.present == 'true'
+      - uses: actions/setup-node@v7
+        if: steps.key.outputs.present == 'true'
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - if: steps.key.outputs.present == 'true'
+        run: npm ci
+      - name: Read 30 synthetic documents with Claude
+        if: steps.key.outputs.present == 'true'
+        run: npx tsx evals/reader-claude.ts
+      - name: Save the report
+        if: steps.key.outputs.present == 'true'
+        run: |
+          # Commit as the owner so Vercel's Hobby plan accepts the push (reports don't trigger a build).
+          git config user.name "Hollis Brady"
+          git config user.email "hollisbrady2004@gmail.com"
+          git add evals/reports/reader-claude.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Evals: Claude reader report"
+          git push origin HEAD:${{ github.ref_name }}
 
   secrets:
     name: Secret scan
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

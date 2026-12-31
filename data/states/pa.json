@@ -1,0 +1,75 @@
+{
+  "state": "PA",
+  "name": "Pennsylvania",
+  "lastVerified": "2026-12-28",
+  "surpriseBilling": {
+    "stateLaw": "partial",
+    "summary": "Pennsylvania law makes managed care plans, like HMOs, pay all reasonably needed costs of emergency care. No prior approval is required. It doesn't clearly bar out-of-network providers from billing you the rest. It doesn't cover care that isn't an emergency. Your main protection from surprise bills is the federal No Surprises Act.",
+    "citations": [
+      { "title": "Insurance Company Law of 1921, sec. 2116, added by 1998 Act 68 (40 P.S. § 991.2116)", "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=HTM&SessYr=1998&ActNum=0068&SessInd=0", "checked": "2026-12-28" },
+      { "title": "31 Pa. Code § 154.14 (emergency services)", "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/031/chapter154/s154.14.html", "checked": "2026-12-28" }
+    ],
+    "groundAmbulance": {
+      "protected": "partial",
+      "summary": "Some ambulance services sign up with the state to be paid directly by your insurer. If your insurer pays such an ambulance the in-network rate, it can't bill you more than your copay, coinsurance or deductible. Outside that case, we found no Pennsylvania law that stops ground ambulance balance bills.",
+      "citations": [
+        { "title": "Insurance Company Law of 1921, sec. 635.7, added by 2015 Act 84", "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=HTM&SessYr=2015&ActNum=0084&SessInd=0", "checked": "2026-12-28" }
+      ]
+    }
+  },
+  "charityCare": {
+    "stateLaw": "no",
+    "summary": "We found no Pennsylvania law that requires hospitals to give free or discounted care at set income levels. A bill to set statewide hospital financial aid rules (House Bill 79) passed the House in May 2025. It was still in a Senate committee when we checked.",
+    "freeCareUpToFplPercent": null,
+    "discountUpToFplPercent": null,
+    "appliesTo": null,
+    "citations": [
+      { "title": "Pa. House Bill 79 (2025-2026 session) status", "url": "https://www.palegis.us/legislation/bills/2025/hb79", "checked": "2026-12-28" }
+    ]
+  },
+  "medicalDebt": {
+    "creditReporting": {
+      "status": "none",
+      "summary": "We found no Pennsylvania law that limits reporting medical debt to credit bureaus.",
+      "citations": []
+    },
+    "interestCap": {
+      "status": "none",
+      "maxAnnualPercent": null,
+      "summary": "We found no Pennsylvania law that caps interest just for medical debt. A bill to do this (House Bill 1302) was introduced in 2025 but was still in committee when we checked.",
+      "citations": [
+        { "title": "Pa. House Bill 1302 (2025-2026 session) status", "url": "https://www.palegis.us/legislation/bills/2025/hb1302", "checked": "2026-12-28" }
+      ]
+    },
+    "statuteOfLimitations": {
+      "years": 4,
+      "basis": "contracts, written or oral (42 Pa.C.S. § 5525)",
+      "summary": "In Pennsylvania, a creditor generally has 4 years to sue on a contract, written or not. That's the rule that usually applies to medical bills.",
+      "citations": [
+        { "title": "42 Pa.C.S. § 5525 (four year limitation)", "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=42&div=0&chapter=55&section=25&subsctn=0", "checked": "2026-12-28" }
+      ]
+    },
+    "otherProtections": [
+      {
+        "title": "No wage garnishment for medical bills",
+        "summary": "Pennsylvania law protects your wages from being taken for most debts. There's a short list of exceptions, like child support, some student loans and some rent judgments. Medical bills aren't on it, so a creditor can't garnish your paycheck for medical debt.",
+        "citations": [
+          { "title": "42 Pa.C.S. § 8127 (personal earnings exempt from process)", "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=42&div=0&chapter=81&section=27&subsctn=0", "checked": "2026-12-28" }
+        ]
+      }
+    ]
+  },
+  "facilityFees": {
+    "status": "none",
+    "summary": "We found no Pennsylvania law that limits or bans hospital facility fees. That includes fees for clinic and telehealth visits.",
+    "citations": []
+  },
+  "complaints": {
+    "insuranceDepartment": { "name": "Pennsylvania Insurance Department, Bureau of Consumer Services", "url": "https://www.pa.gov/agencies/insurance/consumer-help-center/complaints-questions-help", "phone": "1-877-881-6388" },
+    "attorneyGeneral": { "name": "Pennsylvania Attorney General, Health Care Section", "url": "https://www.attorneygeneral.gov/submit-a-complaint/healthcare/", "phone": "1-877-888-4877" },
+    "citations": [
+      { "title": "PA Insurance Department: File a complaint, ask a question or get help", "url": "https://www.pa.gov/agencies/insurance/consumer-help-center/complaints-questions-help", "checked": "2026-12-28" },
+      { "title": "PA Attorney General: Healthcare complaints", "url": "https://www.attorneygeneral.gov/submit-a-complaint/healthcare/", "checked": "2026-12-28" }
+    ]
+  }
+}
